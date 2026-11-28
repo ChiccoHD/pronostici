@@ -939,7 +939,8 @@ def main():
     if "posizioni" in sys.argv[1:]:
         # ruoli dei titolari nelle formazioni ESPN (per disegnarle nel campo nel posto giusto)
         out(f"# Posizioni nelle formazioni ESPN — {date.today()}\n")
-        for lg, ev in (("uefa.europa", "401915521"), ("ita.1", "401874991"), ("eng.1", "401849190")):
+        extra = [tuple(a.split(":", 1)) for a in sys.argv[1:] if ":" in a]   # es. posizioni ita.1:401874977
+        for lg, ev in extra or (("uefa.europa", "401915521"), ("ita.1", "401874991"), ("eng.1", "401849190")):
             try:
                 js = http.get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/summary?event={ev}", tries=1) or {}
             except Exception as e:

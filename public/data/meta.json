@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:59+00:00",
+ "updated": "2026-11-28T18:57+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -53,20 +53,20 @@
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
     "xg_partite": 99,
     "espn": "ok",
-    "espn_tabellini": "100 partite",
-    "meteo": "8 partite",
-    "partite_in_arrivo": 17,
-    "foto_giocatori": "TheSportsDB 133, senza foto 125, Wikipedia 305, ESPN 30"
+    "espn_tabellini": "101 partite",
+    "meteo": "7 partite",
+    "partite_in_arrivo": 16,
+    "foto_giocatori": "TheSportsDB 126, senza foto 115, Wikipedia 288, ESPN 28"
    },
    "serie-b": {
     "football-data": "ok",
     "xg": "football-data, 130 partite",
     "xg_partite": 130,
     "espn": "ok",
-    "espn_tabellini": "133 partite",
-    "meteo": "7 partite",
-    "partite_in_arrivo": 22,
-    "foto_giocatori": "TheSportsDB 151, Wikipedia 204, senza foto 418, ESPN 11"
+    "espn_tabellini": "134 partite",
+    "meteo": "6 partite",
+    "partite_in_arrivo": 21,
+    "foto_giocatori": "TheSportsDB 140, senza foto 402, Wikipedia 195, ESPN 11"
    },
    "championship": {
     "football-data": "ok",
@@ -93,10 +93,10 @@
     "xg": "football-data, 108 partite",
     "xg_partite": 108,
     "espn": "ok",
-    "espn_tabellini": "111 partite",
-    "meteo": "6 partite",
-    "partite_in_arrivo": 15,
-    "foto_giocatori": "Wikipedia 206, ESPN 22, senza foto 168, TheSportsDB 123"
+    "espn_tabellini": "112 partite",
+    "meteo": "5 partite",
+    "partite_in_arrivo": 14,
+    "foto_giocatori": "senza foto 155, Wikipedia 197, TheSportsDB 113, ESPN 20"
    },
    "scozia": {
     "football-data": "ok",
@@ -153,7 +153,7 @@
     "espn_tabellini": "217 partite",
     "meteo": "7 partite",
     "partite_in_arrivo": 15,
-    "foto_giocatori": "TheSportsDB 121, senza foto 70, ESPN 8, Wikipedia 115, da controllare 218"
+    "foto_giocatori": "TheSportsDB 135, senza foto 76, ESPN 8, Wikipedia 115, da controllare 198"
    },
    "brasileirao": {
     "football-data": "ok",
@@ -190,7 +190,7 @@
     "partite_in_arrivo": 11,
     "foto_giocatori": "Wikipedia 126, da controllare 257, ESPN 7"
    },
-   "aggiornato": "2026-11-28T17:55+00:00"
+   "aggiornato": "2026-11-28T18:53+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -204,7 +204,7 @@
    },
    "partite_in_arrivo": 30,
    "partite_stagione": 281,
-   "aggiornato": "2026-11-28T17:57+00:00"
+   "aggiornato": "2026-11-28T18:55+00:00"
   },
   "tennis": {
    "atp": {
@@ -212,10 +212,10 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12480 incontri (+1)",
+    "storico": "12481 incontri (+1)",
     "espn": "1 incontri in programma"
    },
-   "aggiornato": "2026-11-28T17:57+00:00"
+   "aggiornato": "2026-11-28T18:55+00:00"
   },
   "coppe": {
    "uomini": {
@@ -297,7 +297,7 @@
     "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-11-28T17:56+00:00"
+   "aggiornato": "2026-11-28T18:54+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -334,21 +334,21 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-11-28T17:56+00:00"
+   "aggiornato": "2026-11-28T18:54+00:00"
   },
   "risultati": {
-   "esiti": "27 nuovi esiti, 13 calendari letti",
-   "aggiornato": "2026-11-28T17:59+00:00"
+   "esiti": "4 nuovi esiti, 8 calendari letti",
+   "aggiornato": "2026-11-28T18:57+00:00"
   },
   "archivio": {
-   "partite": 722,
-   "nuove": 27
+   "partite": 726,
+   "nuove": 4
   },
   "taratura": {
-   "soccer": "x0.96 su 490 partite",
+   "soccer": "x0.95 su 493 partite",
    "nba": "x1.11 su 121 partite",
-   "tennis": "x0.92 su 110 partite",
-   "partite_ritoccate": 354
+   "tennis": "x0.92 su 111 partite",
+   "partite_ritoccate": 353
   },
   "f1": {
    "gp_in_arrivo": 2,
@@ -365,13 +365,13 @@
    "mercato_22": "87 prezzi",
    "mercato_23": "19 prezzi",
    "openf1_richieste": 4,
-   "aggiornato": "2026-11-28T17:59+00:00"
+   "aggiornato": "2026-11-28T18:57+00:00"
   },
   "quote_in_movimento": 5,
   "turnover": {
    "ok": true,
    "partite": 9,
-   "richieste": 7
+   "richieste": 0
   }
  }
 }

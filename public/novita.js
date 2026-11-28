@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-11-28", t: "Formazioni nel posto giusto", items: [
+    "Quando ESPN non indica il ruolo dei titolari (succede, es. Inter-Genoa), i giocatori vengono messi in campo secondo il loro posto nel modulo: niente più difensori a centrocampo o mezzali in attacco." ] },
   { d: "2026-11-27", t: "Campionati anche con «Tutto»", items: [
     "La fila dei campionati sotto i filtri ora c'è anche con «Tutto»: raccoglie calcio, NBA, ATP/WTA e F1 del giorno scelto." ] },
   { d: "2026-11-27", t: "Arabia Saudita", items: [

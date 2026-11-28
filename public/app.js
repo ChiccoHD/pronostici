@@ -1591,21 +1591,30 @@ function lineupImpact(d, lu) {
 function posInfo(pos) {
   const p = String(pos || "").toUpperCase().replace(/\s+/g, "");
   if (!p) return null;
-  const side = /-L$|^L(B|WB|M|W|F|CB|AM|CM)$|^L$/.test(p) ? -1 : /-R$|^R(B|WB|M|W|F|CB|AM|CM)$|^R$/.test(p) ? 1 : 0;
+  const side = /-L$|^L(B|WB|M|W|F|CB|AM|CM|DM|S|CF)$|^L$/.test(p) ? -1 : /-R$|^R(B|WB|M|W|F|CB|AM|CM|DM|S|CF)$|^R$/.test(p) ? 1 : 0;
   const base = p.replace(/-[LRC]$/, "");
   let depth;
   if (/^(G|GK)$/.test(base)) depth = 0;
   else if (/^(LB|RB|CD|CB|D|LCB|RCB|SW)$/.test(base)) depth = 1;
   else if (/^(LWB|RWB|WB)$/.test(base)) depth = 1.5;
-  else if (/^(DM|CDM)$/.test(base)) depth = 2;
+  else if (/^(DM|CDM|LDM|RDM)$/.test(base)) depth = 2;
   else if (/^(CM|M|LM|RM|LCM|RCM)$/.test(base)) depth = 3;
   else if (/^(AM|CAM|LAM|RAM)$/.test(base)) depth = 4;
   else if (/^(LW|RW|W)$/.test(base)) depth = 5;
-  else if (/^(F|CF|ST|LF|RF|SS|FW)$/.test(base)) depth = 6;
+  else if (/^(F|CF|ST|LF|RF|SS|FW|S|LS|RS|LCF|RCF)$/.test(base)) depth = 6;
   else return null;
-  const central = ["CD", "CB", "CM", "AM", "CF", "DM", "M", "D", "F"].includes(base);
+  const central = ["CD", "CB", "CM", "AM", "CF", "DM", "M", "D", "F", "LCB", "RCB", "LCM", "RCM", "LDM", "RDM", "LS", "RS", "LCF", "RCF"].includes(base);
   if (depth === 3 && side && !central) depth = 3.3;   // esterni di centrocampo: nella fila più avanzata (es. 4-2-3-1)
   return { depth, side: central ? side * 0.5 : side };
+}
+/* posto nel modulo (formationPlace, numerazione Opta) quando ESPN non dà un ruolo che conosciamo:
+   1 portiere, 2/3 terzini o esterni, 4-6 centrali (con la difesa a 3) o mediani, 7/8 centrocampo, 9/10 punte, 11 trequarti */
+function fpInfo(fp, shape) {
+  const b3 = shape[0] === 3, two = shape[shape.length - 1] >= 2;
+  const T = { 1: [0, 0], 2: b3 ? [3.3, 1] : [1, 1], 3: b3 ? [3.3, -1] : [1, -1], 4: b3 ? [1, -0.5] : [2.5, -0.5], 5: [1, b3 ? 0 : 0.5], 6: [1, b3 ? 0.5 : -0.5],
+    7: [3, 0.5], 8: [3, -0.5], 9: [6, two ? -0.5 : 0], 10: two ? [6, 0.5] : [4.5, 0], 11: [4.5, -0.3] };
+  const v = T[fp];
+  return v ? { depth: v[0], side: v[1] } : null;
 }
 /* controlli sulle formazioni ufficiali: 11 titolari diversi, un solo portiere, modulo che torna */
 function lineupOk(t) {
@@ -1620,7 +1629,13 @@ function pitchHtml(d, lu, cH, cA) {
   const lines = t => {
     if (!lineupOk(t)) return null;
     const shape = t.formation.split("-").map(Number).filter(n => n > 0);
-    const info = p => posInfo(p.pos);
+    // ruolo ESPN; se un giocatore non ce l'ha (o è un codice nuovo) si usa il suo posto nel modulo, senza buttare via gli altri ruoli
+    // ruoli generici (D, M, F, come Genoa con l'Inter): la fila dal ruolo, lato e ordine dentro la fila dal posto nel modulo
+    const info = p => {
+      const a = posInfo(p.pos), b = fpInfo(p.fp, shape);
+      if (a && b && /^(D|M|F|FW)$/.test(String(p.pos).toUpperCase())) return { depth: a.depth + b.depth / 100, side: b.side };
+      return a || b;
+    };
     const known = t.starters.every(p => info(p));
     let st;
     if (known) {

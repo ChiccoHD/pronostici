@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T15:48+00:00",
+ "updated": "2026-11-28T15:58+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -190,7 +190,7 @@
     "partite_in_arrivo": 12,
     "foto_giocatori": "Wikipedia 141, da controllare 276, ESPN 8"
    },
-   "aggiornato": "2026-11-28T15:45+00:00"
+   "aggiornato": "2026-11-28T15:55+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -204,7 +204,7 @@
    },
    "partite_in_arrivo": 30,
    "partite_stagione": 281,
-   "aggiornato": "2026-11-28T15:47+00:00"
+   "aggiornato": "2026-11-28T15:56+00:00"
   },
   "tennis": {
    "atp": {
@@ -215,7 +215,7 @@
     "storico": "12479 incontri (+0)",
     "espn": "2 incontri in programma"
    },
-   "aggiornato": "2026-11-28T15:47+00:00"
+   "aggiornato": "2026-11-28T15:56+00:00"
   },
   "coppe": {
    "uomini": {
@@ -297,7 +297,7 @@
     "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-11-28T15:46+00:00"
+   "aggiornato": "2026-11-28T15:56+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -334,18 +334,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-11-28T15:46+00:00"
+   "aggiornato": "2026-11-28T15:56+00:00"
   },
   "risultati": {
-   "esiti": "6 nuovi esiti, 6 calendari letti",
-   "aggiornato": "2026-11-28T15:48+00:00"
+   "esiti": "9 nuovi esiti, 6 calendari letti",
+   "aggiornato": "2026-11-28T15:58+00:00"
   },
   "archivio": {
-   "partite": 692,
-   "nuove": 6
+   "partite": 695,
+   "nuove": 9
   },
   "taratura": {
-   "soccer": "x0.96 su 461 partite",
+   "soccer": "x0.96 su 464 partite",
    "nba": "x1.11 su 121 partite",
    "tennis": "x0.93 su 109 partite",
    "partite_ritoccate": 369
@@ -364,8 +364,8 @@
    },
    "mercato_22": "87 prezzi",
    "mercato_23": "19 prezzi",
-   "openf1_richieste": 0,
-   "aggiornato": "2026-11-28T15:48+00:00"
+   "openf1_richieste": 4,
+   "aggiornato": "2026-11-28T15:58+00:00"
   },
   "quote_in_movimento": 5,
   "turnover": {

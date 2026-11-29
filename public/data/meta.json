@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T15:49+00:00",
+ "updated": "2026-11-29T15:58+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -188,7 +188,7 @@
     "partite_in_arrivo": 10,
     "foto_giocatori": "Wikipedia 112, da controllare 234, ESPN 7"
    },
-   "aggiornato": "2026-11-29T15:46+00:00"
+   "aggiornato": "2026-11-29T15:55+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -202,7 +202,7 @@
    },
    "partite_in_arrivo": 36,
    "partite_stagione": 286,
-   "aggiornato": "2026-11-29T15:47+00:00"
+   "aggiornato": "2026-11-29T15:56+00:00"
   },
   "tennis": {
    "atp": {
@@ -213,7 +213,7 @@
     "storico": "12481 incontri (+0)",
     "espn": "17 incontri in programma"
    },
-   "aggiornato": "2026-11-29T15:47+00:00"
+   "aggiornato": "2026-11-29T15:56+00:00"
   },
   "coppe": {
    "uomini": {
@@ -295,7 +295,7 @@
     "espn_uefa.wchampions": "174 giocate, 10 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-11-29T15:46+00:00"
+   "aggiornato": "2026-11-29T15:55+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -332,18 +332,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-11-29T15:47+00:00"
+   "aggiornato": "2026-11-29T15:56+00:00"
   },
   "risultati": {
-   "esiti": "10 nuovi esiti, 13 calendari letti",
-   "aggiornato": "2026-11-29T15:49+00:00"
+   "esiti": "13 nuovi esiti, 13 calendari letti",
+   "aggiornato": "2026-11-29T15:58+00:00"
   },
   "archivio": {
-   "partite": 776,
-   "nuove": 10
+   "partite": 779,
+   "nuove": 13
   },
   "taratura": {
-   "soccer": "x0.95 su 538 partite",
+   "soccer": "x0.95 su 541 partite",
    "nba": "x1.12 su 126 partite",
    "tennis": "x0.92 su 111 partite",
    "partite_ritoccate": 336
@@ -363,7 +363,7 @@
    "mercato_22": "66 prezzi",
    "mercato_23": "19 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-11-29T15:49+00:00"
+   "aggiornato": "2026-11-29T15:58+00:00"
   },
   "quote_in_movimento": 4,
   "turnover": {

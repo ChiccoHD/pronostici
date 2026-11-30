@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T22:24+00:00",
+ "updated": "2026-11-30T23:00+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -160,7 +160,7 @@
     "espn_tabellini": "370 partite",
     "meteo": "10 partite",
     "partite_in_arrivo": 10,
-    "foto_giocatori": "ESPN 14, Wikipedia 130, senza foto 61, TheSportsDB 34, da controllare 118"
+    "foto_giocatori": "ESPN 14, Wikipedia 130, senza foto 65, TheSportsDB 40, da controllare 108"
    },
    "a-league": {
     "espn": "ok",
@@ -187,7 +187,7 @@
     "partite_in_arrivo": 13,
     "foto_giocatori": "Wikipedia 138, da controllare 312, ESPN 8"
    },
-   "aggiornato": "2026-11-30T22:22+00:00"
+   "aggiornato": "2026-11-30T22:58+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -201,7 +201,7 @@
    },
    "partite_in_arrivo": 29,
    "partite_stagione": 296,
-   "aggiornato": "2026-11-30T22:24+00:00"
+   "aggiornato": "2026-11-30T23:00+00:00"
   },
   "tennis": {
    "atp": {
@@ -209,10 +209,10 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12496 incontri (+5)",
+    "storico": "12496 incontri (+0)",
     "espn": "25 incontri in programma"
    },
-   "aggiornato": "2026-11-30T22:24+00:00"
+   "aggiornato": "2026-11-30T23:00+00:00"
   },
   "coppe": {
    "uomini": {
@@ -294,7 +294,7 @@
     "espn_uefa.wchampions": "174 giocate, 9 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-11-30T22:23+00:00"
+   "aggiornato": "2026-11-30T22:59+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -331,15 +331,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-11-30T22:23+00:00"
+   "aggiornato": "2026-11-30T22:59+00:00"
   },
   "risultati": {
-   "esiti": "9 nuovi esiti, 10 calendari letti",
-   "aggiornato": "2026-11-30T22:24+00:00"
+   "esiti": "0 nuovi esiti, 4 calendari letti",
+   "aggiornato": "2026-11-30T23:00+00:00"
   },
   "archivio": {
    "partite": 850,
-   "nuove": 9
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.95 su 589 partite",
@@ -361,13 +361,13 @@
    },
    "mercato_23": "85 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-11-30T22:24+00:00"
+   "aggiornato": "2026-11-30T23:00+00:00"
   },
-  "quote_in_movimento": 7,
+  "quote_in_movimento": 9,
   "turnover": {
    "ok": true,
    "partite": 4,
-   "richieste": 48
+   "richieste": 0
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:18+00:00",
+ "updated": "2026-12-01T06:26+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -142,8 +142,11 @@
     "espn": "ok",
     "espn_tabellini": "529 partite",
     "meteo": "3 partite",
-    "partite_in_arrivo": 3,
-    "foto_giocatori": "ESPN 45, Wikipedia 37, senza foto 4, TheSportsDB 16"
+    "nomi_non_abbinati": [
+     "TBD Away"
+    ],
+    "partite_in_arrivo": 6,
+    "foto_giocatori": "ESPN 59, Wikipedia 53, senza foto 6, TheSportsDB 18"
    },
    "eliteserien": {
     "football-data": "ok",
@@ -189,7 +192,7 @@
     "partite_in_arrivo": 16,
     "foto_giocatori": "Wikipedia 176, da controllare 377, ESPN 11"
    },
-   "aggiornato": "2026-12-01T06:16+00:00"
+   "aggiornato": "2026-12-01T06:24+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -203,7 +206,7 @@
    },
    "partite_in_arrivo": 24,
    "partite_stagione": 303,
-   "aggiornato": "2026-12-01T06:17+00:00"
+   "aggiornato": "2026-12-01T06:26+00:00"
   },
   "tennis": {
    "atp": {
@@ -214,7 +217,7 @@
     "storico": "12497 incontri (+0)",
     "espn": "24 incontri in programma"
    },
-   "aggiornato": "2026-12-01T06:18+00:00"
+   "aggiornato": "2026-12-01T06:26+00:00"
   },
   "coppe": {
    "uomini": {
@@ -296,7 +299,7 @@
     "espn_uefa.wchampions": "174 giocate, 10 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-01T06:17+00:00"
+   "aggiornato": "2026-12-01T06:25+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -333,11 +336,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-01T06:17+00:00"
+   "aggiornato": "2026-12-01T06:25+00:00"
   },
   "risultati": {
    "esiti": "2 nuovi esiti, 5 calendari letti",
-   "aggiornato": "2026-12-01T06:18+00:00"
+   "aggiornato": "2026-12-01T06:26+00:00"
   },
   "archivio": {
    "partite": 858,
@@ -347,7 +350,7 @@
    "soccer": "x0.95 su 589 partite",
    "nba": "x1.13 su 143 partite",
    "tennis": "x0.97 su 124 partite",
-   "partite_ritoccate": 311
+   "partite_ritoccate": 312
   },
   "f1": {
    "gp_in_arrivo": 2,
@@ -363,7 +366,7 @@
    },
    "mercato_23": "85 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-01T06:18+00:00"
+   "aggiornato": "2026-12-01T06:26+00:00"
   },
   "quote_in_movimento": 8,
   "turnover": {

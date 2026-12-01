@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-01T08:53+00:00",
+ "updated": "2026-12-01T09:55+00:00",
  "sample": false,
  "status": {
   "calcio": {
    "serie-a": {
     "football-data": "ok",
-    "xg": "football-data, 128 partite",
+    "xg": "football-data, 130 partite",
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
-    "xg_partite": 128,
+    "xg_partite": 130,
     "espn": "ok",
     "espn_tabellini": "130 partite",
-    "meteo": "3 partite",
+    "meteo": "2 partite",
     "partite_in_arrivo": 11,
     "foto_giocatori": "TheSportsDB 121, ESPN 23, Wikipedia 195, senza foto 52"
    },
@@ -27,9 +27,9 @@
    },
    "la-liga": {
     "football-data": "ok",
-    "xg": "football-data, 138 partite",
+    "xg": "football-data, 139 partite",
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
-    "xg_partite": 138,
+    "xg_partite": 139,
     "espn": "ok",
     "espn_tabellini": "139 partite",
     "meteo": "7 partite",
@@ -60,8 +60,8 @@
    },
    "serie-b": {
     "football-data": "ok",
-    "xg": "football-data, 139 partite",
-    "xg_partite": 139,
+    "xg": "football-data, 140 partite",
+    "xg_partite": 140,
     "espn": "ok",
     "espn_tabellini": "140 partite",
     "meteo": "6 partite",
@@ -90,8 +90,8 @@
    },
    "super-lig": {
     "football-data": "ok",
-    "xg": "football-data, 115 partite",
-    "xg_partite": 115,
+    "xg": "football-data, 117 partite",
+    "xg_partite": 117,
     "espn": "ok",
     "espn_tabellini": "117 partite",
     "meteo": "4 partite",
@@ -119,8 +119,8 @@
    },
    "primeira-liga": {
     "football-data": "ok",
-    "xg": "football-data, 105 partite",
-    "xg_partite": 105,
+    "xg": "football-data, 107 partite",
+    "xg_partite": 107,
     "espn": "ok",
     "espn_tabellini": "107 partite",
     "meteo": "4 partite",
@@ -165,7 +165,7 @@
     "espn_tabellini": "370 partite",
     "meteo": "10 partite",
     "partite_in_arrivo": 10,
-    "foto_giocatori": "ESPN 14, Wikipedia 130, senza foto 85, TheSportsDB 50, da controllare 78"
+    "foto_giocatori": "ESPN 14, Wikipedia 130, senza foto 88, TheSportsDB 57, da controllare 68"
    },
    "a-league": {
     "espn": "ok",
@@ -193,7 +193,7 @@
     "partite_in_arrivo": 16,
     "foto_giocatori": "Wikipedia 176, da controllare 377, ESPN 11"
    },
-   "aggiornato": "2026-12-01T08:51+00:00"
+   "aggiornato": "2026-12-01T09:54+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -207,7 +207,7 @@
    },
    "partite_in_arrivo": 24,
    "partite_stagione": 303,
-   "aggiornato": "2026-12-01T08:52+00:00"
+   "aggiornato": "2026-12-01T09:55+00:00"
   },
   "tennis": {
    "atp": {
@@ -218,7 +218,7 @@
     "storico": "12497 incontri (+0)",
     "espn": "24 incontri in programma"
    },
-   "aggiornato": "2026-12-01T08:52+00:00"
+   "aggiornato": "2026-12-01T09:55+00:00"
   },
   "coppe": {
    "uomini": {
@@ -228,7 +228,7 @@
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "18509 di campionato, 782 di coppa",
+    "partite_modello": "18568 di campionato, 782 di coppa",
     "nazioni_squadre": "31 su 40 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
@@ -300,7 +300,7 @@
     "espn_uefa.wchampions": "174 giocate, 10 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-01T08:52+00:00"
+   "aggiornato": "2026-12-01T09:54+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -337,11 +337,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-01T08:52+00:00"
+   "aggiornato": "2026-12-01T09:55+00:00"
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 3 calendari letti",
-   "aggiornato": "2026-12-01T08:53+00:00"
+   "aggiornato": "2026-12-01T09:55+00:00"
   },
   "archivio": {
    "partite": 858,
@@ -351,7 +351,7 @@
    "soccer": "x0.95 su 589 partite",
    "nba": "x1.13 su 143 partite",
    "tennis": "x0.97 su 124 partite",
-   "partite_ritoccate": 312
+   "partite_ritoccate": 311
   },
   "f1": {
    "gp_in_arrivo": 2,
@@ -367,13 +367,13 @@
    },
    "mercato_23": "85 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-01T08:53+00:00"
+   "aggiornato": "2026-12-01T09:55+00:00"
   },
   "quote_in_movimento": 8,
   "turnover": {
    "ok": true,
    "partite": 4,
-   "richieste": 2
+   "richieste": 8
   },
   "controllo": {
    "ok": true,

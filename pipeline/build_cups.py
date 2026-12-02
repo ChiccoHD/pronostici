@@ -623,8 +623,8 @@ def cup_bracket(key, cup, events, ratings, nm, today, status, league_rows):
     seed_no = {t: rank.index(t) + 1 for t in seeds}
     seeds = sorted(seeds, key=lambda t: seed_no[t])
     cards = {}
-    for e in season:
-        for s in ("home", "away"):
+    for e in sorted(events, key=lambda e: e["date"], reverse=True):   # anche la stagione scorsa: chi entra agli ottavi
+        for s in ("home", "away"):                                      # e non ha ancora giocato
             cards.setdefault(nm(e[s]), _team_card(e[s]))
     # vincitrici del turno prima ancora senza ottavo (l'avversaria delle teste di serie che non hanno giocato)
     later_names = {nm(e[s]) for g in [r16] + later for e in g for s in ("home", "away")}

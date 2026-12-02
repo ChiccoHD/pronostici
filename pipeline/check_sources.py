@@ -923,9 +923,11 @@ def main():
         out(f"# Logo e turni ESPN — {date.today()}\n")
         for code in [a for a in sys.argv[1:] if "." in a]:
             try:
-                js = http.get_json(f"{espn.SITE}/soccer/{code}/scoreboard", {"dates": "20261201-20270131"}, tries=1) or {}
+                js = http.get_json(f"{espn.SITE}/soccer/{code}/scoreboard", {"dates": "20261201"}, tries=2) or {}
             except Exception as e:
                 out(f"- `{code}`: errore {e}"); continue
+            if not js:
+                out(f"- `{code}`: nessuna risposta")
             for lg in js.get("leagues", []):
                 out(f"- `{code}` id {lg.get('id')} {lg.get('name')!r} loghi {[l.get('href') for l in lg.get('logos', [])]}")
                 for c in lg.get("calendar", [])[:20]:

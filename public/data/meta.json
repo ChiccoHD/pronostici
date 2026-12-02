@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T06:30+00:00",
+ "updated": "2026-12-02T07:24+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -10,7 +10,7 @@
     "xg_partite": 130,
     "espn": "ok",
     "espn_tabellini": "130 partite",
-    "meteo": "4 partite",
+    "meteo": "6 partite",
     "partite_in_arrivo": 14,
     "foto_giocatori": "TheSportsDB 157, ESPN 30, Wikipedia 242, senza foto 66"
    },
@@ -194,21 +194,21 @@
     "partite_in_arrivo": 19,
     "foto_giocatori": "Wikipedia 218, da controllare 440, ESPN 12"
    },
-   "aggiornato": "2026-12-02T06:28+00:00"
+   "aggiornato": "2026-12-02T07:22+00:00"
   },
   "nba": {
    "espn": "ok",
-   "tabellini": "310 partite",
+   "tabellini": "311 partite",
    "incrocio_espn": {
-    "n": 156,
+    "n": 157,
     "weight": 1.0,
-    "logloss_model": 0.6575,
-    "logloss_espn": 0.6345,
-    "logloss_mix": 0.6345
+    "logloss_model": 0.6579,
+    "logloss_espn": 0.6362,
+    "logloss_mix": 0.6362
    },
-   "partite_in_arrivo": 23,
-   "partite_stagione": 310,
-   "aggiornato": "2026-12-02T06:30+00:00"
+   "partite_in_arrivo": 22,
+   "partite_stagione": 311,
+   "aggiornato": "2026-12-02T07:24+00:00"
   },
   "tennis": {
    "atp": {
@@ -219,7 +219,7 @@
     "storico": "12516 incontri (+0)",
     "espn": "16 incontri in programma"
    },
-   "aggiornato": "2026-12-02T06:30+00:00"
+   "aggiornato": "2026-12-02T07:24+00:00"
   },
   "coppe": {
    "uomini": {
@@ -301,7 +301,7 @@
     "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-02T06:29+00:00"
+   "aggiornato": "2026-12-02T07:23+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -338,19 +338,19 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-02T06:29+00:00"
+   "aggiornato": "2026-12-02T07:23+00:00"
   },
   "risultati": {
-   "esiti": "5 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2026-12-02T06:30+00:00"
+   "esiti": "1 nuovi esiti, 2 calendari letti",
+   "aggiornato": "2026-12-02T07:24+00:00"
   },
   "archivio": {
-   "partite": 883,
-   "nuove": 5
+   "partite": 884,
+   "nuove": 1
   },
   "taratura": {
    "soccer": "x0.95 su 590 partite",
-   "nba": "x1.13 su 150 partite",
+   "nba": "x1.13 su 151 partite",
    "tennis": "x1.01 su 141 partite",
    "partite_ritoccate": 355
   },
@@ -368,13 +368,13 @@
    },
    "mercato_23": "86 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-02T06:30+00:00"
+   "aggiornato": "2026-12-02T07:24+00:00"
   },
   "quote_in_movimento": 10,
   "turnover": {
    "ok": true,
    "partite": 12,
-   "richieste": 16
+   "richieste": 6
   },
   "controllo": {
    "ok": true,

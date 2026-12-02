@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:50+00:00",
+ "updated": "2026-12-02T08:52+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -304,7 +304,7 @@
     "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-02T08:50+00:00"
+   "aggiornato": "2026-12-02T08:52+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -345,7 +345,7 @@
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-02T08:50+00:00"
+   "aggiornato": "2026-12-02T08:52+00:00"
   },
   "archivio": {
    "partite": 884,

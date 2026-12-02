@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:33+00:00",
+ "updated": "2026-12-02T08:50+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -226,7 +226,7 @@
     "espn_uefa.champions": "279 giocate, 11 giorni controllati",
     "espn_uefa.europa": "279 giocate, 11 giorni controllati",
     "espn_uefa.europa.conf": "224 giocate, 11 giorni controllati",
-    "espn_ita.coppa_italia": "34 giocate, 258 giorni controllati",
+    "espn_ita.coppa_italia": "34 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
@@ -256,6 +256,7 @@
     "in_arrivo_conference": 18,
     "classifica_conference": "36 squadre (ESPN)",
     "in_arrivo_coppa-italia": 4,
+    "tabellone_coppa-italia": "5 ottavi in calendario, 3 avversarie da definire",
     "squadre_senza_campionato": [
      "Ararat-Armenia",
      "Borac Banja Luka",
@@ -303,7 +304,7 @@
     "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-02T08:33+00:00"
+   "aggiornato": "2026-12-02T08:50+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -344,7 +345,7 @@
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-02T08:33+00:00"
+   "aggiornato": "2026-12-02T08:50+00:00"
   },
   "archivio": {
    "partite": 884,
@@ -376,7 +377,7 @@
   "turnover": {
    "ok": true,
    "partite": 12,
-   "richieste": 3
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

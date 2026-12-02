@@ -38,6 +38,8 @@ CUPS = {
     "champions": {"name": "Champions League", "espn": "uefa.champions"},
     "europa-league": {"name": "Europa League", "espn": "uefa.europa"},
     "conference": {"name": "Conference League", "espn": "uefa.europa.conf"},
+    # coppa nazionale: squadre di Serie A e B (quelle di Serie C, senza storico, restano fuori), niente classifica
+    "coppa-italia": {"name": "Coppa Italia", "espn": "ita.coppa_italia", "domestic": True},
 }
 WOMEN_CUPS = {"champions-femminile": {"name": "Champions League femminile", "espn": "uefa.wchampions"}}
 # Campionati europei che servono solo a collegare le squadre delle coppe (oltre a quelli sopra di tipo "fd")

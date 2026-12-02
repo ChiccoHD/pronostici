@@ -161,6 +161,23 @@ def _gen_cups(today, sy):
             while d.weekday() not in (1, 2):
                 d += timedelta(days=1)
         CUPS_FAKE[cup] = evs
+    ita = [x for x in pool if x[3] == "I1"]
+    evs, d = [], date(sy, 12, 2)
+    while d <= today + timedelta(days=14) and len(ita) >= 4:
+        random.shuffle(ita)
+        for k in range(0, 4, 2):
+            (hn, ha, hd, _), (an, aa, ad, _) = ita[k], ita[k + 1]
+            eid += 1
+            played = d < today
+            lh, la = 1.35 * 1.12 * ha * ad, 1.35 / 1.12 * aa * hd
+            hg, ag = (int(rng.poisson(lh)), int(rng.poisson(la))) if played else (None, None)
+            evs.append({"id": str(eid), "date": f"{d.isoformat()}T20:00Z", "state": "post" if played else "pre",
+                        "completed": played, "status": "",
+                        "home": {"id": str(eid) + "h", "name": hn, "short": hn, "abbr": hn[:3].upper(), "score": hg, "color": "#1d3a8a", "alt": "#ffffff"},
+                        "away": {"id": str(eid) + "a", "name": an, "short": an, "abbr": an[:3].upper(), "score": ag, "color": "#8a1d2b", "alt": "#ffffff"},
+                        "season_type": 1, "venue": f"Stadio {hn}", "odds": None})
+        d += timedelta(days=7)
+    CUPS_FAKE["ita.coppa_italia"] = evs
     women = [f"{c} Women" for c in ("Lyon", "Barcelona", "Chelsea", "Wolfsburg", "Arsenal", "Bayern", "Roma", "PSG",
                                     "Juventus", "Real Madrid", "Benfica", "Twente", "Hacken", "Brann", "Manchester City", "Celtic")]
     pw = {w: float(np.exp(rng.normal(0, .45))) for w in women}

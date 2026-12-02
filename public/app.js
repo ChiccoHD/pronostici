@@ -20,7 +20,7 @@ const sportBtn = (s, n, what) => `<button data-sport="${s.key}" class="sp-${s.ke
 const sportDot = k => k === "all" ? `<span class="sdots"><i class="g-soccer"></i><i class="g-nba"></i><i class="g-tennis"></i><i class="g-f1"></i></span>` : `<span class="sdots"><i class="g-${k}"></i></span>`;
 const LEAGUES = {
   soccer: [["serie-a", "Serie A"], ["premier-league", "Premier"], ["la-liga", "LaLiga"], ["bundesliga", "Bundesliga"], ["ligue-1", "Ligue 1"],
-    ["champions", "Champions"], ["europa-league", "Europa League"], ["conference", "Conference"], ["champions-femminile", "Champions femminile"],
+    ["champions", "Champions"], ["europa-league", "Europa League"], ["conference", "Conference"], ["coppa-italia", "Coppa Italia"], ["champions-femminile", "Champions femminile"],
     ["primeira-liga", "Portogallo"], ["eredivisie", "Eredivisie"], ["serie-b", "Serie B"], ["championship", "Championship"],
     ["super-lig", "Süper Lig"], ["scozia", "Scozia"], ["belgio", "Belgio"], ["eliteserien", "Norvegia"], ["mls", "MLS"], ["j1", "Giappone"], ["brasileirao", "Brasile"], ["argentina", "Argentina"], ["a-league", "Australia"], ["saudi", "Arabia Saudita"],
     ["nations-league", "Nations League"], ["mondiali", "Mondiali"], ["europei", "Europei"], ["qual-europei", "Qual. Europei"],
@@ -42,7 +42,7 @@ const LEAGUE_LOGO = {
   "qual-mondiali-concacaf": 64, "qual-mondiali-asia": 62, "qual-mondiali-africa": 63, "copa-america": 83, "coppa-africa": 76,
   "qual-coppa-africa": 76, "coppa-asia": 2243, "gold-cup": 59, "concacaf-nations": 2406, "amichevoli": 53,
 };
-const LEAGUE_FLAG = { "eliteserien": "🇳🇴", "a-league": "🇦🇺", "saudi": "🇸🇦", "f1": "🏎️" };
+const LEAGUE_FLAG = { "coppa-italia": "🇮🇹", "eliteserien": "🇳🇴", "a-league": "🇦🇺", "saudi": "🇸🇦", "f1": "🏎️" };
 function leagueMark(key, sport) {
   if (LEAGUE_LOGO[key]) { const id = LEAGUE_LOGO[key];
     // la versione per il tema scuro non esiste per tutti (es. Serie B): se manca si usa quella normale
@@ -614,7 +614,7 @@ function tonight(date) {
 const GOOD_PICK = 0.65;   // sotto questa probabilità una giocata di stasera non vale la carta "migliore": si guarda al giorno dopo
 /* partita della giornata: la più interessante del giorno (competizione importante, equilibrio, squadre seguite,
    modello lontano dalle quote), come prima carta della fila delle migliori, per non aggiungere un altro riquadro */
-const MOD_W = { champions: 3, "serie-a": 2.6, "premier-league": 2.6, "la-liga": 2.4, bundesliga: 2.3, "europa-league": 2.1, "ligue-1": 2, nba: 1.8,
+const MOD_W = { champions: 3, "serie-a": 2.6, "coppa-italia": 2, "premier-league": 2.6, "la-liga": 2.4, bundesliga: 2.3, "europa-league": 2.1, "ligue-1": 2, nba: 1.8,
   "nations-league": 2, mondiali: 3, europei: 3, conference: 1.6, atp: 1.4, wta: 1.2 };
 function matchOfDay(pick) {
   const teams = typeof myTeams === "function" ? myTeams() : [];

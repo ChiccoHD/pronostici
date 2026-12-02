@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-02", t: "Coppa Italia", items: [
+    "Arriva la Coppa Italia: pronostici, diretta e notifiche come per le altre coppe, con il filtro «Coppa Italia» nell'elenco. Contano le partite tra squadre di Serie A e B; si vede gratis su Mediaset." ] },
   { d: "2026-11-28", t: "Formazioni nel posto giusto", items: [
     "Quando ESPN non indica il ruolo dei titolari (succede, es. Inter-Genoa), i giocatori vengono messi in campo secondo il loro posto nel modulo: niente più difensori a centrocampo o mezzali in attacco." ] },
   { d: "2026-11-27", t: "Campionati anche con «Tutto»", items: [

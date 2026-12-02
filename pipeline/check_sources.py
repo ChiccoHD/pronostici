@@ -918,6 +918,23 @@ def main():
         f1_check()
         _write()
         return
+    if "logo" in sys.argv[1:]:
+        # logo e nomi dei turni di una competizione ESPN (es. logo ita.coppa_italia)
+        out(f"# Logo e turni ESPN — {date.today()}\n")
+        for code in [a for a in sys.argv[1:] if "." in a]:
+            try:
+                js = http.get_json(f"{espn.SITE}/soccer/{code}/scoreboard", {"dates": "20261201-20270131"}, tries=1) or {}
+            except Exception as e:
+                out(f"- `{code}`: errore {e}"); continue
+            for lg in js.get("leagues", []):
+                out(f"- `{code}` id {lg.get('id')} {lg.get('name')!r} loghi {[l.get('href') for l in lg.get('logos', [])]}")
+                for c in lg.get("calendar", [])[:20]:
+                    out(f"  - calendario {c if isinstance(c, str) else {k: c.get(k) for k in ('label', 'value', 'startDate', 'endDate')}}")
+            for ev in js.get("events", [])[:12]:
+                comp = (ev.get("competitions") or [{}])[0]
+                out(f"- {ev.get('date')} {ev.get('name')} — season {ev.get('season', {})} notes {comp.get('notes')} type {comp.get('type')}")
+        _write()
+        return
     if "codici" in sys.argv[1:]:
         # codici ESPN dei campionati (tabellone dei prossimi giorni)
         from datetime import timedelta

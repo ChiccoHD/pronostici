@@ -37,12 +37,12 @@ const LG = "https://a.espncdn.com/i/leaguelogos/soccer/";
 const LEAGUE_LOGO = {
   "serie-a": 12, "premier-league": 23, "la-liga": 15, "bundesliga": 10, "ligue-1": 9, "primeira-liga": 14, "j1": 2199, "mls": 19, "brasileirao": 85, "argentina": 1,
   "serie-b": 99, "championship": 24, "eredivisie": 11, "super-lig": 18, "scozia": 45, "belgio": 6,
-  "champions": 2, "europa-league": 2310, "conference": 20296, "champions-femminile": 2408,
+  "champions": 2, "europa-league": 2310, "conference": 20296, "coppa-italia": 2192, "champions-femminile": 2408,
   "nations-league": 2395, "mondiali": 4, "europei": 74, "qual-europei": 56, "qual-mondiali": 67, "qual-mondiali-sudamerica": 65,
   "qual-mondiali-concacaf": 64, "qual-mondiali-asia": 62, "qual-mondiali-africa": 63, "copa-america": 83, "coppa-africa": 76,
   "qual-coppa-africa": 76, "coppa-asia": 2243, "gold-cup": 59, "concacaf-nations": 2406, "amichevoli": 53,
 };
-const LEAGUE_FLAG = { "coppa-italia": "🇮🇹", "eliteserien": "🇳🇴", "a-league": "🇦🇺", "saudi": "🇸🇦", "f1": "🏎️" };
+const LEAGUE_FLAG = { "eliteserien": "🇳🇴", "a-league": "🇦🇺", "saudi": "🇸🇦", "f1": "🏎️" };
 function leagueMark(key, sport) {
   if (LEAGUE_LOGO[key]) { const id = LEAGUE_LOGO[key];
     // la versione per il tema scuro non esiste per tutti (es. Serie B): se manca si usa quella normale

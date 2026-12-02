@@ -2493,3 +2493,37 @@ a.p-name, .sp-name a { color: inherit; text-decoration: none; }
 .rs-sub { margin: 6px 0 0; padding: 8px 10px 10px; border-radius: 14px; background: var(--soft); }
 .mp-lab.mp-sub { margin-top: 4px; font-size: 11.5px; }
 .mp-subchips button { padding: 6px 10px; font-size: 12.5px; }
+
+/* ------------------------------------------------------------------ tabellone delle coppe (Coppa Italia) */
+.bk-wrap { overflow-x: auto; margin: 0 -14px; padding: 8px 14px 10px 20px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.bk { display: grid; grid-auto-flow: column; grid-auto-columns: 176px; gap: 18px; width: max-content; padding-right: 18px; }
+.bk-col { display: flex; flex-direction: column; scroll-snap-align: start; }
+.bk-col h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); text-align: center; }
+.bk-ties { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
+.bk-tie { position: relative; display: block; background: var(--soft); border: 1px solid var(--rule); border-radius: 12px; padding: 6px 8px; color: inherit; text-decoration: none; }
+a.bk-tie:active { transform: scale(.98); }
+.bk-tie.done { background: var(--card); }
+/* linee verso il turno dopo */
+.bk-col:not(:last-child) .bk-tie::after { content: ""; position: absolute; left: 100%; top: 50%; width: 9px; border-top: 2px solid var(--rule-strong); }
+.bk-col:not(:first-child) .bk-tie::before { content: ""; position: absolute; right: 100%; top: 50%; width: 9px; border-top: 2px solid var(--rule-strong); }
+.bk-seed { position: absolute; top: -7px; left: -6px; font-style: normal; font-size: 10px; font-weight: 800; background: var(--ink); color: var(--card); border-radius: 999px; min-width: 16px; height: 16px; line-height: 16px; text-align: center; padding: 0 3px; }
+.bk-t { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 6px; min-height: 26px; font-size: 13px; font-weight: 600; }
+.bk-t + .bk-t { border-top: 1px solid var(--rule); }
+.bk-t.win { font-weight: 800; }
+.bk-t.out { opacity: .5; }
+.bk-t.maybe { font-weight: 600; color: var(--ink-2); }
+.bk-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-n small { font-weight: 500; color: var(--ink-3); }
+.bk-lg { position: relative; width: 20px; height: 20px; display: grid; place-items: center; }
+.bk-logo { position: absolute; inset: 0; width: 20px; height: 20px; object-fit: contain; }
+.bk-dot { width: 12px; height: 12px; border-radius: 50%; }
+.bk-s { font-size: 14px; font-variant-numeric: tabular-nums; }
+.bk-s small { font-size: 11px; color: var(--ink-3); margin-left: 2px; }
+.bk-p { font-size: 11px; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+.bk-d { display: block; margin-top: 3px; font-size: 11px; color: var(--ink-3); text-align: center; }
+.bk-win { display: grid; gap: 6px; }
+.bk-wr { display: grid; grid-template-columns: 20px 96px 1fr 40px; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.bk-wr i { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--go), var(--go-2)); width: var(--w); }
+.bk-wr b { text-align: right; font-variant-numeric: tabular-nums; }
+.bk-mini p { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.bk-mini b { color: var(--ink); }

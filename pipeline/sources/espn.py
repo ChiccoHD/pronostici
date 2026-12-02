@@ -84,6 +84,7 @@ def parse_event(ev: dict) -> dict | None:
                 "short": t.get("shortDisplayName") or t.get("abbreviation"),
                 "abbr": t.get("abbreviation"),
                 "score": _num(c.get("score")),
+                "pen": _num(c.get("shootoutScore")), "winner": c.get("winner"),
                 "color": _hex(t.get("color")), "alt": _hex(t.get("alternateColor")), "logo": t.get("logo"),
             }
         if "home" not in teams or "away" not in teams:
@@ -98,6 +99,7 @@ def parse_event(ev: dict) -> dict | None:
             "home": teams["home"],
             "away": teams["away"],
             "season_type": (ev.get("season") or {}).get("type"),
+            "round": (ev.get("season") or {}).get("slug"),      # es. round-of-16, quarterfinals (Verifica fonti modo logo)
             "venue": (comp.get("venue") or {}).get("fullName"),
             "city": ((comp.get("venue") or {}).get("address") or {}).get("city"),
             "country": ((comp.get("venue") or {}).get("address") or {}).get("country"),

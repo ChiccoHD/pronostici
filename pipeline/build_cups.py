@@ -246,11 +246,12 @@ def build_men(today: date):
     status, index, reliability = {}, [], {}
     y = config.soccer_season_start_year(today)
     # 1) campionati europei
-    pool, codes_of = [], {}
+    pool, codes_of, rows_of = [], {}, {}
     codes = [lg["fd"] for lg in SOCCER_LEAGUES.values() if lg.get("kind") == "fd"] + list(EURO_LINK_FD)
     for code in codes:
         st = {}
         rows = _fd_history(code, y, st)
+        rows_of[code] = rows
         pool += rows
         for r in rows:
             for t in (r["home"], r["away"]):
@@ -363,7 +364,12 @@ def build_men(today: date):
             n += 1
         status[f"in_arrivo_{key}"] = n
         if cup.get("domestic"):
-            continue                  # niente fase a campionato: nella scheda resta la classifica del campionato
+            try:              # niente fase a campionato: il tabellone dagli ottavi
+                cup_bracket(key, cup, cup_events[key], ratings, nm, today, status, rows_of.get("I1", []))
+            except Exception as ex:
+                log.exception("Tabellone %s", key)
+                status[f"tabellone_{key}"] = f"errore: {type(ex).__name__}"
+            continue
         try:
             cup_page(key, cup, cup_events[key], ratings, nm, today, status)
         except Exception as ex:
@@ -530,3 +536,282 @@ def cup_page(key: str, cup: dict, events: list[dict], ratings, nm, today: date, 
         "rounds": rounds_of(lp, date(y, 9, 1)), "stats": stats})
     status[f"classifica_{key}"] = f"{len(table)} squadre ({src})"
     return len(table)
+
+
+# ------------------------------------------------------------------ tabellone della Coppa Italia
+
+# posizione delle teste di serie nel tabellone dagli ottavi (regola verificata sul 2025/26: quarti 1-8, 4-5, 2-7, 3-6;
+# semifinali (1/8)-(4/5) e (2/7)-(3/6))
+SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]
+ROUND_NAMES = ["Ottavi", "Quarti", "Semifinali", "Finale"]
+BRACKET_SIMS = 20000
+
+
+def _team_card(t):
+    return {"id": str(t.get("id") or ""), "name": t["name"], "short": t.get("short") or t["name"], "abbr": t.get("abbr"),
+            "logo": t.get("logo"), "color": t.get("color")}
+
+
+def _winner(e, later_ids):
+    """Chi passa in una partita secca: dal punteggio, dai rigori (ESPN), o da chi compare nel turno dopo."""
+    if not e["completed"]:
+        return None
+    h, a = e["home"], e["away"]
+    if h.get("winner") is True:
+        return "home"
+    if a.get("winner") is True:
+        return "away"
+    if h.get("score") is not None and a.get("score") is not None and h["score"] != a["score"]:
+        return "home" if h["score"] > a["score"] else "away"
+    if h.get("pen") is not None and a.get("pen") is not None and h["pen"] != a["pen"]:
+        return "home" if h["pen"] > a["pen"] else "away"
+    if str(h.get("id")) in later_ids:
+        return "home"
+    if str(a.get("id")) in later_ids:
+        return "away"
+    return None
+
+
+def _prev_table(rows, y):
+    """Classifica finale della stagione scorsa (nomi football-data): [nome] dal primo all'ultimo."""
+    tab = {}
+    for m in rows:
+        if not (f"{y - 1}-07-01" <= m["date"] < f"{y}-07-01"):
+            continue
+        for t, gf, ga in ((m["home"], m["hg"], m["ag"]), (m["away"], m["ag"], m["hg"])):
+            r = tab.setdefault(t, [0, 0, 0])
+            r[0] += 3 if gf > ga else 1 if gf == ga else 0
+            r[1] += gf - ga
+            r[2] += gf
+    return sorted(tab, key=lambda t: tab[t], reverse=True)
+
+
+def cup_bracket(key, cup, events, ratings, nm, today, status, league_rows):
+    """Tabellone dagli ottavi alla finale (leagues/<coppa>.json con `bracket`): partite, risultati, chi passa e
+    la probabilità di passare il turno e di vincere la coppa, simulando col modello le partite che mancano
+    (partita secca fino ai quarti con i rigori al 50%, semifinali andata e ritorno, finale in campo neutro)."""
+    import numpy as np
+    y = config.soccer_season_start_year(today)
+    season = [e for e in events if e["date"][:10] >= f"{y}-07-01"]
+    prev = [e for e in events if f"{y - 1}-07-01" <= e["date"][:10] < f"{y}-07-01"]
+    if not season:
+        return
+    # turni: gruppi ESPN (season_type) in ordine di data; gli ottavi sono il primo turno da novembre
+    groups = {}
+    for e in season:
+        groups.setdefault(e.get("season_type"), []).append(e)
+    rounds = sorted(groups.values(), key=lambda g: min(x["date"] for x in g))
+    start = next((i for i, g in enumerate(rounds) if min(x["date"] for x in g)[:10] >= f"{y}-11-01"), None)
+    if start is None:
+        return
+    r16, later = rounds[start], rounds[start + 1:start + 4]
+    prev_r16 = rounds[start - 1] if start > 0 else []
+    # teste di serie: vincitrice della coppa scorsa, poi la classifica della Serie A scorsa
+    pf = sorted(prev, key=lambda e: e["date"])[-1:] if prev else []
+    champ = None
+    if pf:
+        w = _winner(pf[0], set())
+        champ = nm(pf[0][w]) if w else None
+    table = _prev_table(league_rows, y)
+    rank = ([champ] if champ else []) + [t for t in table if t != champ]
+    homes = {nm(e["home"]): e["home"] for e in r16}
+    seeds = [t for t in rank if t in homes] + [t for t in rank if t not in homes]
+    seeds = seeds[:8] if all(h in rank[:9] for h in homes) else None
+    if not seeds or len(seeds) < 8:
+        status[f"tabellone_{key}"] = "teste di serie non riconosciute"
+        return
+    seed_no = {t: rank.index(t) + 1 for t in seeds}
+    seeds = sorted(seeds, key=lambda t: seed_no[t])
+    cards = {}
+    for e in season:
+        for s in ("home", "away"):
+            cards.setdefault(nm(e[s]), _team_card(e[s]))
+    # vincitrici del turno prima ancora senza ottavo (l'avversaria delle teste di serie che non hanno giocato)
+    later_names = {nm(e[s]) for g in [r16] + later for e in g for s in ("home", "away")}
+    later_ids = {str(e[s].get("id")) for g in [r16] + later for e in g for s in ("home", "away")}
+    pending = []
+    for e in prev_r16:
+        w = _winner(e, later_ids)
+        cands = [nm(e[w])] if w else ([nm(e["home"]), nm(e["away"])] if e["completed"] else [])
+        pending += [c for c in cands if c not in later_names]
+    pending = sorted(set(pending))
+    # partite secche: probabilità 1-X-2 dal modello (Poisson), rigori al 50%
+    G = np.arange(11)
+    fact = np.array([float(np.prod(np.arange(1, k + 1))) for k in G])
+    pmf = lambda lam: np.exp(-lam) * lam ** G / fact
+    rng = np.random.default_rng(7)
+    lam = lambda h, a: ratings.lambdas(h, a)
+
+    def play(h, a, n, neutral=False):
+        if neutral:
+            l1, l2 = lam(h, a); m1, m2 = lam(a, h)
+            lh, la = (l1 + m2) / 2, (l2 + m1) / 2
+        else:
+            lh, la = lam(h, a)
+        return rng.poisson(lh, n), rng.poisson(la, n)
+    # ottavi in ordine di tabellone
+    ties = []
+    for s in SEED_ORDER:
+        t = seeds[s - 1]
+        ev = next((e for e in r16 if nm(e["home"]) == t or nm(e["away"]) == t), None)
+        opp = None
+        if ev:
+            opp = nm(ev["away"]) if nm(ev["home"]) == t else nm(ev["home"])
+        ties.append({"seed": s, "a": t, "b": opp, "events": [ev] if ev else []})
+    n = BRACKET_SIMS
+    # simulazione: ogni turno produce, per ogni simulazione, l'indice della squadra che passa
+    names = sorted(set(seeds) | set(pending) | {t["b"] for t in ties if t["b"]})
+    ix = {t: i for i, t in enumerate(names)}
+    open_slots = [i for i, t in enumerate(ties) if not t["b"]]
+    opp_draw = np.full((len(ties), n), -1)
+    if open_slots:
+        pool_p = [ix[p] for p in pending] or [None]
+        for k in range(n):
+            pick = rng.permutation(len(pool_p))
+            for j, slot in enumerate(open_slots):
+                opp_draw[slot, k] = pool_p[pick[j % len(pool_p)]] if pool_p[0] is not None else -1
+    out_rounds = []
+
+    def single(ti, home_i, away_i, ev, n):
+        """home_i/away_i: array di indici squadra per simulazione. Ritorna l'indice di chi passa."""
+        if ev and ev["completed"]:
+            w = _winner(ev, later_ids)
+            if w:
+                return np.full(n, ix[nm(ev[w])])
+        win = np.empty(n, dtype=int)
+        pairs = {}
+        for k in range(n):
+            pairs.setdefault((home_i[k], away_i[k]), []).append(k)
+        for (h, a), ks in pairs.items():
+            ks = np.array(ks)
+            if a < 0:
+                win[ks] = h; continue
+            gh, ga = play(names[h], names[a], len(ks))
+            pen = rng.random(len(ks)) < 0.5
+            win[ks] = np.where(gh > ga, h, np.where(gh < ga, a, np.where(pen, h, a)))
+        return win
+    # ottavi
+    cur = []
+    tie_out = []
+    for i, t in enumerate(ties):
+        a_i = np.full(n, ix[t["a"]])
+        b_i = np.full(n, ix[t["b"]]) if t["b"] else opp_draw[i]
+        ev = t["events"][0] if t["events"] else None
+        if ev and nm(ev["home"]) != t["a"]:
+            w = single(i, b_i, a_i, ev, n)
+        else:
+            w = single(i, a_i, b_i, ev, n)
+        cur.append(w)
+        tie_out.append((t, w))
+    out_rounds.append(tie_out)
+    # quarti, semifinali (andata e ritorno), finale
+    slot_seed = [min(SEED_ORDER[2 * i], SEED_ORDER[2 * i + 1]) for i in range(4)]
+    for r in range(3):
+        evs = later[r] if r < len(later) else []
+        nxt, tie_out = [], []
+        for i in range(0, len(cur), 2):
+            wa, wb = cur[i], cur[i + 1]
+            # chi gioca in casa: la squadra dal lato della testa di serie migliore (quarti), ritorno in casa sua (semifinali)
+            ta = {names[x] for x in np.unique(wa)}
+            tb = {names[x] for x in np.unique(wb)}
+            mine = [e for e in evs if {nm(e["home"]), nm(e["away"])} <= (ta | tb) and ({nm(e["home"]), nm(e["away"])} & ta) and ({nm(e["home"]), nm(e["away"])} & tb)]
+            mine.sort(key=lambda e: e["date"])
+            if r == 0:          # quarti, partita secca
+                ev = mine[0] if mine else None
+                if ev and nm(ev["home"]) in tb:
+                    w = single(None, wb, wa, ev, n)
+                else:
+                    w = single(None, wa, wb, ev, n)
+            elif r == 1:        # semifinali: andata in casa della peggiore, ritorno della migliore
+                legs = mine[:2]
+                done = [e for e in legs if e["completed"]]
+                if len(done) == 2:
+                    gA = sum((e["home"]["score"] if nm(e["home"]) in ta else e["away"]["score"]) for e in done)
+                    gB = sum((e["away"]["score"] if nm(e["home"]) in ta else e["home"]["score"]) for e in done)
+                    w2 = _winner(done[1], later_ids)
+                    if gA != gB:
+                        w = wa if gA > gB else wb
+                    elif w2:
+                        w = wa if nm(done[1][w2]) in ta else wb
+                    else:
+                        w = np.where(rng.random(n) < .5, wa, wb)
+                else:
+                    gA = np.zeros(n); gB = np.zeros(n)
+                    for e in done:
+                        a_home = nm(e["home"]) in ta
+                        gA += e["home"]["score"] if a_home else e["away"]["score"]
+                        gB += e["away"]["score"] if a_home else e["home"]["score"]
+                    w = np.empty(n, dtype=int)
+                    pairs = {}
+                    for k in range(n):
+                        pairs.setdefault((wa[k], wb[k]), []).append(k)
+                    for (ha, hb), ks in pairs.items():
+                        ks = np.array(ks)
+                        tot_a, tot_b = gA[ks].copy(), gB[ks].copy()
+                        for leg in range(len(done), 2):
+                            # andata in casa di B, ritorno in casa di A (lato della testa di serie migliore)
+                            if leg == 0:
+                                gb_, ga_ = play(names[hb], names[ha], len(ks))
+                            else:
+                                ga_, gb_ = play(names[ha], names[hb], len(ks))
+                            tot_a += ga_; tot_b += gb_
+                        pen = rng.random(len(ks)) < .5
+                        w[ks] = np.where(tot_a > tot_b, ha, np.where(tot_a < tot_b, hb, np.where(pen, ha, hb)))
+                ev = None
+            else:               # finale in campo neutro
+                ev = mine[0] if mine else None
+                if ev and ev["completed"]:
+                    w = single(None, wa, wb, ev, n)
+                else:
+                    w = np.empty(n, dtype=int)
+                    pairs = {}
+                    for k in range(n):
+                        pairs.setdefault((wa[k], wb[k]), []).append(k)
+                    for (ha, hb), ks in pairs.items():
+                        ks = np.array(ks)
+                        g1, g2 = play(names[ha], names[hb], len(ks), neutral=True)
+                        pen = rng.random(len(ks)) < .5
+                        w[ks] = np.where(g1 > g2, ha, np.where(g1 < g2, hb, np.where(pen, ha, hb)))
+            nxt.append(w)
+            tie_out.append(({"events": mine, "from": (i, i + 1)}, w))
+        out_rounds.append(tie_out)
+        cur = nxt
+    champ_w = cur[0]
+
+    def ev_json(e):
+        return {"id": e["id"], "date": e["date"], "home": tid(nm(e["home"])), "away": tid(nm(e["away"])),
+                "hs": e["home"].get("score") if e["state"] != "pre" else None, "as": e["away"].get("score") if e["state"] != "pre" else None,
+                "hp": e["home"].get("pen"), "ap": e["away"].get("pen"), "state": e["state"], "done": e["completed"],
+                "eid": f"calcio-{key}-{e['id']}"}
+
+    # nel file le squadre sono indicate con l'id ESPN (i nomi vengono tradotti in italiano dopo, le chiavi no)
+    tid = lambda t: (cards.get(t) or {}).get("id") or t
+
+    def dist(w):
+        u, c = np.unique(w, return_counts=True)
+        return sorted([[tid(names[i]), round(float(k) / n, 3)] for i, k in zip(u, c)], key=lambda x: -x[1])
+    rounds_json = []
+    prev_w = None
+    for r, tie_out in enumerate(out_rounds):
+        rj = {"name": ROUND_NAMES[r], "ties": []}
+        for j, (t, w) in enumerate(tie_out):
+            if r == 0:
+                teams_in = [tid(t["a"])] + ([tid(t["b"])] if t["b"] else [])
+                tj = {"seed": t["seed"], "teams": teams_in, "cands": [] if t["b"] else [tid(p) for p in pending]}
+            else:
+                a, b = prev_w[2 * j], prev_w[2 * j + 1]
+                da, db = dist(a), dist(b)
+                tj = {"teams": [x[0][0] for x in (da, db) if len(x) == 1], "side": [da[:4], db[:4]]}
+            tj["events"] = [ev_json(e) for e in t["events"] if e]
+            tj["next"] = dist(w)[:4]
+            rj["ties"].append(tj)
+        rounds_json.append(rj)
+        prev_w = [w for _, w in tie_out]
+    used = {x for x in names}
+    out = {"key": key, "name": cup["name"], "sport": "soccer", "cup": True, "knockout": True, "season": f"{y}/{str(y + 1)[2:]}",
+           "teams": {tid(t): cards[t] for t in used if t in cards},
+           "seeds": [[seed_no[t], tid(t)] for t in seeds],
+           "bracket": rounds_json, "win": dist(champ_w),
+           "updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
+    store.save(PUBLIC_DATA / "leagues" / f"{key}.json", out)
+    status[f"tabellone_{key}"] = f"{len(r16)} ottavi in calendario, {len(pending)} avversarie da definire"

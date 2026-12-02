@@ -13,9 +13,86 @@ const NAT_TABLE_KEYS = ["nations-league", "qual-mondiali", "qual-mondiali-sudame
 const natName = k => (LEAGUES.soccer.find(([x]) => x === k) || [k, k])[1];
 /* coppe europee: classifica della fase a campionato, proiezione e numeri (pipeline/build_cups.py cup_page) */
 const CUP_TABLE_KEYS = [["champions", "Champions League"], ["europa-league", "Europa League"], ["conference", "Conference League"]];
+/* coppe a eliminazione diretta con tabellone (pipeline/build_cups.py cup_bracket) */
+const BRACKET_KEYS = [["coppa-italia", "Coppa Italia"]];
 async function cupTables() {
-  const got = await Promise.all(CUP_TABLE_KEYS.map(async ([k, n]) => [k, n, await leagueData(k)]));
-  return got.filter(([, , L]) => L?.table?.length).map(([k, n]) => [k, n]);
+  const got = await Promise.all([...CUP_TABLE_KEYS, ...BRACKET_KEYS].map(async ([k, n]) => [k, n, await leagueData(k)]));
+  return got.filter(([, , L]) => L?.table?.length || L?.bracket?.length).map(([k, n]) => [k, n]);
+}
+
+/* ------------------------------------------------------------------ tabellone (Coppa Italia) */
+
+/* nella scheda della partita: in che turno siamo, chi aspetta la vincente e chi è favorita per la coppa */
+async function bracketMini(d) {
+  const L = await leagueData(d.league);
+  if (!L?.bracket?.length) return "";
+  const ids = [String(d.home.id), String(d.away.id)];
+  const eid = d.id.split("-").pop();
+  let r = -1, j = -1;
+  L.bracket.forEach((rd, ri) => rd.ties.forEach((t, ti) => { if ((t.events || []).some(e => e.id === eid)) { r = ri; j = ti; } }));
+  const T = id => L.teams?.[id] || { name: id };
+  const nm = id => esc(T(id).short || T(id).name);
+  let line = "";
+  if (r >= 0 && r < L.bracket.length - 1) {
+    const nxt = L.bracket[r + 1].ties[Math.floor(j / 2)];
+    const other = (nxt.side || [])[j % 2 === 0 ? 1 : 0] || [];
+    const tie = L.bracket[r].ties[j];
+    line = `<p>${esc(L.bracket[r].name)}. La vincente ${r + 1 === L.bracket.length - 1 ? "va in finale" : `va ${{ Quarti: "ai quarti", Semifinali: "in semifinale" }[L.bracket[r + 1].name] || "al turno dopo"}`}${other.length ? ` contro ${other.length === 1 ? nm(other[0][0]) : `${nm(other[0][0])} (${Math.round(other[0][1] * 100)}%)${other[1] ? ` o ${nm(other[1][0])} (${Math.round(other[1][1] * 100)}%)` : ""}`}` : ""}.</p>`
+      + `<p>Passa il turno: ${(tie.next || []).filter(x => ids.includes(x[0])).map(x => `${nm(x[0])} <b>${Math.round(x[1] * 100)}%</b>`).join(" · ")}</p>`;
+  }
+  const win = (L.win || []).filter(x => ids.includes(x[0]));
+  const cupLine = win.length ? `<p>Vince la coppa: ${win.map(x => `${nm(x[0])} <b>${Math.round(x[1] * 100)}%</b>`).join(" · ")}</p>` : "";
+  return sec("Tabellone", `<div class="bk-mini">${line}${cupLine}<a class="chip-a" href="#/classifiche/${encodeURIComponent(d.league)}">Apri il tabellone ›</a></div>`, "", "Tabellone coppa");
+}
+
+function bracketView(key, L) {
+  const T = id => L.teams?.[id] || { name: id, short: id };
+  const nm = id => esc(T(id).short || T(id).name);
+  // il posto del logo resta anche se l'immagine non si carica (sennò il nome finiva nella colonna stretta)
+  const logo = id => `<span class="bk-lg"><span class="bk-dot" style="background:${T(id).color ? "#" + String(T(id).color).replace("#", "") : "var(--ink-3)"}"></span>${T(id).logo ? img(T(id).logo, "bk-logo") : ""}</span>`;
+  const p = x => x >= 0.995 ? "" : `${Math.round(x * 100)}%`;
+  const when = d => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "short" }) + " " + new Date(d).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  // gol di una squadra nella partita (o nelle due partite della semifinale)
+  const goals = (t, evs) => evs.filter(e => e.done || e.state === "in").reduce((a, e) => a + (e.home === t ? e.hs : e.as), 0);
+  const pens = (t, evs) => { const e = evs[evs.length - 1]; return e?.done && e.hp != null ? (e.home === t ? e.hp : e.ap) : null; };
+  const row = (t, tie, isWin, isOut) => {
+    const evs = tie.events || [], played = evs.some(e => e.done || e.state === "in");
+    const pass = (tie.next || []).find(x => x[0] === t)?.[1];
+    const pn = pens(t, evs);
+    return `<div class="bk-t ${isWin ? "win" : ""} ${isOut ? "out" : ""}">${logo(t)}<span class="bk-n">${nm(t)}</span>
+      ${played ? `<b class="bk-s">${goals(t, evs)}${pn != null ? `<small>(${pn})</small>` : ""}</b>` : pass != null && !isWin ? `<small class="bk-p">${p(pass)}</small>` : ""}</div>`;
+  };
+  // squadra non ancora decisa: la più probabile con la percentuale, sotto le altre
+  const maybe = side => side?.length ? `<div class="bk-t maybe">${logo(side[0][0])}<span class="bk-n">${nm(side[0][0])}${side.length > 1 ? `<small> o ${side.slice(1, 3).map(x => nm(x[0])).join(", ")}</small>` : ""}</span><small class="bk-p">${p(side[0][1])}</small></div>`
+    : `<div class="bk-t maybe"><span class="bk-lg"></span><span class="bk-n muted">da definire</span></div>`;
+  const tieHtml = (tie, r) => {
+    const evs = tie.events || [];
+    const done = evs.length && evs.every(e => e.done) && (r !== 2 || evs.length === 2);
+    const winner = done && tie.next?.length === 1 ? tie.next[0][0] : null;
+    let rows;
+    if (r === 0) {
+      const [a, b] = tie.teams;
+      rows = row(a, tie, winner === a, winner && winner !== a)
+        + (b ? row(b, tie, winner === b, winner && winner !== b)
+          : `<div class="bk-t maybe"><span class="bk-lg"></span><span class="bk-n">${(tie.cands || []).map(nm).join(" / ") || "da definire"}</span></div>`);
+    } else {
+      rows = (tie.side || []).map(sd => sd.length === 1 ? row(sd[0][0], tie, winner === sd[0][0], winner && winner !== sd[0][0]) : maybe(sd)).join("");
+    }
+    const next = evs.find(e => !e.done);
+    const href = (next || evs[evs.length - 1])?.eid;
+    const foot = next ? `<small class="bk-d">${evs.length > 1 && evs[0].done ? "ritorno " : ""}${when(next.date)}</small>` : r === 0 && !evs.length ? `<small class="bk-d">data da definire</small>` : "";
+    return `<${href ? `a href="#/e/${encodeURIComponent(href)}"` : "div"} class="bk-tie ${winner ? "done" : ""}">${tie.seed ? `<i class="bk-seed">${tie.seed}</i>` : ""}${rows}${foot}</${href ? "a" : "div"}>`;
+  };
+  const cols = (L.bracket || []).map((rd, r) => `<div class="bk-col" style="--k:${r}"><h4>${esc(rd.name)}</h4><div class="bk-ties">${rd.ties.map(t => tieHtml(t, r)).join("")}</div></div>`).join("");
+  const board = `<div class="bk-wrap"><div class="bk">${cols}</div></div>
+    <p class="note">Tocca una partita per aprirla. Le percentuali sono la probabilità stimata di passare il turno (per i turni non ancora definiti, di arrivarci). Fino ai quarti partita secca con i rigori in caso di parità, semifinali andata e ritorno, finale a Roma. Tra parentesi i rigori.</p>`;
+  const win = (L.win || []).slice(0, 10);
+  const max = win[0]?.[1] || 1;
+  const champ = win.length === 1 ? `<div class="cup-top"><b>Vincitrice</b><span>${nm(win[0][0])}</span></div>`
+    : `<div class="bk-win">${win.map(([t, x]) => `<div class="bk-wr">${logo(t)}<span>${nm(t)}</span><i style="--w:${(x / max * 100).toFixed(0)}%"></i><b>${Math.round(x * 100)}%</b></div>`).join("")}</div>
+      <p class="note">Probabilità stimate dal modello simulando ${"20.000"} volte le partite che mancano: restano stime, non certezze.</p>`;
+  return [["tab", "Tabellone", sec(`${esc(L.name)} ${esc(L.season || "")}`, board, "", `Tabellone ${key}`)],
+    ["win", "Chi vince", sec("Chi vince la coppa", champ, "", `Vincitrice ${key}`)]];
 }
 /* quelle con partite in elenco e un file di classifica */
 async function natTables() {
@@ -59,7 +136,7 @@ async function showStandings(key) {
     $app.querySelector('.tbl-leagues [aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest" });
     return;
   }
-  if (!L || !L.table?.length) {
+  if (!L || (!L.table?.length && !L.bracket?.length)) {
     $app.innerHTML = backBtn("Partite") + `<h1 class="page-h">Classifiche</h1>` + chips + `<div class="empty"><b>Classifica non ancora disponibile</b>Compare dopo il prossimo aggiornamento dei dati.</div>`;
     return;
   }
@@ -74,6 +151,14 @@ async function showStandings(key) {
           <span>${r.w}</span><span>${r.l}</span><span>${(r.pct * 100).toFixed(0)}</span>${form(r.form)}</a>`).join("")}</div>`, "", `Classifica NBA ${g}`);
     };
     body = grp("Est") + grp("Ovest") + `<p class="note">In verde le prime 6 di ogni conference (playoff diretti), in giallo dalla 7ª alla 10ª (play-in). Forma: ultime 5, la più recente a destra.</p>`;
+  } else if (L.bracket?.length) {
+    $app.innerHTML = backBtn("Partite") + `<h1 class="page-h">Classifiche</h1>` + chips + tabsView("std", bracketView(key, L));
+    wire("std");
+    requestAnimationFrame(() => {     // il tabellone scorre di lato: si parte dal turno in corso
+      const col = [...$app.querySelectorAll(".bk-col")].find(c => c.querySelector("a.bk-tie:not(.done)"));
+      if (col) col.closest(".bk-wrap").scrollLeft = Math.max(0, col.offsetLeft - 8);
+    });
+    return;
   } else if (L.cup) {
     const r = cupTabs(key, L, mark, form);
     const rounds = L.rounds?.length ? roundsBox(key, L) : "";
@@ -242,13 +327,13 @@ function cupTabs(key, L, mark, form) {
 let STD_ALL = [];
 const STD_GROUPS = [["Italia", ["serie-a", "serie-b"]], ["Grandi campionati europei", ["premier-league", "la-liga", "bundesliga", "ligue-1"]],
   ["Altri campionati europei", ["championship", "eredivisie", "super-lig", "scozia", "belgio", "primeira-liga", "eliteserien"]],
-  ["Coppe europee", ["champions", "europa-league", "conference"]],
+  ["Coppe", ["coppa-italia", "champions", "europa-league", "conference"]],
   ["Americhe, Asia e Oceania", ["mls", "brasileirao", "argentina", "j1", "a-league", "saudi"]], ["Basket", ["nba"]], ["Motori", ["f1"]]];
 const STD_KW = { "serie-a": "italia calcio", "serie-b": "italia calcio cadetteria", "premier-league": "inghilterra england premier calcio", "championship": "inghilterra england calcio",
   "la-liga": "spagna liga calcio", "bundesliga": "germania calcio", "ligue-1": "francia calcio", "eredivisie": "olanda paesi bassi calcio", "super-lig": "turchia calcio",
   "scozia": "scozia premiership calcio", "belgio": "belgio pro league calcio", "primeira-liga": "portogallo calcio", "eliteserien": "norvegia calcio",
   "mls": "usa stati uniti america calcio", "j1": "giappone j league calcio", "brasileirao": "brasile serie a calcio", "argentina": "argentina liga profesional calcio", "a-league": "australia a-league aleague oceania calcio", "saudi": "arabia saudita saudi pro league ronaldo al nassr calcio",
-  "champions": "champions league coppa europa ucl", "europa-league": "europa league uel coppa", "conference": "conference league uecl coppa",
+  "coppa-italia": "coppa italia tabellone eliminazione diretta", "champions": "champions league coppa europa ucl", "europa-league": "europa league uel coppa", "conference": "conference league uecl coppa",
   "nba": "basket pallacanestro usa", "f1": "formula 1 f1 motori auto piloti costruttori" };
 function standingsSheet() {
   const nameOf = k => (STD_ALL.find(([x]) => x === k) || [k, k])[1];
@@ -490,6 +575,7 @@ function roundIt(r) {
    il resto si apre con "Tutta la classifica". NBA: la conference di ciascuna squadra. */
 async function matchTable(d) {
   if (!["soccer", "nba"].includes(d.sport) || !d.home?.id || !d.away?.id) return "";
+  if (BRACKET_KEYS.some(([k]) => k === d.league)) return bracketMini(d);
   const natl = d.cup === "national", cupT = CUP_TABLE_KEYS.some(([k]) => k === d.league);
   const lk = natl || cupT ? d.league : d.home.lk || d.league;
   if (!cupT && (natl ? !NAT_TABLE_KEYS.includes(lk) : (!lk || lk !== (d.away.lk || d.league) || !TABLE_LEAGUES.some(([k]) => k === lk)))) return "";

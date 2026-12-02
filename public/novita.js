@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-02", t: "Tabellone della Coppa Italia", items: [
+    "In Classifiche → Coppa Italia c'è il tabellone dagli ottavi alla finale, con risultati, date e la probabilità stimata di passare ogni turno; nella scheda «Chi vince» le favorite per la coppa.",
+    "Nella scheda di una partita di Coppa Italia: chi aspetta la vincente e le probabilità di passare il turno. Aggiunto anche il logo della Coppa Italia." ] },
   { d: "2026-12-02", t: "Coppa Italia", items: [
     "Arriva la Coppa Italia: pronostici, diretta e notifiche come per le altre coppe, con il filtro «Coppa Italia» nell'elenco. Contano le partite tra squadre di Serie A e B; si vede gratis su Mediaset." ] },
   { d: "2026-11-28", t: "Formazioni nel posto giusto", items: [

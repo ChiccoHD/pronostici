@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:40+00:00",
+ "updated": "2026-12-03T18:55+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -188,7 +188,7 @@
     "partite_in_arrivo": 17,
     "foto_giocatori": "Wikipedia 194, da controllare 395, ESPN 10"
    },
-   "aggiornato": "2026-12-03T17:38+00:00"
+   "aggiornato": "2026-12-03T18:54+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -202,7 +202,7 @@
    },
    "partite_in_arrivo": 14,
    "partite_stagione": 322,
-   "aggiornato": "2026-12-03T17:39+00:00"
+   "aggiornato": "2026-12-03T18:55+00:00"
   },
   "tennis": {
    "atp": {
@@ -211,11 +211,11 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12529 incontri (+2)",
+    "storico": "12531 incontri (+2)",
     "classifica": "150 giocatori in classifica",
-    "espn": "8 incontri in programma"
+    "espn": "5 incontri in programma"
    },
-   "aggiornato": "2026-12-03T17:39+00:00"
+   "aggiornato": "2026-12-03T18:55+00:00"
   },
   "coppe": {
    "uomini": {
@@ -300,7 +300,7 @@
     "espn_uefa.wchampions": "174 giocate, 12 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-03T17:39+00:00"
+   "aggiornato": "2026-12-03T18:54+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -337,20 +337,20 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-03T17:39+00:00"
+   "aggiornato": "2026-12-03T18:55+00:00"
   },
   "risultati": {
-   "esiti": "4 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2026-12-03T17:40+00:00"
+   "esiti": "3 nuovi esiti, 1 calendari letti",
+   "aggiornato": "2026-12-03T18:55+00:00"
   },
   "archivio": {
-   "partite": 940,
-   "nuove": 4
+   "partite": 942,
+   "nuove": 2
   },
   "taratura": {
    "soccer": "x0.95 su 622 partite",
    "nba": "x1.14 su 162 partite",
-   "tennis": "x1.01 su 154 partite",
+   "tennis": "x1.01 su 156 partite",
    "partite_ritoccate": 398
   },
   "f1": {
@@ -367,13 +367,13 @@
    },
    "mercato_23": "95 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-03T17:40+00:00"
+   "aggiornato": "2026-12-03T18:55+00:00"
   },
   "quote_in_movimento": 7,
   "turnover": {
    "ok": true,
    "partite": 15,
-   "richieste": 3
+   "richieste": 9
   },
   "controllo": {
    "ok": true,

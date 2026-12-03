@@ -921,6 +921,7 @@ def main():
         return
     if "classifiche_tennis" in sys.argv[1:]:
         # classifiche WTA/ATP da ESPN: esistono, quante righe, che campi
+        import json as _json
         out(f"# Classifiche tennis ESPN — {date.today()}\n")
         for tour in ("wta", "atp"):
             for url in (f"{espn.SITE}/tennis/{tour}/rankings",
@@ -931,10 +932,10 @@ def main():
                     out(f"- {url}: errore {e}"); continue
                 out(f"- {url}: chiavi {list(js)[:8]}")
                 rk = js.get("rankings") or js.get("items") or []
-                out(f"  - rankings: {len(rk)} — primo: {json.dumps(rk[0], ensure_ascii=False)[:600] if rk else None}")
+                out(f"  - rankings: {len(rk)} — primo: {_json.dumps(rk[0], ensure_ascii=False)[:600] if rk else None}")
                 if rk and isinstance(rk[0], dict):
                     ranks = rk[0].get("ranks") or []
-                    out(f"  - righe {len(ranks)}; esempi {json.dumps(ranks[:2], ensure_ascii=False)[:700]}")
+                    out(f"  - righe {len(ranks)}; esempi {_json.dumps(ranks[:2], ensure_ascii=False)[:700]}")
                     names = [(r.get("athlete") or {}).get("displayName") for r in ranks]
                     for who in ("Podrez", "Falkowska", "Sinner"):
                         hit = [(r.get("current"), (r.get("athlete") or {}).get("displayName")) for r in ranks if who in str((r.get("athlete") or {}).get("displayName"))]

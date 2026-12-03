@@ -1,5 +1,26 @@
-# Logo e turni ESPN — 2026-12-02
+# Classifiche tennis ESPN — 2026-12-03
 
-- `ita.coppa_italia` id 3956 'Coppa Italia' loghi ['https://a.espncdn.com/i/leaguelogos/soccer/500/2192.png']
-  - calendario {'label': 'Coppa Italia', 'value': None, 'startDate': '2026-07-01T04:00Z', 'endDate': '2027-07-01T03:59Z'}
-- 2026-12-01T20:00Z Genoa at Internazionale — season {'year': 2026, 'type': 14343, 'slug': 'round-of-16'} notes [] type None
+- https://site.api.espn.com/apis/site/v2/sports/tennis/wta/rankings: chiavi ['sports', 'leagues', 'rankings', 'availableRankings']
+  - rankings: 1 — primo: {"id": "2", "name": "WTA", "shortName": "WTA", "type": "wta", "ranks": [{"current": 1, "previous": 1, "points": 8099.0, "trend": "-", "athlete": {"id": "3126", "uid": "s:850~a:3126", "guid": "ae8f3eaf-8166-d650-d429-6200edef59fd", "firstName": "Elena", "lastName": "Rybakina", "displayName": "Elena Rybakina", "shortname": "E. Rybakina", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/3126/elena-rybakina", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en-US",
+  - righe 150; esempi [{"current": 1, "previous": 1, "points": 8099.0, "trend": "-", "athlete": {"id": "3126", "uid": "s:850~a:3126", "guid": "ae8f3eaf-8166-d650-d429-6200edef59fd", "firstName": "Elena", "lastName": "Rybakina", "displayName": "Elena Rybakina", "shortname": "E. Rybakina", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/3126/elena-rybakina", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en-US", "rel": ["stats", "desktop", "athlete"], "href": "https://www.espn.com/null/player/stats/_/id/3126/elena-rybakina", "text": "Stats", "shortText": "Stats", "isExternal": fa
+  - Podrez: [(120, 'Veronika Podrez')]
+  - Falkowska: []
+  - Sinner: []
+- https://sports.core.api.espn.com/v2/sports/tennis/leagues/wta/rankings: chiavi ['count', 'pageIndex', 'pageSize', 'pageCount', 'items']
+  - rankings: 1 — primo: {"$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/wta/seasons/2026/types/2/weeks/48/rankings/2?lang=en&region=us"}
+  - righe 0; esempi []
+  - Podrez: []
+  - Falkowska: []
+  - Sinner: []
+- https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings: chiavi ['sports', 'leagues', 'rankings', 'availableRankings']
+  - rankings: 1 — primo: {"id": "1", "name": "ATP", "shortName": "ATP", "type": "atp", "ranks": [{"current": 1, "previous": 1, "points": 10350.0, "trend": "-", "athlete": {"id": "2375", "uid": "s:850~a:2375", "guid": "fd06b6ea-593b-d5b3-da2b-767ec3e4232c", "firstName": "Alexander", "lastName": "Zverev", "displayName": "Alexander Zverev", "shortname": "A. Zverev", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/2375/alexander-zverev", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en
+  - righe 150; esempi [{"current": 1, "previous": 1, "points": 10350.0, "trend": "-", "athlete": {"id": "2375", "uid": "s:850~a:2375", "guid": "fd06b6ea-593b-d5b3-da2b-767ec3e4232c", "firstName": "Alexander", "lastName": "Zverev", "displayName": "Alexander Zverev", "shortname": "A. Zverev", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/2375/alexander-zverev", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en-US", "rel": ["stats", "desktop", "athlete"], "href": "https://www.espn.com/null/player/stats/_/id/2375/alexander-zverev", "text": "Stats", "shortText": "Stats", "isExtern
+  - Podrez: []
+  - Falkowska: []
+  - Sinner: [(2, 'Jannik Sinner')]
+- https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/rankings: chiavi ['count', 'pageIndex', 'pageSize', 'pageCount', 'items']
+  - rankings: 1 — primo: {"$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/types/2/weeks/48/rankings/1?lang=en&region=us"}
+  - righe 0; esempi []
+  - Podrez: []
+  - Falkowska: []
+  - Sinner: []

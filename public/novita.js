@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-03", t: "Tennis più preciso", items: [
+    "Corretto il disallineamento delle scritte «quota equa» sotto i cerchi delle percentuali.",
+    "Tennis: chi compare per la prima volta (soprattutto dalle qualificazioni) parte da un Elo più basso, così vincere contro esordienti non gonfia più il punteggio. Nella scheda e nella pagina del giocatore c'è anche la posizione in classifica mondiale (prime 150)." ] },
   { d: "2026-12-02", t: "Tabellone della Coppa Italia", items: [
     "In Classifiche → Coppa Italia c'è il tabellone dagli ottavi alla finale, con risultati, date e la probabilità stimata di passare ogni turno; nella scheda «Chi vince» le favorite per la coppa.",
     "Nella scheda di una partita di Coppa Italia: chi aspetta la vincente e le probabilità di passare il turno. Aggiunto anche il logo della Coppa Italia." ] },

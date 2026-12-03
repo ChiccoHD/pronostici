@@ -84,7 +84,7 @@ function bracketView(key, L) {
     return `<${href ? `a href="#/e/${encodeURIComponent(href)}"` : "div"} class="bk-tie ${winner ? "done" : ""}">${tie.seed ? `<i class="bk-seed">${tie.seed}</i>` : ""}${rows}${foot}</${href ? "a" : "div"}>`;
   };
   const cols = (L.bracket || []).map((rd, r) => `<div class="bk-col" style="--k:${r}"><h4>${esc(rd.name)}</h4><div class="bk-ties">${rd.ties.map(t => tieHtml(t, r)).join("")}</div></div>`).join("");
-  const board = `<div class="bk-wrap"><div class="bk">${cols}</div></div>
+  const board = `<div class="bk-wrap"><div class="bk-grid">${cols}</div></div>
     <p class="note">Tocca una partita per aprirla. Le percentuali sono la probabilità stimata di passare il turno (per i turni non ancora definiti, di arrivarci). Fino ai quarti partita secca con i rigori in caso di parità, semifinali andata e ritorno, finale a Roma. Tra parentesi i rigori.</p>`;
   const win = (L.win || []).slice(0, 10);
   const max = win[0]?.[1] || 1;
@@ -539,7 +539,7 @@ async function showPlayer(tour, name) {
   const photo = P.photo !== undefined ? P.photo : headshot("tennis", P.pid);
   const head = `<div class="board team-head"><span class="th-lg">${leagueMark(tour)}${tour.toUpperCase()}</span>
     <div class="th-logo">${photo ? `<span class="pl-ph">${img(photo, "pphoto")}${img(P.flag, "tflag")}</span>` : img(P.flag, "tflag big")}</div>
-    <h1>${esc(P.name)}</h1><div class="th-sub">${[esc(P.country || ""), P.seed ? `testa di serie ${P.seed} nel torneo in corso` : ""].filter(Boolean).join(", ")}</div>
+    <h1>${esc(P.name)}</h1><div class="th-sub">${[esc(P.country || ""), P.wrank ? `n. ${P.wrank} della classifica mondiale` : "", P.seed ? `testa di serie ${P.seed} nel torneo in corso` : ""].filter(Boolean).join(", ")}</div>
     <div class="th-sub">${P.year.w} vinte e ${P.year.l} perse quest'anno · Elo ${P.elo}</div>
     ${P.streak?.n >= 2 ? `<div class="th-sub"><b>${P.streak.res === "V" ? "Vince" : "Perde"} da ${P.streak.n} incontri</b></div>` : ""}
     <div class="th-form">${formSeq(P.last.slice(0, 10).map(x => x.res))}<small>ultimi 10, il più recente a sinistra</small></div>

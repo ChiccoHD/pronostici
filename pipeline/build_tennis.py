@@ -122,6 +122,29 @@ def _tournaments(tour, todo, results, elo, today, index) -> list[dict]:
     return out
 
 
+def _rankings(tour: str, today: date, status: dict) -> dict:
+    """Classifica mondiale ESPN (prime 150, una richiesta per circuito). Si tiene una fotografia a settimana in
+    data/cache/tennis/rank_<circuito>.json: per ora è solo informazione nel sito, la storia servirà a provarla nel modello."""
+    path = CACHE / "tennis" / f"rank_{tour}.json"
+    cache = store.load(path, {"weeks": {}})
+    week = (today - timedelta(days=today.weekday())).isoformat()
+    if week not in cache["weeks"]:
+        try:
+            js = espn.http.get_json(f"{espn.SITE}/tennis/{tour}/rankings", tries=2) or {}
+            rows = ((js.get("rankings") or [{}])[0] or {}).get("ranks") or []
+            got = {(r.get("athlete") or {}).get("displayName"): r.get("current") for r in rows if r.get("current")}
+            got.pop(None, None)
+            if got:
+                cache["weeks"][week] = got
+                cache["weeks"] = dict(sorted(cache["weeks"].items())[-104:])
+                store.save(path, cache)
+        except Exception as ex:
+            status["classifica"] = f"errore: {type(ex).__name__}"
+    last = cache["weeks"][max(cache["weeks"])] if cache["weeks"] else {}
+    status["classifica"] = status.get("classifica") or f"{len(last)} giocatori in classifica"
+    return last
+
+
 def build(today: date):
     index, reliability, status_all = [], {}, {}
     tours_out = []
@@ -134,7 +157,8 @@ def build(today: date):
                 status_all[tour] = {**status, "errore": "storico insufficiente"}
                 continue
             sc = Scorer()
-            elo = T.build_elo(results, scorer=sc, score_from=(today - timedelta(days=365)).isoformat())
+            elo = T.build_elo(results, scorer=sc, score_from=(today - timedelta(days=365)).isoformat(), tour=tour)
+            ranks = _rankings(tour, today, status)
             bt = sc.summary()
             reliability[tour] = {"name": tour.upper(), "win": bt}
             known = {m["w"] for m in results} | {m["l"] for m in results}
@@ -158,6 +182,8 @@ def build(today: date):
                         else {"name": p["name"], "matches_known": 0}
                     s["display"] = p["name"]
                     s["rank"] = p.get("rank") or s.get("rank")
+                    if ranks.get(p["name"]):
+                        s["wrank"] = ranks[p["name"]]          # classifica mondiale (solo informazione, prime 150)
                     s["country"] = p.get("country")
                     s["cc"] = p.get("cc")
                     s["flag"] = p.get("flag")
@@ -173,7 +199,8 @@ def build(today: date):
                     if p["name"] not in profiles:
                         pr = T.player_profile(results, p["name"], elo, today.isoformat())
                         profiles[p["name"]] = {**pr, "country": p.get("country"), "flag": p.get("flag"), "pid": s.get("pid"),
-                                               "seed": p.get("rank"), **({"photo": s["photo"]} if "photo" in s else {})}
+                                               "seed": p.get("rank"), "wrank": ranks.get(p["name"]),
+                                               **({"photo": s["photo"]} if "photo" in s else {})}
                 detail = {
                     "id": f"tennis-{tour}-{m['id']}", "sport": "tennis", "league": tour,
                     "league_name": f"{tour.upper()} · {m['tournament']}", "tournament": m["tournament"],

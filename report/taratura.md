@@ -133,3 +133,21 @@ Prova sulle partite di coppa dal settembre 2025 (746 partite, log-loss 1X2): il 
 - solo squadre senza campionato: b 0 → 0,9872, b 0,2 → 0,9871 (nessun guadagno)
 - tutte le squadre: b 0,3 → 0,949; 0,45 → 0,941; **0,6 → 0,9406**; 0,8 → 0,953; 1,0 → 0,982; 1,25 → 1,047
 Il modello prima sottostimava le differenze fra campionati (taratura: previste 40-50% uscite 53%). Scelta automatica ogni settimana (`_prior_level`).
+
+## Tennis: Elo di partenza per chi compare per la prima volta (dicembre 2026)
+
+Caso: Podrez-Falkowska (WTA 125 Angers) al 47-53% contro una quota bet365 di 5,50 per Falkowska. Falkowska aveva
+raccolto molte vittorie nelle qualificazioni contro esordienti, che partivano a 1500 (la media del circuito): batterle
+valeva troppo. Prova sugli ultimi 12 mesi (tutti gli incontri completati, previsione prima dell'incontro):
+
+| esordio (tabellone / qualificazioni) | WTA log-loss | ATP log-loss |
+|---|---|---|
+| 1500 / 1500 (prima) | 0,638 | 0,640 |
+| −150 / −250 | 0,618 | **0,629** |
+| −200 / −300 | **0,618** | 0,629 |
+
+Scelti WTA −200/−300 e ATP −150/−250 (`NEW_OFF`), solo dopo i primi 120 giorni dello storico. Un bonus per le teste
+di serie non migliora (provato da 0 a 120 punti). La classifica mondiale ESPN (prime 150) ora si salva ogni settimana
+(`data/cache/tennis/rank_<circuito>.json`) e si mostra nel sito; per provarla nel modello serve qualche mese di storia
+(una sola fotografia di oggi falserebbe la prova). Con il nuovo Elo Podrez-Falkowska resta vicina al 50%: la
+differenza col mercato viene soprattutto dai tornei ITF, che ESPN non copre.

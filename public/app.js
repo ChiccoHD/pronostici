@@ -1831,7 +1831,8 @@ function nbaPlayers(d, cH, cA) {
 function tennisView(d) {
   const m = d.markets, P = d.players;
   const [cH, cA] = flagColors(P.home.cc, P.away.cc);
-  const sub = p => [p.country || (p.cc ? p.cc.toUpperCase() : ""), p.rank ? `testa di serie ${p.rank}` : "", p.elo ? `Elo ${p.elo}` : ""].filter(Boolean).join(", ");
+  const tourUp = String(d.league || "").toUpperCase();
+  const sub = p => [p.country || (p.cc ? p.cc.toUpperCase() : ""), p.wrank ? `n. ${p.wrank} ${tourUp}` : "", p.rank ? `testa di serie ${p.rank}` : "", p.elo ? `Elo ${p.elo}` : ""].filter(Boolean).join(", ");
   // foto: quella trovata dalla raccolta dati (ESPN o Wikipedia); "" = nessuna foto, resta la bandiera
   const ph = p => p.photo !== undefined ? p.photo : headshot("tennis", p.pid);
   d = { ...d, home: { ...d.home, cc: P.home.cc, flag: P.home.flag, photo: ph(P.home), href: playerHref(d.league, d.home.name) },

@@ -17,6 +17,12 @@ P0 = {("atp", "Hard"): 0.645, ("atp", "Clay"): 0.625, ("atp", "Grass"): 0.665,
 # Tarati rifacendo le previsioni sugli incontri passati (vedi report/taratura.md)
 K_BASE, K_SHAPE = 300, 0.5   # quanto si muove l'Elo dopo ogni incontro: tanto all'inizio, meno con l'esperienza
 SURFACE_BLEND = 0.3          # peso dell'Elo sulla superficie rispetto a quello generale
+# Chi compare per la prima volta (dopo i primi mesi dello storico) non parte dalla media del circuito ma più in basso,
+# e ancora più in basso se arriva dalle qualificazioni: prima i nuovi partivano a 1500 e chi batteva molte
+# esordienti delle qualificazioni saliva troppo (dicembre 2026, Podrez-Falkowska). Prova sugli ultimi 12 mesi
+# (report/taratura.md): log-loss WTA 0,638 → 0,618, ATP 0,640 → 0,629.
+NEW_OFF = {"wta": (200, 300), "atp": (150, 250)}   # (esordio nel tabellone principale, esordio nelle qualificazioni)
+NEW_WARM_DAYS = 120          # nei primi mesi dello storico tutti sono "nuovi": lì si parte da 1500
 
 
 def k_factor(n):
@@ -56,13 +62,28 @@ class Elo:
         self.last[w] = self.last[l] = d
 
 
-def build_elo(matches, until: str | None = None, scorer: Scorer | None = None, score_from: str = "9999"):
+def build_elo(matches, until: str | None = None, scorer: Scorer | None = None, score_from: str = "9999",
+              tour: str | None = None):
     elo = Elo()
-    for m in sorted(matches, key=lambda x: x["date"]):
+    ms = sorted(matches, key=lambda x: x["date"])
+    off = NEW_OFF.get(tour)
+    warm_until = (date.fromisoformat(ms[0]["date"]) + timedelta(days=NEW_WARM_DAYS)).isoformat() if ms and off else None
+    seen = set()
+    for m in ms:
         if until and m["date"] >= until:
             break
         if m["comment"] not in ("Completed", "Retired"):
             continue
+        if off:
+            q = "qualif" in (m.get("round") or "").lower()
+            for p in (m["w"], m["l"]):
+                if p not in seen:
+                    seen.add(p)
+                    if m["date"] > warm_until:
+                        start = 1500.0 - off[1 if q else 0]
+                        elo.r[p] = start
+                        for sf in ("Hard", "Clay", "Grass"):
+                            elo.rs[(p, sf)] = start
         if scorer is not None and m["date"] >= score_from and m["comment"] == "Completed":
             p = elo.prob(m["w"], m["l"], m["surface"])
             # Orientamento casuale ma stabile per non sapere chi ha vinto

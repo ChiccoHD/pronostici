@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:55+00:00",
+ "updated": "2026-12-03T12:11+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -16,9 +16,9 @@
    },
    "premier-league": {
     "football-data": "ok",
-    "xg": "football-data, 120 partite",
+    "xg": "football-data, 129 partite",
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
-    "xg_partite": 120,
+    "xg_partite": 129,
     "espn": "ok",
     "espn_tabellini": "129 partite",
     "meteo": "11 partite",
@@ -27,9 +27,9 @@
    },
    "la-liga": {
     "football-data": "ok",
-    "xg": "football-data, 139 partite",
+    "xg": "football-data, 141 partite",
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
-    "xg_partite": 139,
+    "xg_partite": 141,
     "espn": "ok",
     "espn_tabellini": "141 partite",
     "meteo": "10 partite",
@@ -100,8 +100,8 @@
    },
    "scozia": {
     "football-data": "ok",
-    "xg": "football-data, 89 partite",
-    "xg_partite": 89,
+    "xg": "football-data, 95 partite",
+    "xg_partite": 95,
     "espn": "ok",
     "espn_tabellini": "95 partite",
     "meteo": "6 partite",
@@ -168,7 +168,7 @@
     "espn_tabellini": "30 partite",
     "meteo": "3 partite",
     "partite_in_arrivo": 9,
-    "foto_giocatori": "senza foto 90, Wikipedia 119, TheSportsDB 86, ESPN 6, da controllare 7"
+    "foto_giocatori": "senza foto 94, Wikipedia 119, TheSportsDB 89, ESPN 6"
    },
    "argentina": {
     "football-data": "ok",
@@ -177,7 +177,7 @@
     "espn_tabellini": "507 partite",
     "meteo": "2 partite",
     "partite_in_arrivo": 2,
-    "foto_giocatori": "ESPN 6, Wikipedia 24, da controllare 39"
+    "foto_giocatori": "ESPN 6, Wikipedia 24, TheSportsDB 1, senza foto 1, da controllare 37"
    },
    "saudi": {
     "espn": "ok",
@@ -188,7 +188,7 @@
     "partite_in_arrivo": 19,
     "foto_giocatori": "Wikipedia 218, da controllare 440, ESPN 12"
    },
-   "aggiornato": "2026-12-03T09:54+00:00"
+   "aggiornato": "2026-12-03T12:09+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -202,7 +202,7 @@
    },
    "partite_in_arrivo": 14,
    "partite_stagione": 322,
-   "aggiornato": "2026-12-03T09:55+00:00"
+   "aggiornato": "2026-12-03T12:10+00:00"
   },
   "tennis": {
    "atp": {
@@ -215,7 +215,7 @@
     "classifica": "150 giocatori in classifica",
     "espn": "10 incontri in programma"
    },
-   "aggiornato": "2026-12-03T09:55+00:00"
+   "aggiornato": "2026-12-03T12:10+00:00"
   },
   "coppe": {
    "uomini": {
@@ -226,7 +226,7 @@
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "18568 di campionato, 817 di coppa",
+    "partite_modello": "18585 di campionato, 817 di coppa",
     "nazioni_squadre": "33 su 40 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
@@ -300,7 +300,7 @@
     "espn_uefa.wchampions": "174 giocate, 12 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-03T09:55+00:00"
+   "aggiornato": "2026-12-03T12:10+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -337,11 +337,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-03T09:55+00:00"
+   "aggiornato": "2026-12-03T12:10+00:00"
   },
   "risultati": {
-   "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-03T09:55+00:00"
+   "esiti": "0 nuovi esiti, 1 calendari letti",
+   "aggiornato": "2026-12-03T12:11+00:00"
   },
   "archivio": {
    "partite": 934,
@@ -367,9 +367,9 @@
    },
    "mercato_23": "86 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-03T09:55+00:00"
+   "aggiornato": "2026-12-03T12:11+00:00"
   },
-  "quote_in_movimento": 6,
+  "quote_in_movimento": 7,
   "turnover": {
    "ok": true,
    "partite": 15,

@@ -918,6 +918,28 @@ def main():
         f1_check()
         _write()
         return
+    if "classifiche_tennis" in sys.argv[1:]:
+        # classifiche WTA/ATP da ESPN: esistono, quante righe, che campi
+        out(f"# Classifiche tennis ESPN — {date.today()}\n")
+        for tour in ("wta", "atp"):
+            for url in (f"{espn.SITE}/tennis/{tour}/rankings",
+                        f"https://sports.core.api.espn.com/v2/sports/tennis/leagues/{tour}/rankings"):
+                try:
+                    js = http.get_json(url, tries=2) or {}
+                except Exception as e:
+                    out(f"- {url}: errore {e}"); continue
+                out(f"- {url}: chiavi {list(js)[:8]}")
+                rk = js.get("rankings") or js.get("items") or []
+                out(f"  - rankings: {len(rk)} — primo: {json.dumps(rk[0], ensure_ascii=False)[:600] if rk else None}")
+                if rk and isinstance(rk[0], dict):
+                    ranks = rk[0].get("ranks") or []
+                    out(f"  - righe {len(ranks)}; esempi {json.dumps(ranks[:2], ensure_ascii=False)[:700]}")
+                    names = [(r.get("athlete") or {}).get("displayName") for r in ranks]
+                    for who in ("Podrez", "Falkowska", "Sinner"):
+                        hit = [(r.get("current"), (r.get("athlete") or {}).get("displayName")) for r in ranks if who in str((r.get("athlete") or {}).get("displayName"))]
+                        out(f"  - {who}: {hit}")
+        _write()
+        return
     if "logo" in sys.argv[1:]:
         # logo e nomi dei turni di una competizione ESPN (es. logo ita.coppa_italia)
         out(f"# Logo e turni ESPN — {date.today()}\n")

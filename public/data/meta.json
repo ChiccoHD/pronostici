@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:42+00:00",
+ "updated": "2026-12-03T22:25+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -20,10 +20,10 @@
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
     "xg_partite": 129,
     "espn": "ok",
-    "espn_tabellini": "129 partite",
-    "meteo": "11 partite",
-    "partite_in_arrivo": 20,
-    "foto_giocatori": "Wikipedia 561, ESPN 53, senza foto 22, TheSportsDB 64"
+    "espn_tabellini": "130 partite",
+    "meteo": "10 partite",
+    "partite_in_arrivo": 19,
+    "foto_giocatori": "Wikipedia 536, ESPN 49, TheSportsDB 60, senza foto 20"
    },
    "la-liga": {
     "football-data": "ok",
@@ -188,7 +188,7 @@
     "partite_in_arrivo": 16,
     "foto_giocatori": "Wikipedia 179, da controllare 374, ESPN 10"
    },
-   "aggiornato": "2026-12-03T21:40+00:00"
+   "aggiornato": "2026-12-03T22:24+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -202,7 +202,7 @@
    },
    "partite_in_arrivo": 14,
    "partite_stagione": 322,
-   "aggiornato": "2026-12-03T21:42+00:00"
+   "aggiornato": "2026-12-03T22:25+00:00"
   },
   "tennis": {
    "atp": {
@@ -211,22 +211,22 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12534 incontri (+2)",
+    "storico": "12534 incontri (+0)",
     "classifica": "150 giocatori in classifica",
     "espn": "5 incontri in programma"
    },
-   "aggiornato": "2026-12-03T21:42+00:00"
+   "aggiornato": "2026-12-03T22:25+00:00"
   },
   "coppe": {
    "uomini": {
     "espn_uefa.champions": "279 giocate, 12 giorni controllati",
     "espn_uefa.europa": "279 giocate, 12 giorni controllati",
     "espn_uefa.europa.conf": "224 giocate, 12 giorni controllati",
-    "espn_ita.coppa_italia": "35 giocate, 25 giorni controllati",
+    "espn_ita.coppa_italia": "36 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "18585 di campionato, 817 di coppa",
+    "partite_modello": "18585 di campionato, 818 di coppa",
     "nazioni_squadre": "33 su 40 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
@@ -251,7 +251,7 @@
     "classifica_europa-league": "36 squadre (ESPN)",
     "in_arrivo_conference": 36,
     "classifica_conference": "36 squadre (ESPN)",
-    "in_arrivo_coppa-italia": 3,
+    "in_arrivo_coppa-italia": 2,
     "tabellone_coppa-italia": "5 ottavi in calendario, 3 avversarie da definire",
     "squadre_senza_campionato": [
      "Ararat-Armenia",
@@ -300,7 +300,7 @@
     "espn_uefa.wchampions": "174 giocate, 12 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-03T21:41+00:00"
+   "aggiornato": "2026-12-03T22:25+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -337,18 +337,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-03T21:42+00:00"
+   "aggiornato": "2026-12-03T22:25+00:00"
   },
   "risultati": {
-   "esiti": "1 nuovi esiti, 1 calendari letti",
-   "aggiornato": "2026-12-03T21:42+00:00"
+   "esiti": "2 nuovi esiti, 2 calendari letti",
+   "aggiornato": "2026-12-03T22:25+00:00"
   },
   "archivio": {
-   "partite": 945,
-   "nuove": 1
+   "partite": 947,
+   "nuove": 2
   },
   "taratura": {
-   "soccer": "x0.95 su 623 partite",
+   "soccer": "x0.95 su 625 partite",
    "nba": "x1.14 su 162 partite",
    "tennis": "x1.00 su 158 partite",
    "partite_ritoccate": 396
@@ -367,13 +367,13 @@
    },
    "mercato_23": "95 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-03T21:42+00:00"
+   "aggiornato": "2026-12-03T22:25+00:00"
   },
   "quote_in_movimento": 5,
   "turnover": {
    "ok": true,
    "partite": 16,
-   "richieste": 2
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

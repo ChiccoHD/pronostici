@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T12:57+00:00",
+ "updated": "2026-12-04T14:16+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -341,17 +341,17 @@
   },
   "risultati": {
    "esiti": "1 nuovi esiti, 1 calendari letti",
-   "aggiornato": "2026-12-04T12:57+00:00"
+   "aggiornato": "2026-12-04T14:16+00:00"
   },
   "archivio": {
-   "partite": 951,
+   "partite": 952,
    "nuove": 1
   },
   "taratura": {
    "soccer": "x0.93 su 626 partite",
    "nba": "x1.14 su 165 partite",
-   "tennis": "x1.00 su 158 partite",
-   "partite_ritoccate": 402
+   "tennis": "x0.99 su 159 partite",
+   "partite_ritoccate": 0
   },
   "f1": {
    "gp_in_arrivo": 1,
@@ -367,13 +367,13 @@
    },
    "mercato_23": "95 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-04T12:57+00:00"
+   "aggiornato": "2026-12-04T14:16+00:00"
   },
   "quote_in_movimento": 6,
   "turnover": {
    "ok": true,
    "partite": 16,
-   "richieste": 42
+   "richieste": 3
   },
   "controllo": {
    "ok": true,

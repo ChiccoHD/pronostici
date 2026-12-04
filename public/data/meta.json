@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:31+00:00",
+ "updated": "2026-12-04T15:55+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -10,6 +10,7 @@
     "xg_partite": 130,
     "espn": "ok",
     "espn_tabellini": "130 partite",
+    "meteo": "8 partite",
     "partite_in_arrivo": 20,
     "foto_giocatori": "TheSportsDB 220, ESPN 41, Wikipedia 362, senza foto 87"
    },
@@ -20,6 +21,7 @@
     "xg_partite": 130,
     "espn": "ok",
     "espn_tabellini": "130 partite",
+    "meteo": "10 partite",
     "partite_in_arrivo": 20,
     "foto_giocatori": "Wikipedia 560, ESPN 52, TheSportsDB 66, senza foto 22"
    },
@@ -30,6 +32,7 @@
     "xg_partite": 141,
     "espn": "ok",
     "espn_tabellini": "141 partite",
+    "meteo": "10 partite",
     "partite_in_arrivo": 21,
     "foto_giocatori": "Wikipedia 338, senza foto 70, TheSportsDB 315, ESPN 23"
    },
@@ -40,6 +43,7 @@
     "xg_partite": 99,
     "espn": "ok",
     "espn_tabellini": "99 partite",
+    "meteo": "9 partite",
     "partite_in_arrivo": 18,
     "foto_giocatori": "Wikipedia 338, TheSportsDB 206, ESPN 22, senza foto 60"
    },
@@ -50,6 +54,7 @@
     "xg_partite": 108,
     "espn": "ok",
     "espn_tabellini": "108 partite",
+    "meteo": "8 partite",
     "partite_in_arrivo": 18,
     "foto_giocatori": "senza foto 130, Wikipedia 322, ESPN 30, TheSportsDB 148"
    },
@@ -59,6 +64,7 @@
     "xg_partite": 140,
     "espn": "ok",
     "espn_tabellini": "140 partite",
+    "meteo": "15 partite",
     "partite_in_arrivo": 30,
     "foto_giocatori": "senza foto 565, Wikipedia 247, TheSportsDB 237, ESPN 13"
    },
@@ -68,6 +74,7 @@
     "xg_partite": 216,
     "espn": "ok",
     "espn_tabellini": "216 partite",
+    "meteo": "20 partite",
     "partite_in_arrivo": 36,
     "foto_giocatori": "Wikipedia 729, TheSportsDB 423, senza foto 75, ESPN 48"
    },
@@ -77,6 +84,7 @@
     "xg_partite": 126,
     "espn": "ok",
     "espn_tabellini": "126 partite",
+    "meteo": "8 partite",
     "partite_in_arrivo": 17,
     "foto_giocatori": "ESPN 422, Wikipedia 69, senza foto 50, TheSportsDB 51"
    },
@@ -86,6 +94,7 @@
     "xg_partite": 117,
     "espn": "ok",
     "espn_tabellini": "117 partite",
+    "meteo": "9 partite",
     "partite_in_arrivo": 18,
     "foto_giocatori": "Wikipedia 231, senza foto 222, TheSportsDB 145, ESPN 24"
    },
@@ -95,6 +104,7 @@
     "xg_partite": 95,
     "espn": "ok",
     "espn_tabellini": "95 partite",
+    "meteo": "6 partite",
     "partite_in_arrivo": 10,
     "foto_giocatori": "Wikipedia 124, TheSportsDB 172, senza foto 42, ESPN 12"
    },
@@ -113,6 +123,7 @@
     "xg_partite": 107,
     "espn": "ok",
     "espn_tabellini": "107 partite",
+    "meteo": "9 partite",
     "partite_in_arrivo": 18,
     "foto_giocatori": "senza foto 337, TheSportsDB 126, Wikipedia 158, ESPN 11"
    },
@@ -121,6 +132,7 @@
     "xg_partite": 0,
     "espn": "ok",
     "espn_tabellini": "368 partite",
+    "meteo": "9 partite",
     "partite_in_arrivo": 19,
     "foto_giocatori": "senza foto 493, Wikipedia 130, TheSportsDB 45, ESPN 6"
    },
@@ -129,6 +141,7 @@
     "xg_partite": 0,
     "espn": "ok",
     "espn_tabellini": "532 partite",
+    "meteo": "3 partite",
     "partite_in_arrivo": 4,
     "foto_giocatori": "ESPN 60, Wikipedia 53, senza foto 7, TheSportsDB 17"
    },
@@ -137,6 +150,7 @@
     "xg_partite": 0,
     "espn": "ok",
     "espn_tabellini": "224 partite",
+    "meteo": "7 partite",
     "partite_in_arrivo": 16,
     "foto_giocatori": "senza foto 160, TheSportsDB 263, Wikipedia 131, ESPN 8"
    },
@@ -152,6 +166,7 @@
     "storico": "ESPN, 163 partite stagione scorsa + 30 di questa",
     "xg_partite": 0,
     "espn_tabellini": "30 partite",
+    "meteo": "3 partite",
     "partite_in_arrivo": 9,
     "foto_giocatori": "senza foto 94, Wikipedia 119, TheSportsDB 89, ESPN 6"
    },
@@ -160,6 +175,7 @@
     "xg_partite": 0,
     "espn": "ok",
     "espn_tabellini": "507 partite",
+    "meteo": "2 partite",
     "partite_in_arrivo": 2,
     "foto_giocatori": "ESPN 6, Wikipedia 24, TheSportsDB 23, senza foto 16"
    },
@@ -168,10 +184,11 @@
     "storico": "ESPN, 306 partite stagione scorsa + 119 di questa",
     "xg_partite": 0,
     "espn_tabellini": "119 partite",
+    "meteo": "3 partite",
     "partite_in_arrivo": 14,
     "foto_giocatori": "Wikipedia 159, da controllare 325, ESPN 8"
    },
-   "aggiornato": "2026-12-04T15:28+00:00"
+   "aggiornato": "2026-12-04T15:54+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -185,7 +202,7 @@
    },
    "partite_in_arrivo": 17,
    "partite_stagione": 325,
-   "aggiornato": "2026-12-04T15:30+00:00"
+   "aggiornato": "2026-12-04T15:55+00:00"
   },
   "tennis": {
    "atp": {
@@ -194,11 +211,11 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12527 incontri (+1)",
+    "storico": "12527 incontri (+0)",
     "classifica": "150 giocatori in classifica",
     "espn": "7 incontri in programma"
    },
-   "aggiornato": "2026-12-04T15:30+00:00"
+   "aggiornato": "2026-12-04T15:55+00:00"
   },
   "coppe": {
    "uomini": {
@@ -283,7 +300,7 @@
     "espn_uefa.wchampions": "174 giocate, 12 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-04T15:29+00:00"
+   "aggiornato": "2026-12-04T15:55+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -320,15 +337,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-04T15:30+00:00"
+   "aggiornato": "2026-12-04T15:55+00:00"
   },
   "risultati": {
-   "esiti": "2 nuovi esiti, 1 calendari letti",
-   "aggiornato": "2026-12-04T15:31+00:00"
+   "esiti": "0 nuovi esiti, 0 calendari letti",
+   "aggiornato": "2026-12-04T15:55+00:00"
   },
   "archivio": {
    "partite": 954,
-   "nuove": 2
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.95 su 628 partite",
@@ -350,13 +367,13 @@
    },
    "mercato_23": "95 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-04T15:31+00:00"
+   "aggiornato": "2026-12-04T15:55+00:00"
   },
   "quote_in_movimento": 6,
   "turnover": {
    "ok": true,
    "partite": 15,
-   "richieste": 9
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

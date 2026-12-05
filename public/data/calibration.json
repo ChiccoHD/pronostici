@@ -1,1 +1,1 @@
-{"updated":"2026-12-05T22:25+00:00","sports":{"soccer":{"n":704,"t_fit":0.96,"t":0.972,"logloss":0.9597,"logloss_tarata":0.9595},"nba":{"n":167,"t_fit":1.4,"t":1.143,"logloss":0.6735,"logloss_tarata":0.6669},"tennis":{"n":170,"t_fit":1.0,"t":1.0,"logloss":0.6325,"logloss_tarata":0.6325}}}
+{"updated":"2026-12-05T22:36+00:00","sports":{"soccer":{"n":705,"t_fit":0.94,"t":0.958,"logloss":0.9593,"logloss_tarata":0.959},"nba":{"n":167,"t_fit":1.4,"t":1.143,"logloss":0.6735,"logloss_tarata":0.6669},"tennis":{"n":170,"t_fit":1.0,"t":1.0,"logloss":0.6325,"logloss_tarata":0.6325}}}

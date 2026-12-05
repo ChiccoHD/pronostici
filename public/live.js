@@ -303,6 +303,16 @@ async function espnJSON(url) {
   return r.json();
 }
 const espnBoard = async (sport, league) => (await espnJSON(`${ESPN_SITE}/${sport}/${league}/scoreboard`)).events || [];
+/* giorno ESPN (ora di New York) di una partita: senza "dates" ESPN dà il tabellone del giorno americano, e le partite
+   giapponesi o australiane delle 6 del mattino italiane finivano nel giorno dopo (restavano «iniziate» senza risultato) */
+const espnDay = iso => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)).replaceAll("-", "");
+async function espnBoardFor(sport, league, isos) {
+  const days = [...new Set(isos.map(espnDay))];
+  const lists = await Promise.all(days.map(d => espnJSON(`${ESPN_SITE}/${sport}/${league}/scoreboard?dates=${d}`).then(j => j.events || [])));
+  const seen = new Map();
+  for (const ev of lists.flat()) seen.set(String(ev.id), ev);
+  return [...seen.values()];
+}
 
 /* "calcio-serie-a-12345" -> dove chiedere a ESPN */
 function espnTarget(eventId) {
@@ -1317,11 +1327,13 @@ async function attachSlipStatus() {
 /* ------------------------------------------------------------------ pagina Live */
 
 async function loadLive() {
-  const today = new Set(INDEX.events.filter(e => Math.abs(new Date(e.date) - Date.now()) < 20 * 3600e3).map(e => e.league));
+  const near = INDEX.events.filter(e => Math.abs(new Date(e.date) - Date.now()) < 20 * 3600e3);
+  const today = new Set(near.map(e => e.league));
+  const isosOf = k => near.filter(e => e.league === k).map(e => e.date);
   const jobs = [];
   for (const [k, code] of Object.entries(ESPN_CODE)) if (today.has(k))
-    jobs.push(espnBoard("soccer", code).then(evs => evs.map(ev => ({ id: `calcio-${k}-${ev.id}`, league: k, info: infoFromComp(ev.competitions?.[0], "soccer", ev.status) }))));
-  if (today.has("nba")) jobs.push(espnBoard("basketball", "nba").then(evs => evs.map(ev => ({ id: `basket-nba-${ev.id}`, league: "nba", info: infoFromComp(ev.competitions?.[0], "nba", ev.status) }))));
+    jobs.push(espnBoardFor("soccer", code, isosOf(k)).then(evs => evs.map(ev => ({ id: `calcio-${k}-${ev.id}`, league: k, info: infoFromComp(ev.competitions?.[0], "soccer", ev.status) }))));
+  if (today.has("nba")) jobs.push(espnBoardFor("basketball", "nba", isosOf("nba")).then(evs => evs.map(ev => ({ id: `basket-nba-${ev.id}`, league: "nba", info: infoFromComp(ev.competitions?.[0], "nba", ev.status) }))));
   for (const t of ["atp", "wta"]) if (today.has(t)) jobs.push(espnBoard("tennis", t).then(evs => {
     const slug = t === "atp" ? "mens-singles" : "womens-singles", out = [];
     for (const ev of evs) for (const g of ev.groupings || []) if (g.grouping?.slug === slug)

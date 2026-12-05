@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-05", t: "Diretta delle partite del mattino", items: [
+    "Le partite giocate di notte o al mattino in Italia (Giappone, Australia) ora si aggiornano in diretta e passano a «Finale» appena finiscono, anche nelle notifiche: prima restavano «iniziate» fino all'aggiornamento dei dati." ] },
   { d: "2026-12-03", t: "Tennis più preciso", items: [
     "Corretto il disallineamento delle scritte «quota equa» sotto i cerchi delle percentuali.",
     "Tennis: chi compare per la prima volta (soprattutto dalle qualificazioni) parte da un Elo più basso, così vincere contro esordienti non gonfia più il punteggio. Nella scheda e nella pagina del giocatore c'è anche la posizione in classifica mondiale (prime 150)." ] },

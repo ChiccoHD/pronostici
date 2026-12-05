@@ -491,9 +491,21 @@ export class Push {
     const paths = [...groups.keys()].slice(0, MAX_BOARDS);
     status.boards = paths.length;
     const base = this.env.ESPN_BASE || ESPN;
-    const boards = await Promise.all(paths.map(p => fetch(`${base}/${p}/scoreboard`, { cf: { cacheTtl: 0 } })
-      .then(r => r.ok ? r.json() : Promise.reject(new Error(`${p}: ${r.status}`)))
-      .catch(err => { status.errors.push(String(err.message || err)); return null; })));
+    // calcio e NBA: il tabellone del giorno ESPN (ora di New York) di ogni partita, senza "dates" le partite
+    // del mattino italiano (Giappone, Australia) finivano nel giorno dopo
+    const nyDay = iso => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)).replaceAll("-", "");
+    const getBoard = url => fetch(url, { cf: { cacheTtl: 0 } }).then(r => r.ok ? r.json() : Promise.reject(new Error(`${url.split("/sports/").pop()}: ${r.status}`)));
+    const boards = await Promise.all(paths.map(async p => {
+      try {
+        const evs = groups.get(p);
+        if (evs[0].sport === "tennis") return await getBoard(`${base}/${p}/scoreboard`);
+        const days = [...new Set(evs.map(e => nyDay(e.date)))];
+        const js = await Promise.all(days.map(d => getBoard(`${base}/${p}/scoreboard?dates=${d}`)));
+        const byId = new Map();
+        for (const j of js) for (const ev of j.events || []) byId.set(String(ev.id), ev);
+        return { ...js[0], events: [...byId.values()] };
+      } catch (err) { status.errors.push(String(err.message || err)); return null; }
+    }));
     const snaps = {};
     paths.forEach((p, i) => {
       if (!boards[i]) return;

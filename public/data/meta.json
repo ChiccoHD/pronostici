@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:36+00:00",
+ "updated": "2026-12-06T00:45+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -133,8 +133,8 @@
     "espn": "ok",
     "espn_tabellini": "373 partite",
     "meteo": "4 partite",
-    "partite_in_arrivo": 14,
-    "foto_giocatori": "senza foto 358, Wikipedia 98, TheSportsDB 34, ESPN 5"
+    "partite_in_arrivo": 16,
+    "foto_giocatori": "senza foto 400, Wikipedia 117, TheSportsDB 42, ESPN 7"
    },
    "mls": {
     "football-data": "ok",
@@ -184,11 +184,11 @@
     "storico": "ESPN, 306 partite stagione scorsa + 123 di questa",
     "xg_partite": 0,
     "espn_tabellini": "123 partite",
-    "meteo": "1 partite",
-    "partite_in_arrivo": 12,
-    "foto_giocatori": "da controllare 277, Wikipedia 136, ESPN 9"
+    "meteo": "3 partite",
+    "partite_in_arrivo": 15,
+    "foto_giocatori": "da controllare 342, Wikipedia 173, ESPN 10"
    },
-   "aggiornato": "2026-12-05T22:34+00:00"
+   "aggiornato": "2026-12-06T00:41+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -202,7 +202,7 @@
    },
    "partite_in_arrivo": 15,
    "partite_stagione": 327,
-   "aggiornato": "2026-12-05T22:36+00:00"
+   "aggiornato": "2026-12-06T00:43+00:00"
   },
   "tennis": {
    "atp": {
@@ -211,17 +211,17 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12529 incontri (+0)",
+    "storico": "12521 incontri (+0)",
     "classifica": "150 giocatori in classifica",
     "espn": "2 incontri in programma"
    },
-   "aggiornato": "2026-12-05T22:36+00:00"
+   "aggiornato": "2026-12-06T00:44+00:00"
   },
   "coppe": {
    "uomini": {
-    "espn_uefa.champions": "279 giocate, 11 giorni controllati",
-    "espn_uefa.europa": "279 giocate, 11 giorni controllati",
-    "espn_uefa.europa.conf": "224 giocate, 11 giorni controllati",
+    "espn_uefa.champions": "279 giocate, 10 giorni controllati",
+    "espn_uefa.europa": "279 giocate, 10 giorni controllati",
+    "espn_uefa.europa.conf": "224 giocate, 10 giorni controllati",
     "espn_ita.coppa_italia": "36 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
@@ -297,14 +297,14 @@
     ]
    },
    "donne": {
-    "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
+    "espn_uefa.wchampions": "174 giocate, 10 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-05T22:35+00:00"
+   "aggiornato": "2026-12-06T00:43+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
-   "nations-league": "5 giorni controllati",
+   "nations-league": "15 giorni controllati",
    "mondiali": "fuori stagione",
    "europei": "fuori stagione",
    "qual-europei": "fuori stagione",
@@ -315,11 +315,11 @@
    "qual-mondiali-africa": "fuori stagione",
    "copa-america": "fuori stagione",
    "coppa-africa": "fuori stagione",
-   "qual-coppa-africa": "5 giorni controllati",
-   "coppa-asia": "5 giorni controllati",
+   "qual-coppa-africa": "15 giorni controllati",
+   "coppa-asia": "15 giorni controllati",
    "gold-cup": "fuori stagione",
-   "concacaf-nations": "5 giorni controllati",
-   "amichevoli": "0 giorni controllati",
+   "concacaf-nations": "15 giorni controllati",
+   "amichevoli": "2 giorni controllati",
    "risultati_recenti_da_espn": 3,
    "in_arrivo_amichevoli": 2,
    "classifica_nations-league": 54,
@@ -337,24 +337,25 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-05T22:35+00:00"
+   "aggiornato": "2026-12-06T00:43+00:00"
   },
   "risultati": {
-   "esiti": "1 nuovi esiti, 4 calendari letti",
-   "aggiornato": "2026-12-05T22:36+00:00"
+   "esiti": "0 nuovi esiti, 3 calendari letti",
+   "aggiornato": "2026-12-06T00:45+00:00"
   },
   "archivio": {
    "partite": 1044,
-   "nuove": 1
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.96 su 705 partite",
    "nba": "x1.14 su 167 partite",
    "tennis": "x1.00 su 170 partite",
-   "partite_ritoccate": 325
+   "partite_ritoccate": 328
   },
   "f1": {
-   "gp_in_arrivo": 1,
+   "gp_in_arrivo": 0,
+   "jolpica_2026": "non raggiungibile, uso l'ultima copia",
    "gare_in_storico": 92,
    "storico_dal": 2018,
    "modello": {
@@ -365,15 +366,14 @@
     "logloss_uniform": 3.091,
     "brier_podium": 0.0858
    },
-   "mercato_23": "65 prezzi",
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-05T22:36+00:00"
+   "aggiornato": "2026-12-06T00:45+00:00"
   },
   "quote_in_movimento": 4,
   "turnover": {
    "ok": true,
    "partite": 6,
-   "richieste": 0
+   "richieste": 78
   },
   "controllo": {
    "ok": true,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:26+00:00",
+ "updated": "2026-12-06T22:38+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -118,10 +118,10 @@
     "xg": "football-data, 107 partite",
     "xg_partite": 107,
     "espn": "ok",
-    "espn_tabellini": "114 partite",
-    "meteo": "2 partite",
-    "partite_in_arrivo": 11,
-    "foto_giocatori": "TheSportsDB 74, Wikipedia 86, senza foto 218, ESPN 8"
+    "espn_tabellini": "115 partite",
+    "meteo": "1 partite",
+    "partite_in_arrivo": 10,
+    "foto_giocatori": "senza foto 192, Wikipedia 83, TheSportsDB 70, ESPN 8"
    },
    "j1": {
     "football-data": "ok",
@@ -179,9 +179,9 @@
     "espn_tabellini": "123 partite",
     "meteo": "3 partite",
     "partite_in_arrivo": 15,
-    "foto_giocatori": "senza foto 10, Wikipedia 173, da controllare 332, ESPN 10"
+    "foto_giocatori": "senza foto 32, Wikipedia 173, ESPN 10, da controllare 310"
    },
-   "aggiornato": "2026-12-06T22:22+00:00"
+   "aggiornato": "2026-12-06T22:34+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -195,7 +195,7 @@
    },
    "partite_in_arrivo": 13,
    "partite_stagione": 329,
-   "aggiornato": "2026-12-06T22:24+00:00"
+   "aggiornato": "2026-12-06T22:36+00:00"
   },
   "tennis": {
    "atp": {
@@ -208,7 +208,7 @@
     "classifica": "150 giocatori in classifica",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-06T22:24+00:00"
+   "aggiornato": "2026-12-06T22:36+00:00"
   },
   "coppe": {
    "uomini": {
@@ -293,7 +293,7 @@
     "espn_uefa.wchampions": "174 giocate, 10 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-06T22:24+00:00"
+   "aggiornato": "2026-12-06T22:36+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -330,15 +330,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-06T22:24+00:00"
+   "aggiornato": "2026-12-06T22:36+00:00"
   },
   "risultati": {
-   "esiti": "4 nuovi esiti, 8 calendari letti",
-   "aggiornato": "2026-12-06T22:26+00:00"
+   "esiti": "0 nuovi esiti, 4 calendari letti",
+   "aggiornato": "2026-12-06T22:38+00:00"
   },
   "archivio": {
    "partite": 1093,
-   "nuove": 4
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.96 su 750 partite",
@@ -360,9 +360,9 @@
     "brier_podium": 0.0858
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-06T22:26+00:00"
+   "aggiornato": "2026-12-06T22:38+00:00"
   },
-  "quote_in_movimento": 4,
+  "quote_in_movimento": 3,
   "turnover": {
    "ok": true,
    "partite": 1,

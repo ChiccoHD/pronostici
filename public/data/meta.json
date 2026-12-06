@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:06+00:00",
+ "updated": "2026-12-06T18:02+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -337,18 +337,18 @@
    "aggiornato": "2026-12-06T16:04+00:00"
   },
   "risultati": {
-   "esiti": "8 nuovi esiti, 10 calendari letti",
-   "aggiornato": "2026-12-06T16:06+00:00"
+   "esiti": "11 nuovi esiti, 10 calendari letti",
+   "aggiornato": "2026-12-06T18:02+00:00"
   },
   "archivio": {
-   "partite": 1069,
-   "nuove": 8
+   "partite": 1079,
+   "nuove": 10
   },
   "taratura": {
-   "soccer": "x0.97 su 728 partite",
+   "soccer": "x0.97 su 736 partite",
    "nba": "x1.14 su 169 partite",
-   "tennis": "x1.00 su 170 partite",
-   "partite_ritoccate": 296
+   "tennis": "x0.99 su 172 partite",
+   "partite_ritoccate": 0
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -364,13 +364,13 @@
     "brier_podium": 0.0858
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-06T16:06+00:00"
+   "aggiornato": "2026-12-06T18:02+00:00"
   },
   "quote_in_movimento": 6,
   "turnover": {
    "ok": true,
-   "partite": 6,
-   "richieste": 0
+   "partite": 4,
+   "richieste": 32
   },
   "controllo": {
    "ok": true,

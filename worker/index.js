@@ -12,6 +12,9 @@ const REPO = "ChiccoHD/pronostici";
 const WORKFLOW = "aggiorna-dati.yml";
 // Orari UTC dell'aggiornamento, gli stessi del workflow: in Italia d'inverno 7:17, 10:47, 13:47, 16:47, 19:47, 23:17
 const UPDATE = [[6, 17], [22, 17], [9, 47], [12, 47], [15, 47], [18, 47]];
+// NBA: gli assenti si sanno poco prima della palla a due (di solito 1-2 ore prima): un aggiornamento solo NBA
+// alle 0:32 e alle 2:02 ora italiana, così Migliori e percentuali tolgono chi non gioca
+const NBA_UPDATE = [[23, 32], [1, 2]];
 
 /* F1: dopo ogni sessione del weekend un aggiornamento solo della F1 (tempi, settori, meteo, mercato, griglia).
    75 minuti dopo l'inizio delle prove e delle qualifiche, 150 dopo gara e Sprint (il risultato ufficiale arriva più tardi). */
@@ -93,6 +96,7 @@ export default {
   scheduled(event, env, ctx) {
     const d = new Date(event.scheduledTime);
     if (UPDATE.some(([h, m]) => d.getUTCHours() === h && d.getUTCMinutes() === m)) ctx.waitUntil(avvia(env));
+    if (NBA_UPDATE.some(([h, m]) => d.getUTCHours() === h && d.getUTCMinutes() === m)) ctx.waitUntil(avvia(env, "nba"));
     ctx.waitUntil(notifiche(env).catch(e => console.log("Notifiche:", e?.message || e)));
   },
 };

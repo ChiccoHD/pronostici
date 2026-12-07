@@ -99,7 +99,7 @@ def nba(d):
         out.append({**base, "tag": "TOT", "cat": "Punti totali", "label": f"Under {tl:g} punti".replace(".", ","), "p": 1 - pt, "book": 0.5 if b.get("total") else None})
     for side, T in (("home", H), ("away", A)):
         for p in (d.get("players") or {}).get(side, []):
-            if p.get("out"):
+            if p.get("out") or p.get("status"):      # fuori o in dubbio (Day-To-Day, Questionable…): niente giocate
                 continue
             for stat, v in (p.get("props") or {}).items():
                 best = None

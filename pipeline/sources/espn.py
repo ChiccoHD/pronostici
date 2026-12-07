@@ -234,6 +234,24 @@ def nba_player_lines(summ: dict) -> list[dict]:
     return rows
 
 
+def _injury_status(inj: dict) -> str | None:
+    """Stato più preciso possibile: ESPN lascia spesso «Day-To-Day» anche quando la notizia dice che non gioca
+    (dicembre 2026, Antetokounmpo): prima lo stato fantasy (Out/Doubtful/Questionable), poi il commento breve."""
+    st = inj.get("status") or (inj.get("type") or {}).get("description")
+    fan = (((inj.get("details") or {}).get("fantasyStatus") or {}).get("description") or "").strip()
+    if fan.lower() in ("out", "doubtful", "questionable", "gtd"):
+        return "Out" if fan.lower() == "out" else fan.capitalize() if fan.lower() != "gtd" else "Questionable"
+    txt = f"{inj.get('shortComment') or ''} {inj.get('longComment') or ''}".lower()
+    if st and st.lower() != "out" and any(w in txt for w in (" is out ", " will not play", " won't play", " ruled out", " will miss ", " has been ruled out")):
+        return "Out"
+    if st and st.lower() == "day-to-day":
+        if " doubtful" in txt:
+            return "Doubtful"
+        if " questionable" in txt or "game-time decision" in txt:
+            return "Questionable"
+    return st
+
+
 def injuries(summ: dict) -> dict[str, list[dict]]:
     """Infortuni dal riepilogo di una partita (team_id -> lista)."""
     out = {}
@@ -245,7 +263,7 @@ def injuries(summ: dict) -> dict[str, list[dict]]:
             lst.append({
                 "pid": str(ath.get("id")),
                 "name": ath.get("displayName"),
-                "status": inj.get("status") or (inj.get("type") or {}).get("description"),
+                "status": _injury_status(inj),
                 "detail": (inj.get("details") or {}).get("type") or inj.get("shortComment"),
             })
         out[tid] = lst

@@ -3,7 +3,7 @@
 const NOVITA = [
   { d: "2026-12-08", t: "Giocatori NBA più sicuri in Migliori", items: [
     "Nelle Migliori le giocate sui giocatori NBA (punti, rimbalzi, assist, triple, P+R+A) ora propongono per ogni giocatore la soglia più alta data almeno al 78%, invece di soglie più ambiziose al 60-75%, anche quando la percentuale è molto alta. Le soglie più alte restano nella scheda della partita.",
-    "Fuori dalle Migliori anche i giocatori in dubbio (Day-To-Day). Due aggiornamenti in più solo NBA (0:32 e 2:02) poco prima delle partite, quando escono gli assenti." ] },
+    "Fuori dalle Migliori anche i giocatori in dubbio (Day-To-Day). Due aggiornamenti in più solo NBA (0:32 e 2:02) poco prima delle partite, quando escono gli assenti. Lo stato dei giocatori ora legge anche le note ESPN: chi è dato «Day-To-Day» ma la notizia dice che non gioca risulta «Fuori»." ] },
   { d: "2026-12-07", t: "Coppe nazionali, settimana e altro", items: [
     "Nuove coppe: FA Cup, Carabao Cup, Coppa del Re, Coppa di Germania e Coppa di Francia (partite tra squadre di prima e seconda serie). Nelle coppe con i supplementari le giocate valgono sui 90 minuti, come dai bookmaker.",
     "Notifica della domenica sera (21:00): com'è andata la settimana del modello, con il link alla tua settimana in Tu. Si spegne in Tu → Notifiche.",

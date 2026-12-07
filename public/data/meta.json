@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T23:14+00:00",
+ "updated": "2026-12-07T23:16+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -195,7 +195,7 @@
    },
    "partite_in_arrivo": 19,
    "partite_stagione": 336,
-   "aggiornato": "2026-12-07T23:14+00:00"
+   "aggiornato": "2026-12-07T23:16+00:00"
   },
   "tennis": {
    "atp": {
@@ -385,7 +385,7 @@
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 3 calendari letti",
-   "aggiornato": "2026-12-07T23:14+00:00"
+   "aggiornato": "2026-12-07T23:16+00:00"
   },
   "archivio": {
    "partite": 1111,

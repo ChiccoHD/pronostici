@@ -8,10 +8,10 @@ from .config import PUBLIC_DATA
 
 # Giocate sui giocatori NBA: per ogni giocatore la soglia più alta che il modello dà almeno al 78% (dicembre 2026:
 # prima bastava il 55%, e venivano fuori soglie ambiziose al 60-75%). Soglie minime perché resti significativa
-# (non "almeno 5 punti"); sopra il 97% la giocata non dice niente e si salta.
+# (non "almeno 5 punti"). Nessun tetto in alto: anche quelle sopra il 97% restano.
 NBA_MIN_LINE = {"pts": 10, "reb": 4, "ast": 4, "tpm": 1, "pra": 20}
 NBA_MIN_P = 0.78
-NBA_MAX_P = 0.97
+NBA_MAX_P = 1.0
 NBA_CAT = {"pts": "Punti", "reb": "Rimbalzi", "ast": "Assist", "tpm": "Triple", "pra": "Punti + rimbalzi + assist"}
 NBA_UNIT = {"pts": "punti", "reb": "rimbalzi", "ast": "assist", "tpm": "triple", "pra": "P+R+A"}
 PER_CAT = 40

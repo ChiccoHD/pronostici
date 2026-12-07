@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:26+00:00",
+ "updated": "2026-12-07T09:56+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -179,9 +179,9 @@
     "espn_tabellini": "123 partite",
     "meteo": "5 partite",
     "partite_in_arrivo": 17,
-    "foto_giocatori": "senza foto 105, Wikipedia 198, ESPN 12, TheSportsDB 8, da controllare 271"
+    "foto_giocatori": "senza foto 116, Wikipedia 198, ESPN 12, TheSportsDB 10, da controllare 258"
    },
-   "aggiornato": "2026-12-07T06:22+00:00"
+   "aggiornato": "2026-12-07T09:52+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -195,7 +195,7 @@
    },
    "partite_in_arrivo": 19,
    "partite_stagione": 336,
-   "aggiornato": "2026-12-07T06:25+00:00"
+   "aggiornato": "2026-12-07T09:54+00:00"
   },
   "tennis": {
    "atp": {
@@ -208,7 +208,7 @@
     "classifica": "150 giocatori in classifica",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-07T06:25+00:00"
+   "aggiornato": "2026-12-07T09:55+00:00"
   },
   "coppe": {
    "uomini": {
@@ -293,7 +293,7 @@
     "espn_uefa.wchampions": "174 giocate, 9 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-07T06:24+00:00"
+   "aggiornato": "2026-12-07T09:54+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -330,15 +330,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-07T06:24+00:00"
+   "aggiornato": "2026-12-07T09:54+00:00"
   },
   "risultati": {
-   "esiti": "1 nuovi esiti, 5 calendari letti",
-   "aggiornato": "2026-12-07T06:26+00:00"
+   "esiti": "0 nuovi esiti, 3 calendari letti",
+   "aggiornato": "2026-12-07T09:56+00:00"
   },
   "archivio": {
    "partite": 1104,
-   "nuove": 1
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.96 su 754 partite",
@@ -360,13 +360,13 @@
     "brier_podium": 0.0858
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-07T06:26+00:00"
+   "aggiornato": "2026-12-07T09:56+00:00"
   },
-  "quote_in_movimento": 2,
+  "quote_in_movimento": 1,
   "turnover": {
    "ok": true,
    "partite": 1,
-   "richieste": 6
+   "richieste": 12
   },
   "controllo": {
    "ok": true,

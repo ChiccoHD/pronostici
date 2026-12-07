@@ -129,7 +129,7 @@ def blend_shift(m: NbaModel, home, away, b2b_home, b2b_away, p_espn, weight, adj
 
 # Over/Under dei punti totali: il modello era troppo sicuro rispetto alla linea dei bookmaker (log-loss 0,80 sulla
 # seconda metà del 2025-27). Allargando l'incertezza del 40% scende a 0,76; vedi report/taratura.md.
-TOTAL_SPREAD = 1.4
+TOTAL_SPREAD = 2.5   # dicembre 2026: sui totali il modello non batte la linea dei bookmaker (report/taratura.md)
 
 
 def markets(m: NbaModel, home, away, b2b_home, b2b_away, book: dict | None, shift: float = 0.0, adj=(0.0, 0.0)) -> dict:

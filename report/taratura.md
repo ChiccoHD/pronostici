@@ -151,3 +151,27 @@ di serie non migliora (provato da 0 a 120 punti). La classifica mondiale ESPN (p
 (`data/cache/tennis/rank_<circuito>.json`) e si mostra nel sito; per provarla nel modello serve qualche mese di storia
 (una sola fotografia di oggi falserebbe la prova). Con il nuovo Elo Podrez-Falkowska resta vicina al 50%: la
 differenza col mercato viene soprattutto dai tornei ITF, che ESPN non copre.
+
+## Taratura automatica delle giocate sì/no e totali NBA (dicembre 2026)
+
+`calibrate.py` ora corregge da sola anche Over/Under e Goal del calcio, il totale punti NBA e il totale game del tennis:
+p' = σ(a + b·logit p), con a e b scelti sull'archivio e avvicinati a (0, 1) con poche partite (300 di fiducia nel
+modello). Si applica solo se la correzione, scelta sul primo 60% dell'archivio, migliora il restante 40%. Al primo
+giro (archivio di 90 giorni):
+
+| giocata | partite | previsti Over | usciti | prova sul 40% più recente | applicata |
+|---|---|---|---|---|---|
+| Calcio Over 2,5 | 754 | 54% | 57% | 0,6635 → 0,6624 | sì (a +0,11, b 0,86) |
+| Calcio Goal | 754 | 54% | 55% | 0,6739 → 0,6735 | no (guadagno troppo piccolo) |
+| NBA totale | 176 | 48% | 50% | 0,6902 → 0,6919 | no |
+| Tennis totale game | 172 | 48% | 29% | 0,6786 → 0,6507 | sì (a −0,33, b 0,78) |
+
+Il modello grezzo resta nell'indice (`raw`) e l'archivio impara sempre da quello. NBA totali, prova settimanale sulla
+stagione con la linea dei bookmaker (182 partite): log-loss 0,713 con `TOTAL_SPREAD` 1,4, 0,701 con 2,5, 0,698 con 3
+— sempre sopra 0,693 (testa o croce). Emivita, peso della stagione scorsa e regolarizzazione non cambiano le cose
+(errore sul totale ~18,4 punti in tutte le prove). Il modello sui totali NBA non ha un vantaggio sulla linea: `TOTAL_SPREAD`
+2,5 tiene le percentuali vicine al 50% sulla linea invece di darle al 66%.
+
+Calcio 1X2, prova sui 5 grandi campionati dal dicembre 2025 (1728 partite): emivita 120-500 giorni, regolarizzazione
+0,5-4, pesi di xG e tiri in porta: log-loss fra 0,992 e 0,997, bookmaker 0,978. La distanza dai bookmaker non viene dai
+parametri (al massimo 0,002) ma da ciò che il mercato sa e il modello no (formazioni, infortuni, motivazioni): parametri lasciati com'erano.

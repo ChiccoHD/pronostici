@@ -322,7 +322,15 @@ async function infoArchive() {
   const SPN = { soccer: "Calcio", nba: "Basket", tennis: "Tennis", f1: "F1" };
   const calTxt = Object.entries(CALIB.sports || {}).filter(([s]) => ARCH_SPORT === "all" || ARCH_SPORT === s).map(([s, c]) =>
     `<div class="r"><span class="l"><b>${SPN[s]}</b> <span class="faint">${c.n} partite</span></span><span class="v">${!c.t_fit ? `<span class="faint">${esc(c.nota || "ancora poche partite")}</span>`
-      : Math.abs(c.t - 1) < .02 ? "nessuna correzione" : c.t < 1 ? "percentuali un po' più nette" : "percentuali un po' più prudenti"}</span></div>`).join("");
+      : Math.abs(c.t - 1) < .02 ? "nessuna correzione" : c.t < 1 ? "percentuali un po' più nette" : "percentuali un po' più prudenti"}</span></div>`).join("")
+    // giocate sì/no (calibrate.py fit_binary): corretta solo se la prova sulle partite più recenti migliora
+    + Object.entries(CALIB.binary || {}).filter(([f]) => ARCH_SPORT === "all" || f.startsWith(ARCH_SPORT)).map(([f, c]) => {
+      const name = { soccer_ou: "Calcio · Over/Under", soccer_btts: "Calcio · Goal", nba_total: "NBA · totale punti", tennis_games: "Tennis · totale game" }[f] || f;
+      const on = Math.abs(c.a) > .01 || Math.abs(c.b - 1) > .01;
+      const what = !on ? (c.n < 60 ? "ancora poche partite" : "nessuna correzione: non migliorava le partite recenti")
+        : [c.a > .01 ? "più Over" : c.a < -.01 ? "meno Over" : "", c.b < .99 ? "più prudenti" : c.b > 1.01 ? "più nette" : ""].filter(Boolean).join(", ");
+      return `<div class="r"><span class="l"><b>${name}</b> <span class="faint">${c.n} partite${c.pred != null ? ` · previsti Over ${Math.round(c.pred * 100)}%, usciti ${Math.round(c.uscite * 100)}%` : ""}</span></span><span class="v">${on ? what : `<span class="faint">${what}</span>`}</span></div>`;
+    }).join("");
   const fx = r => {
     const e = { id: r.id, sport: r.s, league: r.l, league_name: r.ln, date: r.d + "Z", home: r.h, away: r.a, main: r.p, book: r.b,
       extra: { ...(r.o != null ? { "Over 2,5": r.o } : {}), ...(r.g != null ? { Goal: r.g } : {}) },
@@ -339,7 +347,7 @@ async function infoArchive() {
     + sec("Quanto mantiene le promesse", `<div class="rows">${bands.filter(b => b.n).map(b => `<div class="r"><span class="l">Diceva <b>${Math.round(b.lo * 100)}–${Math.min(100, Math.round(b.hi * 100))}%</b> <span class="faint">(${b.n} partite, in media ${pct(b.avg)})</span></span><span class="v"><b class="${b.real >= b.avg - 0.05 ? "good" : "bad"}">${pct(b.real)}</b> uscite</span></div>`).join("")}</div>
       <p class="note">Se il modello è ben tarato, la colonna a destra somiglia alla percentuale che dava.</p>`, "", "Archivio calibrazione")
     + (monthRows.length ? sec("Mese per mese", `<div class="rows">${monthRows.join("")}</div><p class="note">Quante volte è uscito l'esito più probabile secondo il modello, rispetto alla probabilità che gli dava in media.</p>`, "", "Archivio mesi") : "")
-    + (calTxt ? sec("Taratura automatica", `<div class="rows">${calTxt}</div><p class="note">Se nelle partite concluse il modello è stato troppo sicuro o troppo prudente sul risultato principale, le prossime percentuali vengono corrette di poco, sempre di più man mano che l'archivio cresce. Serve un minimo di 60 partite per sport.</p>`, "", "Archivio taratura") : "")
+    + (calTxt ? sec("Taratura automatica", `<div class="rows">${calTxt}</div><p class="note">Se nelle partite concluse il modello è stato troppo sicuro o troppo prudente, le prossime percentuali vengono corrette da sole, sempre di più man mano che l'archivio cresce (minimo 60 partite). Per Over/Under, Goal e totali la correzione si applica solo se, provata sulle partite più recenti, le avrebbe previste meglio: così non insegue il caso.</p>`, "", "Archivio taratura") : "")
     + archVsMarket(rowsAll)
     + (dis.length ? sec("Modello contro bookmaker", `<p class="prose" style="margin:0">Nelle <b>${dis.length}</b> partite in cui non erano d'accordo sulla favorita, il modello ci ha preso <b>${disModel}</b> volte, i bookmaker <b>${disBook}</b>.</p>`, "", "Archivio quote") : "")
     + archLeagues(rows)

@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-07", t: "Il modello si corregge da solo su più giocate", items: [
+    "La taratura automatica con l'archivio ora vale anche per Over/Under e Goal del calcio, totale punti NBA e totale game del tennis. Ogni correzione viene prima provata sulle partite più recenti e si applica solo se le avrebbe previste meglio. In Info → Archivio → Taratura automatica vedi cosa sta correggendo.",
+    "Totale punti NBA: percentuali più prudenti (il modello non batte la linea dei bookmaker sui totali, quindi niente più Over dati al 66%)." ] },
   { d: "2026-12-05", t: "Diretta delle partite del mattino", items: [
     "Le partite giocate di notte o al mattino in Italia (Giappone, Australia) ora si aggiornano in diretta e passano a «Finale» appena finiscono, anche nelle notifiche: prima restavano «iniziate» fino all'aggiornamento dei dati." ] },
   { d: "2026-12-03", t: "Tennis più preciso", items: [

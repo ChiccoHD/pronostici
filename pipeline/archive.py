@@ -23,13 +23,13 @@ def _row(e: dict) -> dict | None:
     if f.get("void") or f.get("h") is None:
         return None
     r = {"id": e["id"], "d": e["date"][:16], "s": e["sport"], "l": e["league"], "ln": e.get("league_name", ""),
-         "h": e["home"], "a": e["away"], "p": [round(x, 3) for x in e["main"]],
+         "h": e["home"], "a": e["away"], "p": [round(x, 3) for x in ((e.get("raw") or {}).get("main") or e["main"])],
          "r": [f["h"], f["a"]] + ([f["w"]] if f.get("w") is not None else [])}
     if e.get("book"):
         r["b"] = [round(x, 3) for x in e["book"]]
     if e.get("rot"):
         r["rot"] = e["rot"]          # rischio turnover segnalato prima del via: per misurarne l'effetto più avanti
-    x = e.get("extra") or {}
+    x = {**(e.get("extra") or {}), **{k: v for k, v in (e.get("raw") or {}).items() if k != "main"}}   # modello grezzo
     if x.get("Over 2,5") is not None:
         r["o"] = round(x["Over 2,5"], 3)
     if x.get("Goal") is not None:

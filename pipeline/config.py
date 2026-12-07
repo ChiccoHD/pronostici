@@ -39,11 +39,18 @@ CUPS = {
     "europa-league": {"name": "Europa League", "espn": "uefa.europa"},
     "conference": {"name": "Conference League", "espn": "uefa.europa.conf"},
     # coppa nazionale: squadre di Serie A e B (quelle di Serie C, senza storico, restano fuori), niente classifica
-    "coppa-italia": {"name": "Coppa Italia", "espn": "ita.coppa_italia", "domestic": True},
+    "coppa-italia": {"name": "Coppa Italia", "espn": "ita.coppa_italia", "domestic": True, "bracket": True},
+    # altre coppe nazionali (dicembre 2026, codici ESPN verificati con Verifica fonti modo logo): sorteggio libero a ogni
+    # turno, quindi niente tabellone; storico solo dalla stagione in corso
+    "fa-cup": {"name": "FA Cup", "espn": "eng.fa", "domestic": True},
+    "carabao-cup": {"name": "Carabao Cup", "espn": "eng.league_cup", "domestic": True},
+    "copa-del-rey": {"name": "Coppa del Re", "espn": "esp.copa_del_rey", "domestic": True},
+    "coppa-germania": {"name": "Coppa di Germania", "espn": "ger.dfb_pokal", "domestic": True},
+    "coppa-francia": {"name": "Coppa di Francia", "espn": "fra.coupe_de_france", "domestic": True},
 }
 WOMEN_CUPS = {"champions-femminile": {"name": "Champions League femminile", "espn": "uefa.wchampions"}}
 # Campionati europei che servono solo a collegare le squadre delle coppe (oltre a quelli sopra di tipo "fd")
-EURO_LINK_FD = {"G1": "Grecia"}   # Olanda, Belgio, Turchia e Scozia ora sono campionati seguiti (SOCCER_LEAGUES)
+EURO_LINK_FD = {"G1": "Grecia", "SP2": "Spagna B", "D2": "Germania B", "F2": "Francia B", "E2": "League One"}  # serie B per le coppe nazionali   # Olanda, Belgio, Turchia e Scozia ora sono campionati seguiti (SOCCER_LEAGUES)
 # ...e dai file per nazione di football-data (nome del campionato indicativo: se non coincide si usa l'unico del file)
 EURO_LINK_FDNEW = [("AUT", "Bundesliga"), ("DNK", "Superliga"), ("POL", "Ekstraklasa"), ("ROU", "Liga 1"),
                    ("SWE", "Allsvenskan"), ("SWZ", "Super League"), ("NOR", "Eliteserien"), ("IRL", "Premier Division"),

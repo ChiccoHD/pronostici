@@ -20,7 +20,7 @@ const sportBtn = (s, n, what) => `<button data-sport="${s.key}" class="sp-${s.ke
 const sportDot = k => k === "all" ? `<span class="sdots"><i class="g-soccer"></i><i class="g-nba"></i><i class="g-tennis"></i><i class="g-f1"></i></span>` : `<span class="sdots"><i class="g-${k}"></i></span>`;
 const LEAGUES = {
   soccer: [["serie-a", "Serie A"], ["premier-league", "Premier"], ["la-liga", "LaLiga"], ["bundesliga", "Bundesliga"], ["ligue-1", "Ligue 1"],
-    ["champions", "Champions"], ["europa-league", "Europa League"], ["conference", "Conference"], ["coppa-italia", "Coppa Italia"], ["champions-femminile", "Champions femminile"],
+    ["champions", "Champions"], ["europa-league", "Europa League"], ["conference", "Conference"], ["coppa-italia", "Coppa Italia"], ["fa-cup", "FA Cup"], ["carabao-cup", "Carabao Cup"], ["copa-del-rey", "Coppa del Re"], ["coppa-germania", "Coppa di Germania"], ["coppa-francia", "Coppa di Francia"], ["champions-femminile", "Champions femminile"],
     ["primeira-liga", "Portogallo"], ["eredivisie", "Eredivisie"], ["serie-b", "Serie B"], ["championship", "Championship"],
     ["super-lig", "Süper Lig"], ["scozia", "Scozia"], ["belgio", "Belgio"], ["eliteserien", "Norvegia"], ["mls", "MLS"], ["j1", "Giappone"], ["brasileirao", "Brasile"], ["argentina", "Argentina"], ["a-league", "Australia"], ["saudi", "Arabia Saudita"],
     ["nations-league", "Nations League"], ["mondiali", "Mondiali"], ["europei", "Europei"], ["qual-europei", "Qual. Europei"],
@@ -37,7 +37,7 @@ const LG = "https://a.espncdn.com/i/leaguelogos/soccer/";
 const LEAGUE_LOGO = {
   "serie-a": 12, "premier-league": 23, "la-liga": 15, "bundesliga": 10, "ligue-1": 9, "primeira-liga": 14, "j1": 2199, "mls": 19, "brasileirao": 85, "argentina": 1,
   "serie-b": 99, "championship": 24, "eredivisie": 11, "super-lig": 18, "scozia": 45, "belgio": 6,
-  "champions": 2, "europa-league": 2310, "conference": 20296, "coppa-italia": 2192, "champions-femminile": 2408,
+  "champions": 2, "europa-league": 2310, "conference": 20296, "coppa-italia": 2192, "fa-cup": 40, "carabao-cup": 41, "copa-del-rey": 80, "coppa-germania": 2061, "coppa-francia": 182, "champions-femminile": 2408,
   "nations-league": 2395, "mondiali": 4, "europei": 74, "qual-europei": 56, "qual-mondiali": 67, "qual-mondiali-sudamerica": 65,
   "qual-mondiali-concacaf": 64, "qual-mondiali-asia": 62, "qual-mondiali-africa": 63, "copa-america": 83, "coppa-africa": 76,
   "qual-coppa-africa": 76, "coppa-asia": 2243, "gold-cup": 59, "concacaf-nations": 2406, "amichevoli": 53,
@@ -614,7 +614,7 @@ function tonight(date) {
 const GOOD_PICK = 0.65;   // sotto questa probabilità una giocata di stasera non vale la carta "migliore": si guarda al giorno dopo
 /* partita della giornata: la più interessante del giorno (competizione importante, equilibrio, squadre seguite,
    modello lontano dalle quote), come prima carta della fila delle migliori, per non aggiungere un altro riquadro */
-const MOD_W = { champions: 3, "serie-a": 2.6, "coppa-italia": 2, "premier-league": 2.6, "la-liga": 2.4, bundesliga: 2.3, "europa-league": 2.1, "ligue-1": 2, nba: 1.8,
+const MOD_W = { champions: 3, "serie-a": 2.6, "coppa-italia": 2, "fa-cup": 1.6, "copa-del-rey": 1.5, "coppa-germania": 1.4, "coppa-francia": 1.2, "carabao-cup": 1.2, "premier-league": 2.6, "la-liga": 2.4, bundesliga: 2.3, "europa-league": 2.1, "ligue-1": 2, nba: 1.8,
   "nations-league": 2, mondiali: 3, europei: 3, conference: 1.6, atp: 1.4, wta: 1.2 };
 function matchOfDay(pick) {
   const teams = typeof myTeams === "function" ? myTeams() : [];
@@ -898,6 +898,7 @@ function listLive() {
   }).catch(() => { listLiveTimer = setTimeout(listLive, 30000); });
 }
 function paintListLive() {
+  if (typeof updateFavBtn === "function") updateFavBtn();
   document.querySelectorAll(".fx[data-eid]").forEach(el => {
     const e = INDEX.events.find(x => x.id === el.dataset.eid);
     if (!e || e.sport === "f1") return;

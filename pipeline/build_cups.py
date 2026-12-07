@@ -21,18 +21,27 @@ CUP_WEEKDAYS = {1, 2, 3}       # martedì, mercoledì, giovedì
 RESCAN_DAYS = 10
 
 
+DOM_CODES = {"ita": ["I1", "I2"], "eng": ["E0", "E1", "E2"], "esp": ["SP1", "SP2"], "ger": ["D1", "D2"], "fra": ["F1", "F2"]}
+MAX_BACK = 40   # giorni passati scaricati per giro e per coppa (il primo storico arriva in qualche giro)
+
+
 def _cup_events(code: str, start: date, end: date, today: date, status: dict, any_day: bool = False) -> list[dict]:
     """Partite di una coppa tra due date, scaricando solo i giorni di coppa e una volta sola quelli passati."""
     path = CACHE / "cups" / f"{code}.json"
     cache = store.load(path, {"scanned": [], "events": {}})
     scanned, events = set(cache["scanned"]), cache["events"]
-    d, n_req = start, 0
+    d, n_req, n_back = start, 0, 0
     while d <= end:
         iso = d.isoformat()
         weekend_final = d.month in (5, 6) and d.weekday() == 5
         # coppe nazionali: anche gli altri giorni, ma solo per i giorni vicini (turni sparsi su più giorni)
         near = any_day and d >= today - timedelta(days=RESCAN_DAYS)
         if (d.weekday() in CUP_WEEKDAYS or weekend_final or near) and (iso not in scanned or d >= today - timedelta(days=RESCAN_DAYS)):
+            old = d < today - timedelta(days=RESCAN_DAYS)
+            if old and n_back >= MAX_BACK:
+                d += timedelta(days=1)
+                continue
+            n_back += old
             evs = espn.scoreboard_day("soccer", code, d)
             n_req += 1
             if evs is not None:
@@ -284,11 +293,16 @@ def build_men(today: date):
     # 2) partite di coppa delle ultime due stagioni
     cup_events = {}
     for key, cup in CUPS.items():
-        cup_events[key] = _cup_events(cup["espn"], date(y - 1, 6, 20), today + timedelta(days=config.DAYS_AHEAD["cups"]), today, status,
+        start = date(y, 7, 1) if cup.get("domestic") and not cup.get("bracket") else date(y - 1, 6, 20)
+        cup_events[key] = _cup_events(cup["espn"], start, today + timedelta(days=config.DAYS_AHEAD["cups"]), today, status,
                                       any_day=bool(cup.get("domestic")))
     unmatched = set()
 
+    dom_map = {}      # squadre delle coppe nazionali già riconosciute (id ESPN → nome nello storico)
+
     def nm(team):
+        if str(team.get("id") or "") in dom_map:
+            return dom_map[str(team["id"])]
         lk = (_player_base().get(str(team.get("id") or "")) or {}).get("league")
         code = (SOCCER_LEAGUES.get(lk) or {}).get("fd") if (SOCCER_LEAGUES.get(lk) or {}).get("kind") == "fd" else None
         if code:
@@ -307,17 +321,28 @@ def build_men(today: date):
     pool_teams = {t for m in pool for t in (m["home"], m["away"])}
 
     def known_pair(key, e):
-        """Coppe nazionali: solo partite tra squadre dei nostri campionati (la Serie C non ha storico)."""
+        """Coppe nazionali: solo partite tra squadre dei nostri campionati di quella nazione (prima e seconda serie;
+        le altre non hanno storico)."""
         if not CUPS[key].get("domestic"):
             return True
-        return all(_quiet_match(t) in pool_teams for t in (e["home"], e["away"]))
+        got = [_quiet_match(key, t) for t in (e["home"], e["away"])]
+        if not all(g in pool_teams for g in got):
+            return False
+        for t, g in zip((e["home"], e["away"]), got):
+            dom_map[str(t.get("id") or "")] = g
+        return True
 
-    def _quiet_match(team):
+    def _quiet_match(key, team):
         lk = (_player_base().get(str(team.get("id") or "")) or {}).get("league")
         lg = SOCCER_LEAGUES.get(lk) or {}
         if lg.get("kind") == "fd":
             return code_matcher(lg["fd"]).match(team["name"])
-        return matcher.match(team["name"]) if norm(matcher.match(team["name"]) or "") == norm(team["name"]) else None
+        for code in DOM_CODES.get(CUPS[key]["espn"].split(".")[0], []):   # stessa nazione, anche la serie B
+            if code in rows_of:
+                got = code_matcher(code).match(team["name"])
+                if got in pool_teams:
+                    return got
+        return None
     cup_matches = []
     for key, evs in cup_events.items():
         for e in evs:
@@ -363,6 +388,8 @@ def build_men(today: date):
             index.append(_index_entry(d))
             n += 1
         status[f"in_arrivo_{key}"] = n
+        if cup.get("domestic") and not cup.get("bracket"):
+            continue
         if cup.get("domestic"):
             try:              # niente fase a campionato: il tabellone dagli ottavi
                 cup_bracket(key, cup, cup_events[key], ratings, nm, today, status, rows_of.get("I1", []))

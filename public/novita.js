@@ -1,6 +1,11 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-07", t: "Coppe nazionali, settimana e altro", items: [
+    "Nuove coppe: FA Cup, Carabao Cup, Coppa del Re, Coppa di Germania e Coppa di Francia (partite tra squadre di prima e seconda serie). Nelle coppe con i supplementari le giocate valgono sui 90 minuti, come dai bookmaker.",
+    "Notifica della domenica sera (21:00): com'è andata la settimana del modello, con il link alla tua settimana in Tu. Si spegne in Tu → Notifiche.",
+    "Il tasto Preferiti mostra «2 live» quando le partite che segui sono in corso.",
+    "Pagina squadra: «Il modello con questa squadra» ora ha l'elenco partita per partita, con il risultato e il pronostico di prima del via." ] },
   { d: "2026-12-07", t: "Il modello si corregge da solo su più giocate", items: [
     "La taratura automatica con l'archivio ora vale anche per Over/Under e Goal del calcio, totale punti NBA e totale game del tennis. Ogni correzione viene prima provata sulle partite più recenti e si applica solo se le avrebbe previste meglio. In Info → Archivio → Taratura automatica vedi cosa sta correggendo.",
     "Totale punti NBA: percentuali più prudenti (il modello non batte la linea dei bookmaker sui totali, quindi niente più Over dati al 66%)." ] },

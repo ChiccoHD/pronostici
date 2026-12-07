@@ -56,6 +56,12 @@ def _team_final(ev: dict) -> dict | None:
         return None
     out = {"h": h, "a": a, "st": st.get("shortDetail") or "Finita"}
     lh, la = side["home"].get("linescores") or [], side["away"].get("linescores") or []
+    # coppe con i supplementari: le giocate valgono sui 90' (ESPN somma i gol dei supplementari nel punteggio)
+    if len(lh) > 2 and len(la) > 2:
+        h90 = sum(_num(x.get("value")) or 0 for x in lh[:2])
+        a90 = sum(_num(x.get("value")) or 0 for x in la[:2])
+        if (h90, a90) != (h, a):
+            out.update({"h": h90, "a": a90, "et": [h, a], "st": f"{out['st']} · {h}-{a} dopo i supplementari"})
     if lh and la:
         out["periods"] = [[_num(x.get("value")) for x in lh], [_num(x.get("value")) for x in la]]
     stats = {}

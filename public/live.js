@@ -9,7 +9,8 @@ const ESPN_CODE = {
   "serie-a": "ita.1", "premier-league": "eng.1", "la-liga": "esp.1", "bundesliga": "ger.1", "ligue-1": "fra.1",
   "serie-b": "ita.2", "championship": "eng.2", "eredivisie": "ned.1", "super-lig": "tur.1", "scozia": "sco.1", "belgio": "bel.1",
   "primeira-liga": "por.1", "j1": "jpn.1", "mls": "usa.1", "eliteserien": "nor.1", "brasileirao": "bra.1", "argentina": "arg.1", "a-league": "aus.1", "saudi": "ksa.1",
-  "champions": "uefa.champions", "europa-league": "uefa.europa", "conference": "uefa.europa.conf", "coppa-italia": "ita.coppa_italia",
+  "champions": "uefa.champions", "europa-league": "uefa.europa", "conference": "uefa.europa.conf", "coppa-italia": "ita.coppa_italia", "fa-cup": "eng.fa", "carabao-cup": "eng.league_cup",
+  "copa-del-rey": "esp.copa_del_rey", "coppa-germania": "ger.dfb_pokal", "coppa-francia": "fra.coupe_de_france",
   "champions-femminile": "uefa.wchampions",
   "nations-league": "uefa.nations", "mondiali": "fifa.world", "europei": "uefa.euro", "qual-europei": "uefa.euroq",
   "qual-mondiali": "fifa.worldq.uefa", "qual-mondiali-sudamerica": "fifa.worldq.conmebol", "qual-mondiali-concacaf": "fifa.worldq.concacaf",
@@ -346,9 +347,21 @@ function infoFromComp(c, sport, extraStatus) {
   const names = side => { const tm = t[side].team || {}; return [tm.displayName, tm.shortDisplayName, tm.abbreviation, tm.name, tm.location].filter(Boolean).map(normName); };
   const half = (t.home.linescores || []).length && (t.away.linescores || []).length
     ? [statNum(t.home.linescores[0].displayValue ?? t.home.linescores[0].value), statNum(t.away.linescores[0].displayValue ?? t.away.linescores[0].value)] : null;
+  // coppe con i supplementari: le giocate valgono sui 90', quindi il punteggio è quello dei due tempi regolamentari
+  // (ESPN somma i gol dei supplementari); quello finale resta nel testo
+  let H = statNum(t.home.score), A = statNum(t.away.score), detail = ty.shortDetail || ty.detail || "";
+  const lsH = t.home.linescores || [], lsA = t.away.linescores || [];
+  if (sport === "soccer" && lsH.length > 2 && lsA.length > 2) {
+    const sum2 = ls => statNum(ls[0].displayValue ?? ls[0].value) + statNum(ls[1].displayValue ?? ls[1].value);
+    const h90 = sum2(lsH), a90 = sum2(lsA);
+    if (Number.isFinite(h90) && Number.isFinite(a90) && (h90 !== H || a90 !== A)) {
+      detail = `${detail} · ${H}-${A} dopo i supplementari (giocate sui 90')`;
+      H = h90; A = a90;
+    }
+  }
   return {
-    sport, state: espnState(ty), detail: ty.shortDetail || ty.detail || "", clock: st.displayClock, period: st.period || 0,
-    H: statNum(t.home.score), A: statNum(t.away.score), half,
+    sport, state: espnState(ty), detail, clock: st.displayClock, period: st.period || 0,
+    H, A, half,
     home: { name: t.home.team?.displayName, logo: t.home.team?.logo, keys: names("home") },
     away: { name: t.away.team?.displayName, logo: t.away.team?.logo, keys: names("away") },
     comp: c, players: new Map(), teamStats: null, winProb: null,

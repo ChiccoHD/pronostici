@@ -15,7 +15,7 @@ export const DEFAULT_PREFS = {
   nba: { on: true, mode: "mine", start: false, quarter: true, qstart: false, end: true },
   tennis: { on: true, mode: "mine", start: false, game: false, set: true, setstart: false, end: true },
   f1: { on: true, mode: "mine", start: true, quali: true, end: true },
-  general: { slips: true, lineup: true, gap: true, daily: false, risk: false, riskp: 0.3, matchday: true, move: true },
+  general: { slips: true, lineup: true, gap: true, daily: false, risk: false, riskp: 0.3, matchday: true, move: true, week: true },
 };
 const gen = s => ({ ...DEFAULT_PREFS.general, ...(s.prefs?.general || {}) });
 
@@ -222,6 +222,7 @@ export class Push {
       if (path === "tick" && request.method === "POST") return json(await this.tick(await request.json()));
       if (path === "daily" && request.method === "POST") return json(await this.daily(await request.json()));
       if (path === "matchday" && request.method === "POST") return json(await this.matchday(await request.json()));
+      if (path === "week" && request.method === "POST") return json(await this.week(await request.json()));
       if (request.method !== "POST") return json({ error: "metodo" }, 405);
       const body = JSON.parse((await request.text()).slice(0, 100000) || "{}");
       if (!body.sub?.endpoint || !(/^https:\/\//.test(body.sub.endpoint) || this.env.ALLOW_HTTP)) return json({ error: "abbonamento non valido" }, 400);
@@ -339,7 +340,9 @@ export class Push {
           let f = e.final && typeof e.final === "object" ? e.final : null;
           const snap = snaps[l.event] || (!f ? await this.store.get("st:" + l.event) : null);
           if (!f && snap?.st === "post") f = e.sport === "tennis" ? { h: (snap.sets?.[0] || []).filter((g, i) => g > (snap.sets[1]?.[i] ?? 0)).length, a: (snap.sets?.[1] || []).filter((g, i) => g > (snap.sets[0]?.[i] ?? 0)).length, w: snap.w, games: snap.gt }
-            : { h: snap.h, a: snap.a, periods: snap.ls?.[0]?.length ? [[snap.ls[0][0]], [snap.ls[1][0]]] : null };
+            : (snap.ls?.[0]?.length > 2 && snap.ls?.[1]?.length > 2)      // supplementari: le giocate valgono sui 90'
+              ? { h: snap.ls[0][0] + snap.ls[0][1], a: snap.ls[1][0] + snap.ls[1][1], periods: [[snap.ls[0][0]], [snap.ls[1][0]]] }
+              : { h: snap.h, a: snap.a, periods: snap.ls?.[0]?.length ? [[snap.ls[0][0]], [snap.ls[1][0]]] : null };
           if (!f) return { l, r: "open" };
           return { l, e, r: judge(l.label, f, e) ?? "unknown" };
         }));
@@ -364,6 +367,18 @@ export class Push {
     const subs = [...(await this.store.list({ prefix: "sub:" })).entries()].filter(([, s]) => gen(s).daily);
     const body = items.slice(0, 3).map(x => `${x.label} ${Math.round(x.p * 100)}% (${x.match})`).join(" · ");
     const outbox = subs.map(([key, s]) => ({ key, s, payload: { title: "⭐ Le migliori di oggi", body, tag: `daily-${day}`, url: "#/migliori" } }));
+    return this.finish(outbox, await this.keys(), { sent: 0, errors: [] }, Date.now(), Date.now(), false);
+  }
+
+  /* domenica sera (21 ora italiana): com'è andata la settimana del modello, con il link a «La tua settimana» in Tu */
+  async week({ stats, day }) {
+    if (!stats?.n || (await this.store.get("week")) === day) return { sent: 0 };
+    await this.store.put("week", day);
+    const p = x => Math.round(x * 100) + "%";
+    const body = `Il modello ha preso il risultato più probabile in ${stats.hit} partite su ${stats.n} (${p(stats.hit / stats.n)})`
+      + (stats.sn ? `; giocate da almeno il 70%: ${stats.sh} su ${stats.sn}` : "") + ". Tocca per la tua settimana.";
+    const subs = [...(await this.store.list({ prefix: "sub:" })).entries()].filter(([, s]) => gen(s).week);
+    const outbox = subs.map(([key, s]) => ({ key, s, payload: { title: "📊 La settimana", body, tag: `week-${day}`, url: "#/tu" } }));
     return this.finish(outbox, await this.keys(), { sent: 0, errors: [] }, Date.now(), Date.now(), false);
   }
 

@@ -60,6 +60,18 @@ async function notifiche(env) {
       .map(e => ({ id: e.id, date: e.date, home: e.home, away: e.away, main: e.main, league_name: e.league_name }));
     await pushObject(env).fetch("https://push/api/push/matchday", { method: "POST", body: JSON.stringify({ events: today, day }) });
   }
+  // domenica alle 21: riepilogo della settimana del modello dall'archivio (ultimi 7 giorni)
+  if (part("hour") === "21" && part("minute") === "00" && new Date().toLocaleDateString("en-US", { timeZone: "Europe/Rome", weekday: "short" }) === "Sun") {
+    const day = `${part("year")}-${part("month")}-${part("day")}`;
+    const a = await env.ASSETS.fetch(new Request("https://assets.local/data/archive.json")).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const from = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 16);
+    const rows = (a.rows || []).filter(r => r.d >= from && r.p?.length && r.r?.length >= 2 && r.r[0] != null);
+    const out = r => r.p.length === 3 ? (r.r[0] > r.r[1] ? 0 : r.r[0] === r.r[1] ? 1 : 2) : (r.r[0] > r.r[1] ? 0 : 1);
+    const best = r => r.p.indexOf(Math.max(...r.p));
+    const strong = rows.filter(r => Math.max(...r.p) >= 0.7);
+    const stats = { n: rows.length, hit: rows.filter(r => best(r) === out(r)).length, sn: strong.length, sh: strong.filter(r => best(r) === out(r)).length };
+    await pushObject(env).fetch("https://push/api/push/week", { method: "POST", body: JSON.stringify({ stats, day }) });
+  }
   if (part("hour") === "09" && part("minute") === "00") {
     const day = `${part("year")}-${part("month")}-${part("day")}`;
     const m = await env.ASSETS.fetch(new Request("https://assets.local/data/migliori.json")).then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -75,7 +87,7 @@ export default {
   // Il sito resta fatto di soli file statici: qui arriva solo ciò che non esiste in public/.
   fetch(request, env) {
     const url = new URL(request.url);
-    if ((url.pathname.startsWith("/api/push/") && !/\/(tick|daily|matchday)$/.test(url.pathname)) || url.pathname.startsWith("/api/live/")) return pushObject(env).fetch(request);
+    if ((url.pathname.startsWith("/api/push/") && !/\/(tick|daily|matchday|week)$/.test(url.pathname)) || url.pathname.startsWith("/api/live/")) return pushObject(env).fetch(request);
     return env.ASSETS.fetch(request);
   },
   scheduled(event, env, ctx) {

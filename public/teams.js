@@ -199,16 +199,25 @@ async function teamAccuracy(T) {
   if (typeof ARCHIVE === "undefined") return "";
   if (!ARCHIVE) { try { ARCHIVE = await getJSON("data/archive.json"); } catch { ARCHIVE = { rows: [] }; } }
   const names = new Set([T.name, T.short].filter(Boolean));
-  const rows = (ARCHIVE.rows || []).filter(r => r.p && r.r && (names.has(r.h) || names.has(r.a)));
+  const rows = (ARCHIVE.rows || []).filter(r => r.p && r.r && (names.has(r.h) || names.has(r.a))).sort((a, b) => a.d.localeCompare(b.d));
   if (rows.length < 3) return "";
   const out = r => r.p.length === 3 ? (r.r[0] > r.r[1] ? 0 : r.r[0] === r.r[1] ? 1 : 2) : (r.r[0] > r.r[1] ? 0 : 1);
   const hit = rows.filter(r => r.p.indexOf(Math.max(...r.p)) === out(r)).length;
   const conf = rows.reduce((a, r) => a + Math.max(...r.p), 0) / rows.length;
   const rate = hit / rows.length, good = rate >= conf - 0.05;
   const last = rows.slice(-6).map(r => `<i class="${r.p.indexOf(Math.max(...r.p)) === out(r) ? "ok" : "ko"}" title="${esc(r.h)} – ${esc(r.a)} ${r.r[0]}-${r.r[1]}"></i>`).join("");
+  // le ultime partite una per una: risultato e cosa aveva detto il modello prima del via
+  const sgn = r => r.p.length === 3 ? ["1", "X", "2"] : [r.h, r.a];
+  const list = rows.slice(-10).reverse().map(r => {
+    const b = r.p.indexOf(Math.max(...r.p)), ok = b === out(r);
+    const day = new Date(r.d + (r.d.length <= 16 ? "Z" : "")).toLocaleDateString("it-IT", { day: "numeric", month: "short" });
+    return `<div class="tp-ar ${ok ? "ok" : "ko"}"><span class="tp-ar-d">${esc(day)}</span><span class="tp-ar-m">${esc(r.h)} <b>${r.r[0]}-${r.r[1]}</b> ${esc(r.a)}</span>
+      <span class="tp-ar-p">${esc(String(sgn(r)[b]).slice(0, 14))} ${pct(r.p[b])}</span><i>${ok ? "✓" : "✗"}</i></div>`;
+  }).join("");
   return `<div class="tp-acc ${good ? "good" : "bad"}"><b>Il modello con ${esc(T.short || T.name)}</b>
     <span>Ha preso il risultato più probabile <b>${hit} volte su ${rows.length}</b> (${pct(rate)}), dandolo in media al ${pct(conf)}. ${good ? "In linea o meglio del previsto: qui ci si può fidare." : "Meno del previsto: con questa squadra prendi le percentuali con più cautela."}</span>
-    <span class="tp-acc-l">${last}<small>ultime ${Math.min(6, rows.length)}</small></span></div>`;
+    <span class="tp-acc-l">${last}<small>ultime ${Math.min(6, rows.length)}</small></span>
+    <details class="tp-ars"><summary>Partita per partita</summary>${list}<p class="note">Per ogni partita il risultato e l'esito che il modello dava come più probabile prima del via.</p></details></div>`;
 }
 
 /* ------------------------------------------------------------------ campionati di calcio: schede in più */

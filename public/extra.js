@@ -228,8 +228,10 @@ function favEvents() {
 }
 function favBtn() {
   // campanella vuota senza partite seguite, piena con il numero quando ce n'è almeno una
-  const n = favEvents().length;
-  return `<a class="std-btn fav-btn ${n ? "on" : ""}" id="fav-btn" href="#/preferiti" aria-label="Preferiti${n ? `: ${n} partite seguite` : ""}">${BELL_SVG}<span>Preferiti</span>${n ? `<em class="fav-n">${n}</em>` : ""}</a>`;
+  const evs = favEvents(), n = evs.length;
+  // partite seguite in corso: «2 live» al posto della scritta, con il pallino rosso che pulsa
+  const live = typeof liveOf === "function" ? evs.filter(e => liveOf(e.id)).length : 0;
+  return `<a class="std-btn fav-btn ${n ? "on" : ""} ${live ? "live" : ""}" id="fav-btn" href="#/preferiti" aria-label="Preferiti${n ? `: ${n} partite seguite` : ""}${live ? `, ${live} in diretta` : ""}">${BELL_SVG}<span>${live ? `<i class="fav-dot"></i>${live} live` : "Preferiti"}</span>${n ? `<em class="fav-n">${n}</em>` : ""}</a>`;
 }
 function updateFavBtn() {
   const b = document.getElementById("fav-btn");

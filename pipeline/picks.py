@@ -6,9 +6,12 @@ from datetime import datetime, timezone
 from . import store
 from .config import PUBLIC_DATA
 
-# Soglie minime perché una giocata sui giocatori NBA sia significativa (non "almeno 5 punti")
-NBA_MIN_LINE = {"pts": 15, "reb": 6, "ast": 4, "tpm": 2, "pra": 25}
-NBA_MIN_P = 0.55
+# Giocate sui giocatori NBA: per ogni giocatore la soglia più alta che il modello dà almeno al 78% (dicembre 2026:
+# prima bastava il 55%, e venivano fuori soglie ambiziose al 60-75%). Soglie minime perché resti significativa
+# (non "almeno 5 punti"); sopra il 97% la giocata non dice niente e si salta.
+NBA_MIN_LINE = {"pts": 10, "reb": 4, "ast": 4, "tpm": 1, "pra": 20}
+NBA_MIN_P = 0.78
+NBA_MAX_P = 0.97
 NBA_CAT = {"pts": "Punti", "reb": "Rimbalzi", "ast": "Assist", "tpm": "Triple", "pra": "Punti + rimbalzi + assist"}
 NBA_UNIT = {"pts": "punti", "reb": "rimbalzi", "ast": "assist", "tpm": "triple", "pra": "P+R+A"}
 PER_CAT = 40
@@ -102,11 +105,11 @@ def nba(d):
                 best = None
                 for line, pr in v["p"].items():
                     L = int(line)
-                    if L >= NBA_MIN_LINE[stat] and pr >= NBA_MIN_P and (best is None or L > best[0]):
+                    if L >= NBA_MIN_LINE[stat] and NBA_MIN_P <= pr <= NBA_MAX_P and (best is None or L > best[0]):
                         best = (L, pr)
                 if best:
                     out.append({**base, **_team(T), "player": p["name"], "pid": p.get("pid"), "pos": p.get("pos"), "cat": NBA_CAT[stat],
-                                "label": f"{p['name']} almeno {best[0]} {NBA_UNIT[stat]}", "p": best[1], "book": None,
+                                "label": f"{p['name']} almeno {best[0]} {'tripla' if stat == 'tpm' and best[0] == 1 else NBA_UNIT[stat]}", "p": best[1], "book": None,
                                 "mean": v["mean"]})
     return out
 

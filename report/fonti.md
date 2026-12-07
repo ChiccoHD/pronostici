@@ -1,26 +1,26 @@
-# Classifiche tennis ESPN — 2026-12-03
+# Logo e turni ESPN — 2026-12-07
 
-- https://site.api.espn.com/apis/site/v2/sports/tennis/wta/rankings: chiavi ['sports', 'leagues', 'rankings', 'availableRankings']
-  - rankings: 1 — primo: {"id": "2", "name": "WTA", "shortName": "WTA", "type": "wta", "ranks": [{"current": 1, "previous": 1, "points": 8099.0, "trend": "-", "athlete": {"id": "3126", "uid": "s:850~a:3126", "guid": "ae8f3eaf-8166-d650-d429-6200edef59fd", "firstName": "Elena", "lastName": "Rybakina", "displayName": "Elena Rybakina", "shortname": "E. Rybakina", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/3126/elena-rybakina", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en-US",
-  - righe 150; esempi [{"current": 1, "previous": 1, "points": 8099.0, "trend": "-", "athlete": {"id": "3126", "uid": "s:850~a:3126", "guid": "ae8f3eaf-8166-d650-d429-6200edef59fd", "firstName": "Elena", "lastName": "Rybakina", "displayName": "Elena Rybakina", "shortname": "E. Rybakina", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/3126/elena-rybakina", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en-US", "rel": ["stats", "desktop", "athlete"], "href": "https://www.espn.com/null/player/stats/_/id/3126/elena-rybakina", "text": "Stats", "shortText": "Stats", "isExternal": fa
-  - Podrez: [(120, 'Veronika Podrez')]
-  - Falkowska: []
-  - Sinner: []
-- https://sports.core.api.espn.com/v2/sports/tennis/leagues/wta/rankings: chiavi ['count', 'pageIndex', 'pageSize', 'pageCount', 'items']
-  - rankings: 1 — primo: {"$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/wta/seasons/2026/types/2/weeks/48/rankings/2?lang=en&region=us"}
-  - righe 0; esempi []
-  - Podrez: []
-  - Falkowska: []
-  - Sinner: []
-- https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings: chiavi ['sports', 'leagues', 'rankings', 'availableRankings']
-  - rankings: 1 — primo: {"id": "1", "name": "ATP", "shortName": "ATP", "type": "atp", "ranks": [{"current": 1, "previous": 1, "points": 10350.0, "trend": "-", "athlete": {"id": "2375", "uid": "s:850~a:2375", "guid": "fd06b6ea-593b-d5b3-da2b-767ec3e4232c", "firstName": "Alexander", "lastName": "Zverev", "displayName": "Alexander Zverev", "shortname": "A. Zverev", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/2375/alexander-zverev", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en
-  - righe 150; esempi [{"current": 1, "previous": 1, "points": 10350.0, "trend": "-", "athlete": {"id": "2375", "uid": "s:850~a:2375", "guid": "fd06b6ea-593b-d5b3-da2b-767ec3e4232c", "firstName": "Alexander", "lastName": "Zverev", "displayName": "Alexander Zverev", "shortname": "A. Zverev", "links": [{"language": "en-US", "rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/tennis/player/_/id/2375/alexander-zverev", "text": "Player Card", "shortText": "Player Card", "isExternal": false, "isPremium": false}, {"language": "en-US", "rel": ["stats", "desktop", "athlete"], "href": "https://www.espn.com/null/player/stats/_/id/2375/alexander-zverev", "text": "Stats", "shortText": "Stats", "isExtern
-  - Podrez: []
-  - Falkowska: []
-  - Sinner: [(2, 'Jannik Sinner')]
-- https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/rankings: chiavi ['count', 'pageIndex', 'pageSize', 'pageCount', 'items']
-  - rankings: 1 — primo: {"$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/types/2/weeks/48/rankings/1?lang=en&region=us"}
-  - righe 0; esempi []
-  - Podrez: []
-  - Falkowska: []
-  - Sinner: []
+- `eng.fa` id 3918 'English FA Cup' loghi ['https://a.espncdn.com/i/leaguelogos/soccer/500/40.png', 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/40.png']
+  - calendario {'label': 'English FA Cup', 'value': None, 'startDate': '2026-08-01T04:00Z', 'endDate': '2027-05-22T04:00Z'}
+- `esp.copa_del_rey` id 3951 'Spanish Copa del Rey' loghi ['https://a.espncdn.com/i/leaguelogos/soccer/500/80.png', 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/80.png']
+  - calendario {'label': 'Spanish Copa del Rey', 'value': None, 'startDate': '2026-07-01T04:00Z', 'endDate': '2027-07-01T03:59Z'}
+- 2026-12-01T18:00Z Levante at Antequera CF — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T18:00Z Racing Santander at Reus FC Reddis — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T18:30Z Girona at Huesca — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T19:00Z Las Palmas at Albacete — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T19:00Z FC Andorra at Ponferradina — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T20:00Z Real Betis at CD Extremadura — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T20:00Z Rayo Vallecano at CE Europa — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [{'text': 'CE Europa advance 4-3 on penalties', 'headline': 'CE Europa advance 4-3 on penalties', 'type': 'event'}] type None
+- 2026-12-01T20:00Z Elche at FC Cartagena — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T20:00Z Alavés at Gimnástica Torrelavega — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- 2026-12-01T20:00Z Athletic Club at Numancia — season {'year': 2026, 'type': 14557, 'slug': 'second-round'} notes [] type None
+- `ger.dfb_pokal` id 3954 'German Cup' loghi ['https://a.espncdn.com/i/leaguelogos/soccer/500/2061.png', 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/2061.png']
+  - calendario {'label': 'German Cup', 'value': None, 'startDate': '2026-07-01T04:00Z', 'endDate': '2027-07-01T03:59Z'}
+- 2026-12-01T17:00Z FC Cologne at Holstein Kiel — season {'year': 2026, 'type': 14244, 'slug': 'round-of-16'} notes [] type None
+- 2026-12-01T17:00Z Dynamo Dresden at VfB Stuttgart — season {'year': 2026, 'type': 14244, 'slug': 'round-of-16'} notes [] type None
+- 2026-12-01T19:45Z Hertha Berlin at Bayern Munich — season {'year': 2026, 'type': 14244, 'slug': 'round-of-16'} notes [] type None
+- 2026-12-01T19:45Z SV Darmstadt 98 at Borussia Mönchengladbach — season {'year': 2026, 'type': 14244, 'slug': 'round-of-16'} notes [] type None
+- `fra.coupe_de_france` id 3952 'Coupe de France' loghi ['https://a.espncdn.com/i/leaguelogos/soccer/500/182.png', 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png']
+  - calendario {'label': 'Coupe de France', 'value': None, 'startDate': '2026-11-01T04:00Z', 'endDate': '2027-07-01T03:59Z'}
+- `eng.league_cup` id 3920 'English Carabao Cup' loghi ['https://a.espncdn.com/i/leaguelogos/soccer/500/41.png', 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/41.png']
+  - calendario {'label': 'English Carabao Cup', 'value': None, 'startDate': '2026-06-01T04:00Z', 'endDate': '2027-06-01T03:59Z'}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:57+00:00",
+ "updated": "2026-12-07T13:27+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -216,11 +216,16 @@
     "espn_uefa.europa": "279 giocate, 9 giorni controllati",
     "espn_uefa.europa.conf": "224 giocate, 9 giorni controllati",
     "espn_ita.coppa_italia": "36 giocate, 25 giorni controllati",
+    "espn_eng.fa": "19 giocate, 65 giorni controllati",
+    "espn_eng.league_cup": "40 giocate, 65 giorni controllati",
+    "espn_esp.copa_del_rey": "28 giocate, 65 giorni controllati",
+    "espn_ger.dfb_pokal": "10 giocate, 65 giorni controllati",
+    "espn_fra.coupe_de_france": "46 giocate, 65 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "18586 di campionato, 818 di coppa",
-    "nazioni_squadre": "33 su 40 (0 richieste)",
+    "partite_modello": "22447 di campionato, 880 di coppa",
+    "nazioni_squadre": "32 su 39 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
      "b": 0.45,
@@ -246,6 +251,56 @@
     "classifica_conference": "36 squadre (ESPN)",
     "in_arrivo_coppa-italia": 2,
     "tabellone_coppa-italia": "5 ottavi in calendario, 3 avversarie da definire",
+    "senza_storico_fa-cup": [
+     "Guiseley – Notts County"
+    ],
+    "in_arrivo_fa-cup": 0,
+    "senza_storico_carabao-cup": [
+     "Fleetwood Town – Everton"
+    ],
+    "in_arrivo_carabao-cup": 3,
+    "senza_storico_copa-del-rey": [
+     "CE Europa – Malaga",
+     "Zamora CF – Real Betis",
+     "Antequera CF – Villarreal",
+     "Reus FC Reddis – Real Sociedad",
+     "Arosa – Atlético Madrid",
+     "Rayo Majadahonda – Osasuna",
+     "Real Ávila – Real Madrid"
+    ],
+    "in_arrivo_copa-del-rey": 9,
+    "in_arrivo_coppa-germania": 0,
+    "senza_storico_coppa-francia": [
+     "Bayonne – Angers",
+     "Oberlauterbach – Strasburgo",
+     "Stade Bordelais – Lorient",
+     "Versailles 78 – Nantes",
+     "Pontarlier – Saint-Étienne",
+     "ES Thaon – US Quevilly",
+     "Les Ulis – St-Ouen L'Aumone",
+     "FC Chambly – Epinal",
+     "FC Limonest – Annecy",
+     "Montpellier – La Tamponnaise",
+     "Nimes – AS Cannes",
+     "Saint-Pryvé Saint Hilaire – Orléans",
+     "Stade de Reims – Rouen",
+     "Chateaubriant – Brest",
+     "Lannion – Le Mans",
+     "Racing Club de France – Le Havre",
+     "St Paul en Jarez – Troyes",
+     "Union Cosnoise – Auxerre",
+     "Saint-Pierre Milizac – Paris Saint-Germain",
+     "Castanet – Marsiglia",
+     "Sablé FC – Rennes",
+     "Valenciennes – Lille",
+     "Bressuire – Anglet Genets",
+     "FC Fleury 91 – Concarneau",
+     "Pays de Saint-Omer – Racing Besancon",
+     "Riviera – Monaco",
+     "US Marsiglia Endoume – Bourg-Peronnas",
+     "Lens – Reipertswiller"
+    ],
+    "in_arrivo_coppa-francia": 4,
     "squadre_senza_campionato": [
      "Ararat-Armenia",
      "Borac Banja Luka",
@@ -274,7 +329,6 @@
      "NK Celje",
      "Omonia Nicosia",
      "Pafos",
-     "Stella Rossa",
      "Riga FC",
      "Rijeka",
      "Sabah FK",
@@ -293,7 +347,7 @@
     "espn_uefa.wchampions": "174 giocate, 9 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-07T12:54+00:00"
+   "aggiornato": "2026-12-07T13:27+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -334,7 +388,7 @@
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 3 calendari letti",
-   "aggiornato": "2026-12-07T12:57+00:00"
+   "aggiornato": "2026-12-07T13:27+00:00"
   },
   "archivio": {
    "partite": 1104,
@@ -344,14 +398,14 @@
    "soccer": "x0.96 su 754 partite",
    "nba": "x1.15 su 176 partite",
    "tennis": "x0.99 su 172 partite",
-   "partite_ritoccate": 288,
+   "partite_ritoccate": 99,
    "giocate_si_no": {
     "soccer_ou": "a +0.11, b 0.86",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "la correzione non migliora le partite più recenti: non applicata",
     "tennis_games": "a -0.33, b 0.78"
    },
-   "giocate_si_no_ritoccate": 281
+   "giocate_si_no_ritoccate": 99
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -373,7 +427,7 @@
   "turnover": {
    "ok": true,
    "partite": 1,
-   "richieste": 13
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

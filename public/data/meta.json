@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:38+00:00",
+ "updated": "2026-12-08T07:54+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -64,7 +64,7 @@
     "xg_partite": 150,
     "espn": "ok",
     "espn_tabellini": "150 partite",
-    "meteo": "13 partite",
+    "meteo": "15 partite",
     "partite_in_arrivo": 21,
     "foto_giocatori": "Wikipedia 166, senza foto 385, TheSportsDB 179, ESPN 12"
    },
@@ -74,7 +74,7 @@
     "xg_partite": 228,
     "espn": "ok",
     "espn_tabellini": "228 partite",
-    "meteo": "21 partite",
+    "meteo": "23 partite",
     "partite_in_arrivo": 25,
     "foto_giocatori": "TheSportsDB 288, Wikipedia 505, ESPN 33, senza foto 51"
    },
@@ -190,9 +190,9 @@
     "espn_tabellini": "124 partite",
     "meteo": "6 partite",
     "partite_in_arrivo": 18,
-    "foto_giocatori": "senza foto 234, Wikipedia 216, ESPN 10, TheSportsDB 56, da controllare 108"
+    "foto_giocatori": "senza foto 252, Wikipedia 216, ESPN 10, TheSportsDB 60, da controllare 86"
    },
-   "aggiornato": "2026-12-08T06:33+00:00"
+   "aggiornato": "2026-12-08T07:50+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -206,7 +206,7 @@
    },
    "partite_in_arrivo": 17,
    "partite_stagione": 340,
-   "aggiornato": "2026-12-08T06:36+00:00"
+   "aggiornato": "2026-12-08T07:52+00:00"
   },
   "tennis": {
    "atp": {
@@ -219,7 +219,7 @@
     "classifica": "150 giocatori in classifica",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-08T06:36+00:00"
+   "aggiornato": "2026-12-08T07:53+00:00"
   },
   "coppe": {
    "uomini": {
@@ -355,7 +355,7 @@
     "espn_uefa.wchampions": "174 giocate, 10 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-08T06:35+00:00"
+   "aggiornato": "2026-12-08T07:52+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -392,11 +392,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-08T06:36+00:00"
+   "aggiornato": "2026-12-08T07:52+00:00"
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 3 calendari letti",
-   "aggiornato": "2026-12-08T06:38+00:00"
+   "aggiornato": "2026-12-08T07:54+00:00"
   },
   "archivio": {
    "partite": 1115,
@@ -429,13 +429,13 @@
     "brier_podium": 0.0858
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-08T06:38+00:00"
+   "aggiornato": "2026-12-08T07:54+00:00"
   },
   "quote_in_movimento": 2,
   "turnover": {
    "ok": true,
    "partite": 1,
-   "richieste": 11
+   "richieste": 2
   },
   "controllo": {
    "ok": true,

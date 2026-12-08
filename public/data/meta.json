@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T23:32+00:00",
+ "updated": "2026-12-08T01:02+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -193,9 +193,9 @@
     "logloss_espn": 0.6397,
     "logloss_mix": 0.6387
    },
-   "partite_in_arrivo": 19,
+   "partite_in_arrivo": 21,
    "partite_stagione": 336,
-   "aggiornato": "2026-12-07T23:32+00:00"
+   "aggiornato": "2026-12-08T01:02+00:00"
   },
   "tennis": {
    "atp": {
@@ -385,7 +385,7 @@
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 3 calendari letti",
-   "aggiornato": "2026-12-07T23:32+00:00"
+   "aggiornato": "2026-12-08T01:02+00:00"
   },
   "archivio": {
    "partite": 1111,
@@ -395,7 +395,7 @@
    "soccer": "x0.96 su 761 partite",
    "nba": "x1.15 su 176 partite",
    "tennis": "x0.99 su 172 partite",
-   "partite_ritoccate": 19,
+   "partite_ritoccate": 17,
    "giocate_si_no": {
     "soccer_ou": "a +0.11, b 0.86",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
@@ -424,7 +424,7 @@
   "turnover": {
    "ok": true,
    "partite": 1,
-   "richieste": 0
+   "richieste": 12
   },
   "controllo": {
    "ok": true,

@@ -95,7 +95,7 @@ function showMe() {
 
 /* ------------------------------------------------------------------ backup in un link (niente server: i dati stanno nel link, compressi) */
 
-const BACKUP_KEYS = ["p_slips", "p_favs", "p_myteams", "p_follow", "p_notif", "p_name", "p_avatar", "p_theme", "p_sport", "p_news_seen", "p_shut", "p_duel"];
+const BACKUP_KEYS = ["p_slips", "p_favs", "p_myteams", "p_follow", "p_notif", "p_name", "p_avatar", "p_theme", "p_sport", "p_news_seen", "p_shut", "p_duel", "p_ladder", "p_ladders"];
 const b64u = {
   enc: buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
   dec: s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0)),

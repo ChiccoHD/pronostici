@@ -2542,3 +2542,46 @@ a.bk-tie:active { transform: scale(.98); }
 .tp-ar i { font-style: normal; font-weight: 800; text-align: center; }
 .tp-ar.ok i { color: var(--go); }
 .tp-ar.ko i { color: #ef4444; }
+
+/* Scalata (ladder.js) */
+.mp-modes.three { grid-template-columns: 1fr 1fr 1fr; }
+.ld-intro { margin: 0 2px 10px; }
+.ld-in { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.ld-in label { flex: 1; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.ld-in input { width: 110px; font: inherit; font-size: 16px; font-weight: 800; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--rule-strong); background: var(--card); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.ld-in input[readonly] { background: var(--soft); }
+.ld-in span { font-weight: 700; color: var(--ink-2); }
+.ld-pick { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin: 4px 0 12px; }
+.ld-pick span { display: flex; flex-direction: column; min-width: 0; }
+.ld-pick b { font-size: 18px; }
+.ld-pick small, .ld-step small { color: var(--ink-2); font-size: 12.5px; }
+.ld-alts { display: grid; gap: 6px; }
+.ld-alts button { display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 0 8px; font: inherit; padding: 8px 11px; border-radius: 11px; border: 1px solid var(--rule-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+.ld-alts button small { grid-column: 1; color: var(--ink-2); font-size: 12px; }
+.ld-alts button span { grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ld-alts button[aria-pressed="true"] { border-color: var(--go); box-shadow: inset 0 0 0 1px var(--go); }
+.ld-nums { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 6px; }
+.ld-nums div { display: flex; flex-direction: column; gap: 2px; }
+.ld-nums b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ld-nums b small { font-size: 13px; color: var(--ink-3); }
+.ld-nums span { font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+.ld-nums .good b { color: var(--go); }
+.ld-nums .bad b { color: var(--loss); }
+.ld-bar { display: flex; gap: 4px; margin-top: 12px; }
+.ld-bar i { flex: 1; height: 7px; border-radius: 4px; background: var(--soft); }
+.ld-bar i.w { background: var(--go); }
+.ld-bar i.l { background: var(--loss); }
+.ld-bar i.p { background: color-mix(in srgb, var(--go) 40%, var(--soft)); }
+.ld-steps { display: grid; gap: 8px; }
+.ld-step { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 10px; border-radius: 12px; background: var(--soft); }
+.ld-step a { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.ld-b { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ld-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--card); }
+.ld-step.win .ld-n { background: var(--go); color: #fff; }
+.ld-step.lose .ld-n { background: var(--loss); color: #fff; }
+.ld-st { font-size: 12px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.ld-st.win { color: var(--go); }
+.ld-st.lose { color: var(--loss); }
+.ld-end h2 { margin-top: 0; }
+.ld-quit { text-align: center; margin: 4px 0 14px; }
+.ld-quit button { background: none; border: 0; color: var(--ink-2); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }

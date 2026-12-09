@@ -451,7 +451,7 @@ function focusPick(eid) {
 function route() {
   const [view, arg, arg2] = location.hash.replace(/^#\/?/, "").split("/");
   PICK_FOCUS = view === "e" && arg2 ? decodeURIComponent(arg2) : null;
-  const navKey = ["info", "migliori", "schedina", "tu"].includes(view) ? view : view === "calendario" ? "tu" : view === "multipla" ? "schedina" : view === "affidabilita" ? "info" : "home";
+  const navKey = ["info", "migliori", "schedina", "tu"].includes(view) ? view : view === "calendario" ? "tu" : view === "multipla" || view === "scalata" ? "schedina" : view === "affidabilita" ? "info" : "home";
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === navKey ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.body.dataset.view = view || "home";
   window.scrollTo(0, 0);
@@ -476,6 +476,7 @@ function route() {
     return showMultipla();
   }
   if (view === "multipla") return showMultipla();
+  if (view === "scalata") return showLadder();
   if (view === "cerca") return showSearch();
   if (view === "confronta") { const p = location.hash.replace(/^#\/?/, "").split("/"); return showCompare(p[1], p[2]); }
   if (view === "condividi" && arg) return showShared(arg);
@@ -2163,7 +2164,7 @@ function showSlip() {
   const next = all.filter(f => !slipStarted(f, now) && !f.result);
   const doneNow = all.filter(f => !slipStarted(f, now) && f.result);   // già decise ma la partita è ancora in corso
   const open = [...next, ...doneNow];
-  const multi = `<a class="std-link" href="#/multipla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Costruisci una multipla<span>›</span></a>`;
+  const multi = `<a class="std-link" href="#/multipla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Costruisci una multipla<span>›</span></a><a class="std-link" href="#/scalata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg>Scalata: una singola alla volta<span>›</span></a>`;
   const toMe = mySlips().length || all.some(f => f.result || slipStarted(f, now))
     ? `<a class="std-link" href="#/tu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Schedine salvate e storico<span>›</span></a>` : "";
   if (!open.length) {

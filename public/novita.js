@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-09", t: "Scalata", items: [
+    "Nuova Scalata (Schedina → Scalata, o la terza scheda di Costruisci la multipla): scegli la fascia di quota (per esempio 1,50 – 2,00), la puntata e quanti passi vuoi fare. L'app ti propone la giocata singola più probabile per il modello in quella fascia.",
+    "Ogni passo si salva come schedina giocata e l'esito lo controlla l'app da sola. Se vince, la vincita diventa la puntata del passo dopo e arriva subito la nuova proposta. Se perde, la scalata finisce. Puoi incassare quando vuoi e scrivere la quota vera del tuo sito prima di confermare." ] },
   { d: "2026-12-09", t: "Multipla in un tocco e ricerca dei giocatori", items: [
     "Nel riquadro Oggi c'è «🎯 Multipla»: un tocco e si apre la multipla da quota 3 con le giocate più sicure di oggi, pronta da salvare.",
     "Cerca (la lente) trova anche i calciatori e i giocatori NBA delle prossime partite e apre la loro pagina." ] },

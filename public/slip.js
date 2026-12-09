@@ -101,7 +101,7 @@ async function showMultipla() {
   if (pb) props.unshift({ ...pb, byBook: true });
   const chip = (group, v, l, cur) => `<button data-mp="${group}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${esc(l)}</button>`;
   let html = backBtn("Schedina") + `<h1 class="page-h">Costruisci la multipla</h1>
-    <div class="mp-modes"><a class="on" href="#/multipla">Per quota</a><a href="#/multipla/giornata">Per giornata</a></div>
+    <div class="mp-modes three"><a class="on" href="#/multipla">Per quota</a><a href="#/multipla/giornata">Per giornata</a><a href="#/scalata">Scalata</a></div>
     <section class="sec mp-ctrl">
       <div class="mp-lab">Quota che vuoi raggiungere</div><div class="mp-chips">${MP_TARGETS.map(t => chip("target", t, odd(1 / t), MP.target)).join("")}</div>
       <div class="mp-lab">Sport</div><div class="mp-chips">${SPORTS.map(s => chip("sport", s.key, s.label, MP.sport)).join("")}</div>
@@ -213,7 +213,7 @@ async function showRoundSlip() {
   const round = R.find(r => r.n === RS.round);
   const chip = (g, v, l, cur) => `<button data-rs="${g}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${esc(l)}</button>`;
   let html = backBtn("Schedina") + `<h1 class="page-h">Costruisci la multipla</h1>
-    <div class="mp-modes"><a href="#/multipla">Per quota</a><a class="on" href="#/multipla/giornata">Per giornata</a></div>
+    <div class="mp-modes three"><a href="#/multipla">Per quota</a><a class="on" href="#/multipla/giornata">Per giornata</a><a href="#/scalata">Scalata</a></div>
     <section class="sec mp-ctrl">
       <div class="mp-lab">Campionato</div><select class="rs-sel" id="rs-league">${leagues.map(([k, l]) => `<option value="${k}" ${k === RS.league ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
       <div class="mp-lab">Giornata</div><select class="rs-sel" id="rs-round">${R.filter(r => r.m.some(m => m[3] == null)).map(r => `<option value="${r.n}" ${r.n === RS.round ? "selected" : ""}>Giornata ${r.n} · ${esc(fmtShort(r.m[0][0]))}</option>`).join("") || `<option>Nessuna giornata da giocare</option>`}</select>

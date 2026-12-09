@@ -1264,10 +1264,12 @@ async function attachSlipStatus() {
   if (typeof f1Settle === "function" && f1Settle()) {             // Formula 1: esito dal risultato nei dati, niente diretta ESPN
     if (location.hash.startsWith("#/schedina")) { showSlip(); return; }
     if (location.hash.startsWith("#/tu")) { showMe(); return; }
+    if (location.hash.startsWith("#/scalata")) { showLadder(); return; }
   }
   if (settleFromIndex()) {                                          // esiti corretti dal risultato ufficiale dei dati
     if (location.hash.startsWith("#/schedina")) { showSlip(); return; }
     if (location.hash.startsWith("#/tu")) { showMe(); return; }
+    if (location.hash.startsWith("#/scalata")) { showLadder(); return; }
   }
   const legs = [...favs(), ...mySlips().flatMap(s => s.legs)];   // giocate della schedina e delle schedine salvate
   const started = legs.filter(f => { const t = new Date(f.date).getTime(); return !f.result && t <= now && now - t < 4 * 864e5; });
@@ -1332,6 +1334,7 @@ async function attachSlipStatus() {
     if (changed || changedSlips) {
       if (location.hash.startsWith("#/schedina")) { showSlip(); return; }
       if (location.hash.startsWith("#/tu")) { showMe(); return; }
+    if (location.hash.startsWith("#/scalata")) { showLadder(); return; }
     }
   }
   if (anyLive) slipTimer = later(() => { if (location.hash === hash) attachSlipStatus(); }, LIVE_FAST);

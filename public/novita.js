@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-09", t: "Più quote dei bookmaker", items: [
+    "Doppia chance: ora c'è la quota dei bookmaker (ricavata dall'1X2) nella scheda e nelle Migliori.",
+    "Punti dei giocatori NBA: quote dei bookmaker in Migliori, se è attiva la chiave gratuita di The Odds API (vedi README)." ] },
   { d: "2026-12-09", t: "Giocatori NBA tarati sull'archivio", items: [
     "Le percentuali sui giocatori NBA ora si correggono da sole ogni settimana: l'app rifà le previsioni degli ultimi 40 giorni e le confronta con le statistiche vere. Era un po' troppo sicura in alto (dava 86% a giocate uscite l'82% delle volte), ora le percentuali alte sono un po' più basse e più vicine alla realtà.",
     "Coppe europee: i coefficienti UEFA delle nazioni si aggiornano da soli ogni settimana dal sito UEFA.",

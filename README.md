@@ -87,3 +87,10 @@ python -m http.server -d public    # apre il sito su http://localhost:8000
 - **Formula 1**: la diretta di OpenF1 è a pagamento, quindi durante le sessioni l'ordine arriva dal tabellone di ESPN (letto dal telefono e dal Worker per gli avvisi). Foto dei piloti da Wikipedia; dove manca, il numero sul colore della scuderia.
 - **Orari**: GitHub a volte ritarda o salta le esecuzioni programmate. Se serve, si può affiancare un orario di Cloudflare che le avvia.
 - **Niente dati in diretta**: solo prima e dopo le partite.
+
+
+## Quote dei punti dei giocatori NBA (facoltativo, gratis)
+
+1. Registrati su https://the-odds-api.com (piano Starter gratuito, 500 crediti al mese: arriva una chiave via email).
+2. Su GitHub: repository → Settings → Secrets and variables → Actions → New repository secret, nome `ODDS_API_KEY`, valore la chiave.
+3. Dal giro dopo, le giocate «almeno N punti» in Migliori mostrano anche la quota dei bookmaker. L'app usa circa 1 credito per partita al giorno e si ferma da sola se i crediti stanno per finire (stato `quote_giocatori` in Info).

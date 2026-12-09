@@ -41,6 +41,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Scarica dati e calcola le percentuali
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # facoltativo: quote dei punti dei giocatori NBA (The Odds API, gratis)
         run: python -m pipeline.run --solo "${{ github.event.inputs.solo || 'calcio,coppe,nazionali,nba,tennis,f1' }}"
 
       - name: Riepilogo

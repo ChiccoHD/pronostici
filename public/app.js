@@ -1111,6 +1111,8 @@ function picks(items, book, { fav = true } = {}) {
 const dnbOf = m => m.dnb || (m["1x2"] ? { home: m["1x2"][0] / (m["1x2"][0] + m["1x2"][2]), away: m["1x2"][2] / (m["1x2"][0] + m["1x2"][2]) } : {});
 const dnbBook = b => b && b[0] && b[2] ? { home: b[0] / (b[0] + b[2]), away: b[2] / (b[0] + b[2]) } : null;
 const isVoid = f => f.result === "void";
+/* doppia chance dalle quote 1X2 (già senza margine): 1X = 1 + X, X2 = X + 2, 12 = 1 + 2 */
+const dcBook = b => b && b.every(x => x != null) ? { "1X": b[0] + b[1], "X2": b[1] + b[2], "12": b[0] + b[2] } : null;
 function rows(obj, { label = k => k, book = null } = {}) {
   return `<div class="bars">${Object.entries(obj).filter(([, v]) => v != null).map(([k, v]) =>
     `<div class="bar ${v >= 0.6 ? "hi" : ""}"><i style="width:${Math.round(v * 100)}%"></i>
@@ -1410,7 +1412,7 @@ function soccerView(d) {
   else if (d.low_data) s += `<div class="warn">Una delle due squadre gioca in un campionato che il modello non segue: la sua forza è stimata solo dalle partite di coppa.</div>`;
 
   const esito = (typeof whyBox === "function" && !d.final ? whyBox(d) : "") + sec("Esito finale", picks([["1 " + H.short, m["1x2"][0], `${H.short} vince`], ["X", m["1x2"][1], "Pareggio"], ["2 " + A.short, m["1x2"][2], `${A.short} vince`]], b["1x2"]), `gol attesi ${num(m.xg[0], 2)}–${num(m.xg[1], 2)}`)
-    + sec("Doppia chance", rows(m.dc, { label: k => ({ "1X": `${H.short} o pareggio`, "X2": `${A.short} o pareggio`, "12": "Una delle due vince" }[k] || k) }))
+    + sec("Doppia chance", rows(m.dc, { label: k => ({ "1X": `${H.short} o pareggio`, "X2": `${A.short} o pareggio`, "12": "Una delle due vince" }[k] || k), book: dcBook(b["1x2"]) }))
     + sec("Draw No Bet", rows(dnbOf(m), { label: k => `DNB ${k === "home" ? H.short : A.short}`, book: dnbBook(b["1x2"]) })
       + `<p class="note">Se finisce pari la giocata è rimborsata (quota 1). La percentuale è la probabilità di vincere tolto il pareggio.</p>`, "pareggio rimborsato")
     + sec("Combo", rows(m.combo))

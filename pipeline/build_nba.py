@@ -232,6 +232,25 @@ def build(today: date):
         log.exception("Taratura giocatori NBA")
         status["taratura_giocatori"] = f"errore: {type(ex).__name__}"
         pcal = {}
+    try:            # quote dei punti dei giocatori (The Odds API, solo se c'è la chiave): solo confronto
+        from .sources import oddsapi
+        pp_odds = oddsapi.player_points(upcoming, status)
+    except Exception as ex:
+        log.exception("Quote giocatori")
+        status["quote_giocatori"] = f"non disponibili ({type(ex).__name__})"
+        pp_odds, oddsapi = {}, None
+
+    def with_book(players, gid):
+        od = pp_odds.get(gid) or {}
+        if not od or oddsapi is None:
+            return players
+        for pl in players:
+            mine = od.get(oddsapi._norm(pl.get("name")))
+            v = (pl.get("props") or {}).get("pts")
+            if mine and v:
+                # «almeno L punti» = Over (L − 0,5) del bookmaker
+                v["book"] = {k: mine[str(int(k) - 0.5)] for k in v["p"] if str(int(k) - 0.5) in mine}
+        return players
     index = []
     for g in upcoming:
         try:
@@ -269,8 +288,8 @@ def build(today: date):
                 "markets": mk, "book": book,
                 "form": {"home": th, "away": ta}, "h2h": N.h2h(games, g["home"], g["away"]),
                 "trends": {"home": trends.nba(th["last"], "home"), "away": trends.nba(ta["last"], "away")},
-                "players": {"home": cal_props(N.player_props(lines, g["home"], team_ids.get(g["home"], []), fh, inj_h), pcal),
-                            "away": cal_props(N.player_props(lines, g["away"], team_ids.get(g["away"], []), fa, inj_a), pcal)},
+                "players": {"home": with_book(cal_props(N.player_props(lines, g["home"], team_ids.get(g["home"], []), fh, inj_h), pcal), g["id"]),
+                            "away": with_book(cal_props(N.player_props(lines, g["away"], team_ids.get(g["away"], []), fa, inj_a), pcal), g["id"])},
                 "names": {t: v[0] for t, v in names.items()},
                 "onoff": {side: {pid: v for (t, pid), v in onoff.items() if t == str(g[side])} for side in ("home", "away")},
                 "reliability": bt["win"].get("grade"),

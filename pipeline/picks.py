@@ -50,7 +50,9 @@ def soccer(d):
     for i, (lab, t) in enumerate(((f"{H['short']} vince", H), ("Pareggio", None), (f"{A['short']} vince", A))):
         out.append({**base, **(_team(t) if t else {"tag": "X"}), "cat": "Esito 1X2", "label": lab, "p": m["1x2"][i], "book": book[i]})
     for k, lab in (("1X", f"{H['short']} o pareggio"), ("X2", f"{A['short']} o pareggio")):
-        out.append({**base, **_team(H if k == "1X" else A), "cat": "Doppia chance", "label": lab, "p": m["dc"][k], "book": None})
+        # quota del bookmaker ricavata dall'1X2 (già senza margine): 1X = 1 + X, X2 = X + 2
+        bdc = (book[0] + book[1] if k == "1X" else book[1] + book[2]) if None not in book else None
+        out.append({**base, **_team(H if k == "1X" else A), "cat": "Doppia chance", "label": lab, "p": m["dc"][k], "book": bdc})
     if m.get("dnb") is None and m.get("1x2"):
         x = m["1x2"]
         m = {**m, "dnb": {"home": x[0] / (x[0] + x[2]), "away": x[2] / (x[0] + x[2])}}
@@ -106,10 +108,10 @@ def nba(d):
                 for line, pr in v["p"].items():
                     L = int(line)
                     if L >= NBA_MIN_LINE[stat] and NBA_MIN_P <= pr <= NBA_MAX_P and (best is None or L > best[0]):
-                        best = (L, pr)
+                        best = (L, pr, (v.get("book") or {}).get(line))
                 if best:
                     out.append({**base, **_team(T), "player": p["name"], "pid": p.get("pid"), "pos": p.get("pos"), "cat": NBA_CAT[stat],
-                                "label": f"{p['name']} almeno {best[0]} {'tripla' if stat == 'tpm' and best[0] == 1 else NBA_UNIT[stat]}", "p": best[1], "book": None,
+                                "label": f"{p['name']} almeno {best[0]} {'tripla' if stat == 'tpm' and best[0] == 1 else NBA_UNIT[stat]}", "p": best[1], "book": best[2],
                                 "mean": v["mean"]})
     return out
 

@@ -6,6 +6,7 @@
 const LD_BANDS = [["a", "1,20 – 1,40", 1.2, 1.4], ["b", "1,40 – 1,70", 1.4, 1.7], ["c", "1,50 – 2,00", 1.5, 2.0], ["d", "2,00 – 3,00", 2.0, 3.0]];
 const LD_WHEN = [["1", "Oggi"], ["2", "Oggi e domani"], ["all", "Prossimi giorni"]];
 const LD_STEPS = [3, 4, 5, 6, 8, 0];   // 0 = senza traguardo
+const LD_GAP = 0.07;   // modello e bookmaker più lontani di 7 punti: giocata scartata (in una scalata conta la solidità)
 
 function ldGet() { try { return JSON.parse(localStorage.getItem("p_ladder") || "null"); } catch { return null; } }
 function ldSet(L) {
@@ -44,16 +45,18 @@ function ldCandidates(prefs, usedEvents = new Set()) {
     const t = new Date(it.date).getTime();
     if (t < now + 10 * 60e3 || t > endDay || usedEvents.has(it.event)) continue;
     if (it.low || (it.rot && it.rot >= 2)) continue;
-    if (it.book != null && Math.abs(it.p - it.book) >= TRUST_GAP) continue;
+    if (it.book != null && Math.abs(it.p - it.book) > LD_GAP) continue;
     const q = it.book != null && it.book > 0.05 ? 1 / it.book : 1 / it.p;
     if (q < band[2] || q > band[3]) continue;
     const k = `${it.event}|${it.label}`;
     if (seen.has(k)) continue;
     seen.add(k);
-    out.push({ ...it, cat: c.name, q, est: it.book == null });
+    // probabilità per la scelta: media tra modello e bookmaker (il mercato sa cose che il modello non vede:
+    // assenti, stanchezza, motivazioni); senza quote di confronto solo il modello, un po' penalizzato
+    const ps = it.book != null ? (it.p + it.book) / 2 : it.p - 0.04;
+    out.push({ ...it, cat: c.name, q, est: it.book == null, ps });
   }
-  // la più probabile per il modello; a parità, quelle con la quota dei bookmaker di confronto
-  return out.sort((a, b) => (b.p - (b.est ? 0.02 : 0)) - (a.p - (a.est ? 0.02 : 0)));
+  return out.sort((a, b) => b.ps - a.ps);
 }
 
 function ldPrefs() {
@@ -77,7 +80,7 @@ async function showLadder() {
     </section>`;
 
   if (!L) {
-    html += `<p class="note ld-intro">Una giocata singola alla volta: l'app sceglie, nella fascia di quota che vuoi, quella che per il modello è la più probabile. Se vince, la vincita diventa la puntata del passo dopo e l'app ti propone la giocata successiva. Se perde, la scalata finisce.</p>`;
+    html += `<p class="note ld-intro">Una giocata singola alla volta: l'app sceglie, nella fascia di quota che vuoi, la più probabile tra quelle dove modello e bookmaker sono d'accordo (se il mercato la vede molto diversa, spesso sa qualcosa che il modello non vede, come gli assenti). Se vince, la vincita diventa la puntata del passo dopo e l'app ti propone la giocata successiva. Se perde, la scalata finisce.</p>`;
     html += settings(`<div class="mp-lab">Puntata iniziale</div><div class="ld-in"><input id="ld-start" inputmode="decimal" value="${esc(num(P.start, 2))}"><span>€</span></div>
       <div class="mp-lab">Quanti passi vuoi fare</div><div class="mp-chips">${LD_STEPS.map(n => chip("steps", n, n ? String(n) : "Senza traguardo", P.steps)).join("")}</div>`);
     html += ldProposal(P, new Set(), P.start, 1, P.steps);
@@ -132,17 +135,17 @@ function ldProposal(P, used, stake, n, goal) {
   const pickI = Math.min(Number(sessionStorage.getItem("ld_pick") || 0), cands.length - 1);
   const c = cands[pickI];
   const left = goal ? goal - n + 1 : 0;
-  const pathP = left ? c.p ** left : null, pathEnd = left ? stake * c.q ** left : null;
+  const pathP = left ? c.ps ** left : null, pathEnd = left ? stake * c.q ** left : null;
   const alts = cands.slice(0, 5);
-  return `<section class="sec mp-prop ld-prop"><h2>Passo ${n}: la più probabile<small>${esc(SPORT_NAME[c.sport] || "")}</small></h2>
+  return `<section class="sec mp-prop ld-prop"><h2>Passo ${n}: la più solida<small>${esc(SPORT_NAME[c.sport] || "")}</small></h2>
     <a class="ld-pick" href="#/e/${encodeURIComponent(c.event)}">${c.logo ? img(c.logo, "tlogo") : ""}<span><b>${esc(c.label)}</b><small>${esc(c.match)} · ${esc(c.league_name || "")}</small><small>${esc(fmtDay(c.date).label)}, ${esc(fmtTime(c.date, c.time_valid))}</small></span></a>
-    <div class="slip-nums"><div>${ring(c.p, c.p >= .5)}<span>probabilità del modello${c.book != null ? ` (bookmaker ${pct(c.book)})` : ""}</span></div>
+    <div class="slip-nums"><div>${ring(c.p, c.p >= .5)}<span>probabilità del modello${c.book != null ? ` (bookmaker ${pct(c.book)}, d'accordo)` : " (senza quote di confronto)"}</span></div>
       <div class="big-odd"><b>${num(c.q, 2)}</b><span>${c.est ? "quota equa del modello (niente quote di confronto)" : "quota circa dei bookmaker"}</span></div></div>
     <div class="ld-in"><label>Quota sul tuo sito</label><input id="ld-odds" inputmode="decimal" value="${esc(num(c.q, 2))}"></div>
     <div class="ld-in"><label>Puntata</label><input id="ld-stake" inputmode="decimal" value="${esc(num(stake, 2))}" ${n > 1 ? "readonly" : ""}><span>€</span></div>
     <p class="note" id="ld-win">Se vince: ${eur2(stake * c.q)}${left > 1 ? `. Se vincono tutti i ${left} passi che mancano a quote simili: circa ${eur2(pathEnd)}, con probabilità stimata ${pct(pathP)}` : ""}.</p>
     <button class="btn-main" id="ld-go" data-i="${pickI}">${n === 1 ? "Inizia la scalata con questa" : `Gioca il passo ${n}`}</button>
-    ${alts.length > 1 ? `<div class="mp-lab">Oppure scegli un'altra</div><div class="ld-alts">${alts.map((a, i) => `<button data-ld-pick="${i}" aria-pressed="${i === pickI}"><b>${esc(a.label)}</b><small>${esc(a.match)}</small><span>${pct(a.p)} · ${num(a.q, 2)}</span></button>`).join("")}</div>` : ""}
+    ${alts.length > 1 ? `<div class="mp-lab">Oppure scegli un'altra</div><div class="ld-alts">${alts.map((a, i) => `<button data-ld-pick="${i}" aria-pressed="${i === pickI}"><b>${esc(a.label)}</b><small>${esc(a.match)}</small><span>${pct(a.p)}${a.book != null ? ` · book ${pct(a.book)}` : ""} · ${num(a.q, 2)}</span></button>`).join("")}</div>` : ""}
   </section>`;
 }
 

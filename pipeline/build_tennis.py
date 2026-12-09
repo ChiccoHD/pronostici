@@ -145,6 +145,80 @@ def _rankings(tour: str, today: date, status: dict) -> dict:
     return last
 
 
+RANK_MIN_WEEKS = 8          # settimane di classifiche salvate prima di provare la classifica nel modello
+RANK_UNRANKED = 200         # chi è fuori dalle prime 150 conta come 200°
+
+
+def rank_blend(tour: str, results: list[dict], today: date, status: dict) -> dict:
+    """Prova la classifica mondiale nel modello (si attiva da sola): con almeno RANK_MIN_WEEKS fotografie settimanali,
+    per ogni incontro dopo la prima fotografia usa la classifica della settimana prima e mescola
+    logit p = (1 − w)·logit p_Elo + w·k·(ln r_perdente − ln r_vincente). w e k scelti sulla prima metà degli
+    incontri, tenuti solo se migliorano la seconda metà. Una volta a settimana, cache rank_blend_<circuito>.json."""
+    import bisect
+    import math
+    path = CACHE / "tennis" / f"rank_blend_{tour}.json"
+    week = list(today.isocalendar()[:2])
+    cache = store.load(path, {})
+    if cache.get("week") == week:
+        status["classifica_nel_modello"] = cache.get("txt")
+        return cache
+    hist = (store.load(CACHE / "tennis" / f"rank_{tour}.json", {"weeks": {}}) or {}).get("weeks", {})
+    res = {"week": week, "w": 0.0, "k": 0.0}
+    if len(hist) < RANK_MIN_WEEKS:
+        res["txt"] = f"in attesa: {len(hist)} settimane di classifiche su {RANK_MIN_WEEKS}"
+    else:
+        weeks = sorted(hist)
+        first = weeks[0]
+        rows = []
+        elo = T.Elo()
+        off = T.NEW_OFF.get(tour)
+        for m in sorted(results, key=lambda x: x["date"]):
+            if m["comment"] not in ("Completed", "Retired"):
+                continue
+            if m["comment"] == "Completed" and m["date"][:10] > first:
+                i = bisect.bisect_left(weeks, m["date"][:10]) - 1
+                rk = hist[weeks[max(i, 0)]]
+                rw, rl = rk.get(m["w"]), rk.get(m["l"])
+                if rw or rl:
+                    rows.append((m["date"][:10], elo.prob(m["w"], m["l"], m["surface"]),
+                                 math.log(rl or RANK_UNRANKED) - math.log(rw or RANK_UNRANKED)))
+            elo.update(m["w"], m["l"], m["surface"], m["date"])
+        lg = lambda p: math.log(p / (1 - p))
+
+        def ll(rs, w, k):
+            t = 0.0
+            for _, p, d in rs:
+                z = (1 - w) * lg(min(max(p, 1e-4), 1 - 1e-4)) + w * k * d
+                t += math.log(1 + math.exp(-z))      # il vincente è sempre il primo
+            return t / len(rs)
+        grid = [(w / 10, k / 10) for w in range(0, 7) for k in range(3, 16, 2)]
+        if len(rows) >= 300:
+            mid = rows[len(rows) // 2][0]
+            tr, te = [r for r in rows if r[0] < mid], [r for r in rows if r[0] >= mid]
+            w1, k1 = min(grid, key=lambda g: ll(tr, *g))
+            before, after = ll(te, 0, 0), ll(te, w1, k1)
+            res["prova"] = [len(te), round(before, 4), round(after, 4)]
+            if w1 > 0 and after < before - 0.002:
+                res["w"], res["k"] = min(grid, key=lambda g: ll(rows, *g))
+            res["txt"] = (f"attiva: peso {res['w']:.1f}, prova {before:.3f} → {after:.3f} su {len(te)} incontri" if res["w"]
+                          else f"provata, non migliora ({before:.3f} → {after:.3f} su {len(te)} incontri)")
+        else:
+            res["txt"] = f"in attesa: {len(rows)} incontri con classifica su 300"
+    store.save(path, res)
+    status["classifica_nel_modello"] = res["txt"]
+    return res
+
+
+def apply_rank(pa: float, ra, rb, blend: dict) -> float:
+    """Probabilità del primo giocatore con la classifica mescolata all'Elo (solo se la prova l'ha attivata)."""
+    import math
+    w, k = blend.get("w", 0), blend.get("k", 0)
+    if not w or not (ra or rb):
+        return pa
+    z = (1 - w) * math.log(pa / (1 - pa)) + w * k * (math.log(rb or RANK_UNRANKED) - math.log(ra or RANK_UNRANKED))
+    return 1 / (1 + math.exp(-z))
+
+
 def build(today: date):
     index, reliability, status_all = [], {}, {}
     tours_out = []
@@ -159,6 +233,12 @@ def build(today: date):
             sc = Scorer()
             elo = T.build_elo(results, scorer=sc, score_from=(today - timedelta(days=365)).isoformat(), tour=tour)
             ranks = _rankings(tour, today, status)
+            try:
+                blend = rank_blend(tour, results, today, status)
+            except Exception as ex:
+                log.exception("Classifica nel modello %s", tour)
+                status["classifica_nel_modello"] = f"errore: {type(ex).__name__}"
+                blend = {}
             bt = sc.summary()
             reliability[tour] = {"name": tour.upper(), "win": bt}
             known = {m["w"] for m in results} | {m["l"] for m in results}
@@ -174,7 +254,8 @@ def build(today: date):
             for m in todo:
                 a, b = m["players"]
                 surface = surface_of(m["tournament"], m["location"], (m["date"] or "")[:10])
-                pa = elo.prob(a["name"], b["name"], surface)
+                pa = apply_rank(min(max(elo.prob(a["name"], b["name"], surface), 1e-4), 1 - 1e-4),
+                                ranks.get(a["name"]), ranks.get(b["name"]), blend)
                 mk = T.markets(pa, tour, surface, m["best_of"])
                 pls = []
                 for p in (a, b):

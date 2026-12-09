@@ -3,7 +3,8 @@
 const NOVITA = [
   { d: "2026-12-09", t: "Giocatori NBA tarati sull'archivio", items: [
     "Le percentuali sui giocatori NBA ora si correggono da sole ogni settimana: l'app rifà le previsioni degli ultimi 40 giorni e le confronta con le statistiche vere. Era un po' troppo sicura in alto (dava 86% a giocate uscite l'82% delle volte), ora le percentuali alte sono un po' più basse e più vicine alla realtà.",
-    "Coppe europee: i coefficienti UEFA delle nazioni si aggiornano da soli ogni settimana dal sito UEFA." ] },
+    "Coppe europee: i coefficienti UEFA delle nazioni si aggiornano da soli ogni settimana dal sito UEFA.",
+    "Tennis: quando ci saranno almeno 8 settimane di classifiche salvate, l'app proverà da sola la classifica mondiale nel modello e la userà solo se migliora le previsioni (stato in Info)." ] },
   { d: "2026-12-09", t: "Avviso se qualcosa si rompe", items: [
     "Nuova notifica: se i dati non si aggiornano da più di 12 ore o una fonte dà errore, arriva un avviso (al massimo uno al giorno per lo stesso problema). Si spegne in Tu → Notifiche." ] },
   { d: "2026-12-09", t: "Corretto il risultato NBA nell'elenco", items: [

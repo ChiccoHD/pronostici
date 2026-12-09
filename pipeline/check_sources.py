@@ -919,6 +919,21 @@ def main():
         f1_check()
         _write()
         return
+    if "uefa" in sys.argv[1:]:
+        # coefficienti UEFA per nazione: API pubblica del sito UEFA (struttura della risposta)
+        import json as _json
+        out(f"# Coefficienti UEFA — {date.today()}\n")
+        for yr in (date.today().year + 1, date.today().year):
+            url = "https://comp.uefa.com/v2/coefficients"
+            prm = {"coefficientRange": "OVERALL", "coefficientType": "MEN_ASSOCIATION", "language": "EN", "page": 1, "pagesize": 100, "seasonYear": yr}
+            try:
+                js = http.get_json(url, prm, tries=2)
+            except Exception as e:
+                out(f"- {yr}: errore {e}"); continue
+            out(f"- seasonYear {yr}: tipo {type(js).__name__}, chiavi {list(js)[:8] if isinstance(js, dict) else len(js)}")
+            out(f"  - inizio: {_json.dumps(js, ensure_ascii=False)[:1500]}")
+        _write()
+        return
     if "classifiche_tennis" in sys.argv[1:]:
         # classifiche WTA/ATP da ESPN: esistono, quante righe, che campi
         import json as _json

@@ -75,6 +75,22 @@ async function notifiche(env) {
     const stats = { n: rows.length, hit: rows.filter(r => best(r) === out(r)).length, sn: strong.length, sh: strong.filter(r => best(r) === out(r)).length };
     await pushObject(env).fetch("https://push/api/push/week", { method: "POST", body: JSON.stringify({ stats, day }) });
   }
+  // salute dei dati, una volta all'ora: avviso se l'ultimo aggiornamento è vecchio di oltre 12 ore o se una fonte dà errore
+  if (part("minute") === "07") {
+    const m = await env.ASSETS.fetch(new Request("https://assets.local/data/meta.json")).then(r => r.ok ? r.json() : null).catch(() => null);
+    const problems = [];
+    const age = m?.updated ? (Date.now() - Date.parse(m.updated)) / 36e5 : null;
+    if (!m) problems.push("non riesco a leggere lo stato dei dati");
+    else if (age > 12) problems.push(`dati fermi da ${Math.round(age)} ore (l'aggiornamento su GitHub non parte o fallisce)`);
+    const errs = [];
+    const walk = (o, path) => {
+      if (typeof o === "string" && /^errore/i.test(o)) errs.push(path.join(" › "));
+      else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) walk(v, [...path, k]);
+    };
+    walk(m?.status || {}, []);
+    if (errs.length) problems.push(`errori in: ${errs.slice(0, 4).join(", ")}${errs.length > 4 ? ` e altri ${errs.length - 4}` : ""}`);
+    if (problems.length) await pushObject(env).fetch("https://push/api/push/health", { method: "POST", body: JSON.stringify({ problems, day: `${part("year")}-${part("month")}-${part("day")}` }) });
+  }
   if (part("hour") === "09" && part("minute") === "00") {
     const day = `${part("year")}-${part("month")}-${part("day")}`;
     const m = await env.ASSETS.fetch(new Request("https://assets.local/data/migliori.json")).then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -90,7 +106,7 @@ export default {
   // Il sito resta fatto di soli file statici: qui arriva solo ciò che non esiste in public/.
   fetch(request, env) {
     const url = new URL(request.url);
-    if ((url.pathname.startsWith("/api/push/") && !/\/(tick|daily|matchday|week)$/.test(url.pathname)) || url.pathname.startsWith("/api/live/")) return pushObject(env).fetch(request);
+    if ((url.pathname.startsWith("/api/push/") && !/\/(tick|daily|matchday|week|health)$/.test(url.pathname)) || url.pathname.startsWith("/api/live/")) return pushObject(env).fetch(request);
     return env.ASSETS.fetch(request);
   },
   scheduled(event, env, ctx) {

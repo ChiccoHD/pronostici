@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-09", t: "Avviso se qualcosa si rompe", items: [
+    "Nuova notifica: se i dati non si aggiornano da più di 12 ore o una fonte dà errore, arriva un avviso (al massimo uno al giorno per lo stesso problema). Si spegne in Tu → Notifiche." ] },
   { d: "2026-12-09", t: "Corretto il risultato NBA nell'elenco", items: [
     "Per errore alcune partite NBA concluse mostravano nell'elenco il punteggio dei primi due quarti invece di quello finale (la regola dei 90' delle coppe di calcio era finita anche sul basket). Risultati, archivio ed esito delle schedine sono stati corretti." ] },
   { d: "2026-12-08", t: "Giocatori NBA più sicuri in Migliori", items: [

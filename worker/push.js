@@ -15,7 +15,7 @@ export const DEFAULT_PREFS = {
   nba: { on: true, mode: "mine", start: false, quarter: true, qstart: false, end: true },
   tennis: { on: true, mode: "mine", start: false, game: false, set: true, setstart: false, end: true },
   f1: { on: true, mode: "mine", start: true, quali: true, end: true },
-  general: { slips: true, lineup: true, gap: true, daily: false, risk: false, riskp: 0.3, matchday: true, move: true, week: true },
+  general: { slips: true, lineup: true, gap: true, daily: false, risk: false, riskp: 0.3, matchday: true, move: true, week: true, health: true },
 };
 const gen = s => ({ ...DEFAULT_PREFS.general, ...(s.prefs?.general || {}) });
 
@@ -223,6 +223,7 @@ export class Push {
       if (path === "daily" && request.method === "POST") return json(await this.daily(await request.json()));
       if (path === "matchday" && request.method === "POST") return json(await this.matchday(await request.json()));
       if (path === "week" && request.method === "POST") return json(await this.week(await request.json()));
+      if (path === "health" && request.method === "POST") return json(await this.health(await request.json()));
       if (request.method !== "POST") return json({ error: "metodo" }, 405);
       const body = JSON.parse((await request.text()).slice(0, 100000) || "{}");
       if (!body.sub?.endpoint || !(/^https:\/\//.test(body.sub.endpoint) || this.env.ALLOW_HTTP)) return json({ error: "abbonamento non valido" }, 400);
@@ -367,6 +368,17 @@ export class Push {
     const subs = [...(await this.store.list({ prefix: "sub:" })).entries()].filter(([, s]) => gen(s).daily);
     const body = items.slice(0, 3).map(x => `${x.label} ${Math.round(x.p * 100)}% (${x.match})`).join(" · ");
     const outbox = subs.map(([key, s]) => ({ key, s, payload: { title: "⭐ Le migliori di oggi", body, tag: `daily-${day}`, url: "#/migliori" } }));
+    return this.finish(outbox, await this.keys(), { sent: 0, errors: [] }, Date.now(), Date.now(), false);
+  }
+
+  /* avviso «l'app ha un problema»: al massimo una volta al giorno per lo stesso problema (preferenza general.health) */
+  async health({ problems = [], day }) {
+    const sig = `${day}|${problems.map(p => p.replace(/\d+/g, "")).join("|")}`;
+    if (!problems.length || (await this.store.get("health")) === sig) return { sent: 0 };
+    await this.store.put("health", sig);
+    const body = problems.join("; ") + ". Dettagli in Info → Aggiornamenti.";
+    const subs = [...(await this.store.list({ prefix: "sub:" })).entries()].filter(([, s]) => gen(s).health);
+    const outbox = subs.map(([key, s]) => ({ key, s, payload: { title: "⚠️ Pronostici: c'è un problema con i dati", body, tag: `health-${day}`, url: "#/info/dati" } }));
     return this.finish(outbox, await this.keys(), { sent: 0, errors: [] }, Date.now(), Date.now(), false);
   }
 

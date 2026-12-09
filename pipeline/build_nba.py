@@ -65,6 +65,96 @@ def _box(season_year: int, games: list[dict], status: dict, max_new: int = 200) 
     return lines, {gid: b.get("pred") for gid, b in box.items() if b.get("pred") is not None}
 
 
+PROPS_CAL_DAYS = 40      # giorni di partite su cui si prova la correzione delle giocate sui giocatori
+
+
+def props_cal(lines: list[dict], games: list[dict], today: date, status: dict) -> dict:
+    """Taratura automatica delle giocate sui giocatori (dicembre 2026): una volta a settimana rifà le previsioni dei
+    giocatori sulle partite degli ultimi PROPS_CAL_DAYS giorni con i soli dati di prima, poi cerca la correzione
+    p' = σ(a + b·logit p) (solo probabilità dal 50% in su). Si usa solo se, scelta sulla prima metà dei giorni,
+    migliora la seconda metà. Prima prova (novembre 2026, 21.563 giocate): 0,86 → 0,82, 0,93 → 0,90."""
+    import math
+    path = CACHE / "nba" / "props_cal.json"
+    cal = store.load(path, {})
+    if cal.get("week") == today.isocalendar()[:2] and "a" in cal:
+        status["taratura_giocatori"] = cal.get("txt")
+        return cal
+    lg = lambda p: math.log(p / (1 - p))
+    sg = lambda z: 1 / (1 + math.exp(-z))
+    by_team = {}
+    for g in games:
+        if g.get("hs") is not None:
+            for t in (g["home"], g["away"]):
+                by_team.setdefault(t, []).append((g["date"][:10], g["id"]))
+    lines = sorted(lines, key=lambda x: x["date"])
+    by_game = {}
+    for x in lines:
+        by_game.setdefault(x["event"], {})[x["pid"]] = x
+    start = (today - timedelta(days=PROPS_CAL_DAYS)).isoformat()
+    days = sorted({x["date"] for x in lines if x["date"] >= start})
+    pairs = []
+    k = 0
+    for d in days:
+        while k < len(lines) and lines[k]["date"] < d:
+            k += 1
+        prior = lines[:k]
+        for g in games:
+            if g["date"][:10] != d or g["id"] not in by_game:
+                continue
+            act = by_game[g["id"]]
+            for t in (g["home"], g["away"]):
+                ids = [gid for dd, gid in sorted(by_team.get(t, []), reverse=True) if dd < d]
+                for pl in N.player_props(prior, t, ids, 1.0, {}):
+                    a = act.get(pl["pid"])
+                    if not a:
+                        continue
+                    for stat, v in (pl.get("props") or {}).items():
+                        val = a.get("pts", 0) + a.get("reb", 0) + a.get("ast", 0) if stat == "pra" else a.get(stat)
+                        if val is None:
+                            continue
+                        for line, pr in v["p"].items():
+                            if pr >= 0.5:
+                                pairs.append((d, pr, val >= int(line)))
+
+    def ll(ps, a, b):
+        tot = 0.0
+        for _, p, y in ps:
+            q = sg(a + b * lg(min(max(p, 1e-4), 1 - 1e-4)))
+            tot -= math.log(max(1e-9, q if y else 1 - q))
+        return tot / len(ps)
+    grid = [(a / 40, b / 40) for a in range(-12, 13) for b in range(28, 45)]
+    res = {"week": list(today.isocalendar()[:2]), "a": 0.0, "b": 1.0, "n": len(pairs)}
+    if len(pairs) >= 2000:
+        ds = sorted({d for d, _, _ in pairs})
+        mid = ds[len(ds) // 2]
+        tr, te = [x for x in pairs if x[0] < mid], [x for x in pairs if x[0] >= mid]
+        a1, b1 = min(grid, key=lambda ab: ll(tr, *ab))
+        before, after = ll(te, 0, 1), ll(te, a1, b1)
+        if after < before - 0.0003:
+            res["a"], res["b"] = min(grid, key=lambda ab: ll(pairs, *ab))
+        res["prova"] = [round(before, 4), round(after, 4)]
+        res["map"] = {str(p): round(sg(res["a"] + res["b"] * lg(p)), 3) for p in (0.6, 0.8, 0.9, 0.95)}
+    res["txt"] = (f"a {res['a']:+.2f}, b {res['b']:.2f} su {len(pairs)} giocate" if (res["a"] or res["b"] != 1)
+                  else f"nessuna correzione ({len(pairs)} giocate)")
+    store.save(path, res)
+    status["taratura_giocatori"] = res["txt"]
+    return res
+
+
+def cal_props(players: list[dict], cal: dict) -> list[dict]:
+    """Applica la taratura delle giocate sui giocatori (solo da 50% in su, dove è stata provata)."""
+    import math
+    a, b = cal.get("a", 0.0), cal.get("b", 1.0)
+    if not a and b == 1:
+        return players
+    lg = lambda p: math.log(p / (1 - p))
+    for pl in players:
+        for v in (pl.get("props") or {}).values():
+            v["p"] = {k: (round(1 / (1 + math.exp(-(a + b * lg(min(max(p, 1e-4), 1 - 1e-4))))), 3) if p >= 0.5 else p)
+                      for k, p in v["p"].items()}
+    return players
+
+
 def on_off(lines: list[dict], games: list[dict]) -> dict:
     """Con e senza: per ogni squadra e giocatore, margine medio della squadra nelle partite giocate da lui e in quelle
     in cui non ha giocato (solo partite con tabellino). {(squadra, pid): {"w": [n, margine], "wo": [n, margine]}}"""
@@ -136,6 +226,12 @@ def build(today: date):
     upcoming = [g for g in cur if g["state"] in ("pre", "in")     # anche quelle in corso
                 and datetime.fromisoformat(g["date"].replace("Z", "+00:00")) >= now - timedelta(hours=4)
                 and date.fromisoformat(g["date"][:10]) <= today + timedelta(days=config.DAYS_AHEAD["nba"])]
+    try:
+        pcal = props_cal(lines, cur_done, today, status)
+    except Exception as ex:
+        log.exception("Taratura giocatori NBA")
+        status["taratura_giocatori"] = f"errore: {type(ex).__name__}"
+        pcal = {}
     index = []
     for g in upcoming:
         try:
@@ -173,8 +269,8 @@ def build(today: date):
                 "markets": mk, "book": book,
                 "form": {"home": th, "away": ta}, "h2h": N.h2h(games, g["home"], g["away"]),
                 "trends": {"home": trends.nba(th["last"], "home"), "away": trends.nba(ta["last"], "away")},
-                "players": {"home": N.player_props(lines, g["home"], team_ids.get(g["home"], []), fh, inj_h),
-                            "away": N.player_props(lines, g["away"], team_ids.get(g["away"], []), fa, inj_a)},
+                "players": {"home": cal_props(N.player_props(lines, g["home"], team_ids.get(g["home"], []), fh, inj_h), pcal),
+                            "away": cal_props(N.player_props(lines, g["away"], team_ids.get(g["away"], []), fa, inj_a), pcal)},
                 "names": {t: v[0] for t, v in names.items()},
                 "onoff": {side: {pid: v for (t, pid), v in onoff.items() if t == str(g[side])} for side in ("home", "away")},
                 "reliability": bt["win"].get("grade"),

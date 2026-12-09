@@ -59,7 +59,7 @@ def _cup_events(code: str, start: date, end: date, today: date, status: dict, an
 
 # Coefficiente UEFA delle federazioni (5 anni, uomini; aggiornare a ogni stagione, fonte uefa.com / Wikipedia
 # "UEFA coefficient", novembre 2026). Serve solo a far partire le squadre senza campionato dal livello della nazione.
-UEFA_COEF = {
+UEFA_COEF = {   # riserva: ogni settimana vengono sostituiti da quelli del sito UEFA (sources/uefa.py)
     "England": 103.1, "Italy": 88.3, "Spain": 83.2, "Germany": 81.3, "France": 68.7, "Portugal": 65.0, "Belgium": 59.1,
     "Netherlands": 52.6, "Turkey": 49.9, "Poland": 45.1, "Czechia": 44.7, "Greece": 44.2, "Norway": 38.6, "Denmark": 38.3,
     "Cyprus": 34.2, "Switzerland": 30.2, "Austria": 27.7, "Hungary": 27.3, "Scotland": 26.3, "Sweden": 25.8, "Croatia": 25.7,
@@ -254,6 +254,12 @@ def _upcoming(events, today, days):
 def build_men(today: date):
     status, index, reliability = {}, [], {}
     y = config.soccer_season_start_year(today)
+    # coefficienti UEFA aggiornati ogni settimana dal sito UEFA (quelli scritti sopra restano di riserva)
+    try:
+        from .sources import uefa
+        UEFA_COEF.update(uefa.coefficients(today, status))
+    except Exception as ex:
+        status["coefficienti_uefa"] = f"errore: {type(ex).__name__}"
     # 1) campionati europei
     pool, codes_of, rows_of = [], {}, {}
     codes = [lg["fd"] for lg in SOCCER_LEAGUES.values() if lg.get("kind") == "fd"] + list(EURO_LINK_FD)

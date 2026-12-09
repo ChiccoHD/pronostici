@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-09", t: "Corretto il risultato NBA nell'elenco", items: [
+    "Per errore alcune partite NBA concluse mostravano nell'elenco il punteggio dei primi due quarti invece di quello finale (la regola dei 90' delle coppe di calcio era finita anche sul basket). Risultati, archivio ed esito delle schedine sono stati corretti." ] },
   { d: "2026-12-08", t: "Giocatori NBA più sicuri in Migliori", items: [
     "Nelle Migliori le giocate sui giocatori NBA (punti, rimbalzi, assist, triple, P+R+A) ora propongono per ogni giocatore la soglia più alta data almeno al 78%, invece di soglie più ambiziose al 60-75%, anche quando la percentuale è molto alta. Le soglie più alte restano nella scheda della partita.",
     "Fuori dalle Migliori anche i giocatori in dubbio (Day-To-Day). Due aggiornamenti in più solo NBA (0:32 e 2:02) poco prima delle partite, quando escono gli assenti. Lo stato dei giocatori ora legge anche le note ESPN: chi è dato «Day-To-Day» ma la notizia dice che non gioca risulta «Fuori»." ] },

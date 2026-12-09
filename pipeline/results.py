@@ -40,7 +40,7 @@ def _num(v):
         return None
 
 
-def _team_final(ev: dict) -> dict | None:
+def _team_final(ev: dict, sport: str = "soccer") -> dict | None:
     comp = (ev.get("competitions") or [{}])[0]
     st = (ev.get("status") or comp.get("status") or {}).get("type", {})
     name = str(st.get("name") or "").upper()
@@ -57,7 +57,7 @@ def _team_final(ev: dict) -> dict | None:
     out = {"h": h, "a": a, "st": st.get("shortDetail") or "Finita"}
     lh, la = side["home"].get("linescores") or [], side["away"].get("linescores") or []
     # coppe con i supplementari: le giocate valgono sui 90' (ESPN somma i gol dei supplementari nel punteggio)
-    if len(lh) > 2 and len(la) > 2:
+    if sport == "soccer" and len(lh) > 2 and len(la) > 2:     # solo calcio (nel basket i quarti sono 4)
         h90 = sum(_num(x.get("value")) or 0 for x in lh[:2])
         a90 = sum(_num(x.get("value")) or 0 for x in la[:2])
         if (h90, a90) != (h, a):
@@ -108,14 +108,41 @@ def _find(sport, code, day, eid, boards):
                     if str(c.get("id")) == eid:
                         return _tennis_final(c), True
         elif str(ev.get("id")) == eid:
-            return _team_final(ev), True
+            return _team_final(ev, sport), True
     return None, False
+
+
+def _repair_et(events, status):
+    """Dicembre 2026: per un giorno il punteggio «dei 90'» è stato applicato anche all'NBA (i primi due quarti):
+    rimette il punteggio vero nell'elenco, nel file della partita e nell'archivio."""
+    fixed = {}
+    for e in events:
+        f = e.get("final")
+        if e["sport"] != "soccer" and isinstance(f, dict) and f.get("et"):
+            h, a = f["et"]
+            f.update({"h": h, "a": a, "st": str(f.get("st", "")).split(" · ")[0]})
+            f.pop("et", None)
+            path = PUBLIC_DATA / "events" / f"{e['id']}.json"
+            d = store.load(path)
+            if d and isinstance(d.get("final"), dict):
+                d["final"] = f
+                store.save(path, d)
+            fixed[e["id"]] = (h, a)
+    if fixed:
+        ap = PUBLIC_DATA / "archive.json"
+        arch = store.load(ap, {"rows": []}) or {"rows": []}
+        for r in arch.get("rows", []):
+            if r.get("id") in fixed and r.get("r"):
+                r["r"] = [*fixed[r["id"]], *r["r"][2:]]
+        store.save(ap, arch)
+        status["risultati_corretti"] = len(fixed)
 
 
 def attach(events: list[dict], status: dict) -> None:
     """Aggiunge "final" alle partite concluse (nell'elenco e nel loro file)."""
     now = datetime.now(timezone.utc)
     boards, found, n_req0 = {}, 0, 0
+    _repair_et(events, status)
     for e in events:
         if e.get("final"):
             continue

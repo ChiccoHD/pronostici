@@ -340,7 +340,7 @@ export class Push {
           let f = e.final && typeof e.final === "object" ? e.final : null;
           const snap = snaps[l.event] || (!f ? await this.store.get("st:" + l.event) : null);
           if (!f && snap?.st === "post") f = e.sport === "tennis" ? { h: (snap.sets?.[0] || []).filter((g, i) => g > (snap.sets[1]?.[i] ?? 0)).length, a: (snap.sets?.[1] || []).filter((g, i) => g > (snap.sets[0]?.[i] ?? 0)).length, w: snap.w, games: snap.gt }
-            : (snap.ls?.[0]?.length > 2 && snap.ls?.[1]?.length > 2)      // supplementari: le giocate valgono sui 90'
+            : (e.sport === "soccer" && snap.ls?.[0]?.length > 2 && snap.ls?.[1]?.length > 2)      // calcio, supplementari: le giocate valgono sui 90'
               ? { h: snap.ls[0][0] + snap.ls[0][1], a: snap.ls[1][0] + snap.ls[1][1], periods: [[snap.ls[0][0]], [snap.ls[1][0]]] }
               : { h: snap.h, a: snap.a, periods: snap.ls?.[0]?.length ? [[snap.ls[0][0]], [snap.ls[1][0]]] : null };
           if (!f) return { l, r: "open" };

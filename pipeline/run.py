@@ -21,6 +21,25 @@ def owner(e: dict) -> str:
     return e["sport"]
 
 
+def _players_index(keep, now):
+    """public/data/players.json: [nome, ruolo, squadra, id partita, lato, pid, sport] della prima partita non
+    iniziata di ogni giocatore (calcio e NBA). Lo legge la ricerca (search.js) per aprire la pagina del giocatore."""
+    seen, rows = set(), []
+    for e in sorted((e for e in keep if e["sport"] in ("soccer", "nba") and e["date"] > now.isoformat()[:16]), key=lambda e: e["date"]):
+        d = store.load(PUBLIC_DATA / "events" / f"{e['id']}.json")
+        if not d:
+            continue
+        for side in ("home", "away"):
+            team = (d.get(side) or {}).get("name") or e.get(side)
+            for p in (d.get("players") or {}).get(side, []) or []:
+                pid = str(p.get("pid") or "")
+                if not pid or (e["sport"], pid) in seen or not p.get("name"):
+                    continue
+                seen.add((e["sport"], pid))
+                rows.append([p["name"], p.get("pos") or "", team, e["id"], side, pid, e["sport"]])
+    store.save(PUBLIC_DATA / "players.json", {"updated": now.isoformat(timespec="minutes"), "players": rows})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--solo", default="calcio,coppe,nazionali,nba,tennis,f1")
@@ -115,6 +134,10 @@ def main():
         picks.write([e["id"] for e in keep if e["date"] > now.isoformat()[:16]])
     except Exception:
         logging.exception("Classifica delle giocate non creata")
+    try:            # giocatori per la ricerca: chi gioca nelle prossime partite (calcio e NBA), col link alla sua pagina
+        _players_index(keep, now)
+    except Exception:
+        logging.exception("Elenco giocatori per la ricerca non creato")
     from . import clubs_it
     clubs_it.apply()                   # nomi delle squadre in italiano, per ultimo (i confronti tra fonti sono già fatti)
     logging.info("Fatto: %d eventi", len(keep))

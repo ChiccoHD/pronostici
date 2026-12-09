@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-09", t: "Multipla in un tocco e ricerca dei giocatori", items: [
+    "Nel riquadro Oggi c'è «🎯 Multipla»: un tocco e si apre la multipla da quota 3 con le giocate più sicure di oggi, pronta da salvare.",
+    "Cerca (la lente) trova anche i calciatori e i giocatori NBA delle prossime partite e apre la loro pagina." ] },
   { d: "2026-12-09", t: "Più quote dei bookmaker", items: [
     "Doppia chance: ora c'è la quota dei bookmaker (ricavata dall'1X2) nella scheda e nelle Migliori.",
     "Punti dei giocatori NBA: quote dei bookmaker in Migliori, se è attiva la chiave gratuita di The Odds API (vedi README)." ] },

@@ -469,6 +469,12 @@ function route() {
   if (view === "info") return showInfoHub(arg);
   if (view === "live") { state.status = "live"; location.replace("#/"); return; }   // il Live ora è un filtro dell'elenco
   if (view === "multipla" && arg === "giornata") return showRoundSlip();
+  if (view === "multipla" && arg === "oggi") {        // scorciatoia dal riquadro Oggi: quota 3, solo partite di oggi
+    Object.assign(MP, { target: 3, when: "1", kind: "all", sport: "all" });
+    for (const k of ["target", "when", "kind", "sport"]) save("mp_" + k, String(MP[k]));
+    history.replaceState(null, "", "#/multipla");
+    return showMultipla();
+  }
   if (view === "multipla") return showMultipla();
   if (view === "cerca") return showSearch();
   if (view === "confronta") { const p = location.hash.replace(/^#\/?/, "").split("/"); return showCompare(p[1], p[2]); }
@@ -660,6 +666,9 @@ function todayWidget() {
     const [first, ...rest] = parts;
     cards.push(`<a class="tw-card tw-slip" href="#/tu"><span class="tw-k">🎟️ Schedine</span><b>${first[0]} ${first[1]}</b><small>${rest.length ? rest.map(x => `${x[0]} ${x[1]}`).join(" · ") : "toccala per seguirle"}</small></a>`);
   }
+  // multipla in un tocco: le più sicure di oggi fino a quota 3 (pagina Costruisci la multipla già impostata)
+  if (BEST && (INDEX.events || []).some(e => !e.final && isoDay(e.date) === today && Date.parse(e.date) > Date.now()))
+    cards.push(`<a class="tw-card tw-slip" href="#/multipla/oggi"><span class="tw-k">🎯 Multipla</span><b>Quota 3 con le più sicure di oggi</b><small>tocca per vederla e salvarla</small></a>`);
   if (BEST) {
     // la migliore di oggi per ogni sport: la giocata più probabile, senza doppia chance e linee scontate (Over 1,5…)
     const pool = BEST.categories.filter(c => !["Doppia chance", "Draw No Bet"].includes(c.name)).flatMap(c => c.items.map(it => ({ ...it, cat: c.name })))

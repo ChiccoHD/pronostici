@@ -23,7 +23,10 @@ async function searchPool() {
   }));
   const drivers = [];
   try { const F = await leagueData("f1"); for (const x of F?.drivers || []) drivers.push(x); } catch { /* niente */ }
-  SEARCH.pool = { teams: [...teams.values()], players, drivers };
+  // calciatori e giocatori NBA delle prossime partite (data/players.json, scritto da run.py)
+  let athletes = [];
+  try { athletes = (await getJSON("data/players.json")).players || []; } catch { /* niente */ }
+  SEARCH.pool = { teams: [...teams.values()], players, drivers, athletes };
   return SEARCH.pool;
 }
 
@@ -89,7 +92,7 @@ function searchRender() {
   const q = SEARCH.q.trim();
   if (q.length < 2) {
     const mine = typeof myTeams === "function" ? myTeams() : [];
-    box.innerHTML = `<p class="note" style="padding:6px 4px">Scrivi almeno due lettere: cerco tra squadre, tennisti, partite in elenco e campionati.${mine.length ? "" : " Dalla pagina di una squadra puoi seguirla e ritrovarla in Tu."}</p>`;
+    box.innerHTML = `<p class="note" style="padding:6px 4px">Scrivi almeno due lettere: cerco tra squadre, giocatori, tennisti, partite in elenco e campionati.${mine.length ? "" : " Dalla pagina di una squadra puoi seguirla e ritrovarla in Tu."}</p>`;
     return;
   }
   const P = SEARCH.pool, now = Date.now();
@@ -99,6 +102,7 @@ function searchRender() {
   const teams = P ? P.teams.filter(t => searchMatch(q, t.name)).slice(0, 12) : [];
   const players = P ? P.players.filter(p => searchMatch(q, p.name)).sort((a, b) => (b.elo || 0) - (a.elo || 0)).slice(0, 10) : [];
   const drivers = P?.drivers ? P.drivers.filter(x => searchMatch(q, x.name, x.code, x.team_name)).slice(0, 8) : [];
+  const athletes = P?.athletes ? P.athletes.filter(a => searchMatch(q, a[0])).slice(0, 12) : [];
   const leagues = Object.entries(LEAGUES).flatMap(([sp, l]) => l.map(([k, n]) => ({ k, n, sp }))).filter(l => searchMatch(q, l.n, l.k.replace(/-/g, " ")));
   let html = "";
   if (teams.length) html += sec("Squadre", `<div class="rows">${teams.map(t => `<a class="r srch" href="${teamHref(t.lk, t.id)}">
@@ -108,6 +112,8 @@ function searchRender() {
       <span class="l">${p.photo ? img(p.photo, "srch-ph") : `<span class="srch-ph none">🎾</span>`}<b>${esc(p.name)}</b></span><span class="v faint">${p.tour.toUpperCase()} ›</span></a>`).join("")}</div>`, `${players.length}`, "Tennisti trovati");
   if (drivers.length) html += sec("Piloti di F1", `<div class="rows">${drivers.map(x => `<a class="r srch" href="${f1Href(x.id)}">
       <span class="l">${f1Num(x, "xs")}<b>${esc(x.name)}</b></span><span class="v faint">${esc(x.team_name)}, ${x.pos}° ›</span></a>`).join("")}</div>`, `${drivers.length}`, "Piloti trovati");
+  if (athletes.length) html += sec("Giocatori", `<div class="rows">${athletes.map(([n, pos, team, eid, side, pid, sp]) => `<a class="r srch" href="#/giocatore/${encodeURIComponent(eid)}/${side}/${encodeURIComponent(pid)}">
+      <span class="l"><span class="srch-ph none">${sp === "nba" ? "🏀" : "⚽"}</span><b>${esc(n)}</b></span><span class="v faint">${esc(team || "")}${pos ? ` · ${esc(pos)}` : ""} ›</span></a>`).join("")}</div>`, `${athletes.length}`, "Giocatori trovati");
   if (evs.length) html += sec("Partite", evs.map(e => e.final ? fixtureDone(e) : fixture(e)).join(""), `${evs.length}`, "Partite trovate");
   if (leagues.length) html += sec("Campionati", `<div class="rows">${leagues.map(l => {
     const hasTable = typeof TABLE_LEAGUES !== "undefined" && TABLE_LEAGUES.some(([k]) => k === l.k);

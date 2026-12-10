@@ -2035,6 +2035,30 @@ function pickCard(it, rank) {
 }
 
 const HIGH = 0.70;   // soglia della classifica "in assoluto"
+/* Migliori «Equilibrate»: rapporto tra probabilità e quota. Punteggio p² · ln(quota) (massimo intorno a p 0,6-0,75
+   con quota 1,35-1,7); quota dei bookmaker se c'è (senza margine), altrimenti equa. Una giocata per partita (la migliore),
+   al massimo BAL_PER_CAT per tipo, escluse quelle troppo lontane dal mercato. */
+const BAL_PER_CAT = 6;
+function balancedPicks(cats) {
+  const all = cats.flatMap(c => c.items.map(it => ({ ...it, cat: it.cat || c.name })))
+    .filter(it => !(it.book != null && Math.abs(it.p - it.book) >= TRUST_GAP) && !(it.rot >= 2))
+    .map(it => {
+      // probabilità per il punteggio: media tra modello e bookmaker (il mercato vede assenti e motivazioni)
+      const pp = it.book != null ? (it.p + it.book) / 2 : it.p;
+      const q = it.book != null && it.book > 0.02 ? 1 / it.book : 1 / it.p;
+      return { ...it, bq: q, pp, score: pp * pp * Math.log(q) };
+    })
+    .filter(it => it.pp >= 0.58 && it.bq >= 1.15)
+    .sort((a, b) => b.score - a.score);
+  const byEv = new Set(), byCat = {}, out = [];
+  for (const it of all) {
+    if (byEv.has(it.event) || (byCat[it.cat] || 0) >= BAL_PER_CAT) continue;
+    byEv.add(it.event); byCat[it.cat] = (byCat[it.cat] || 0) + 1; out.push(it);
+    if (out.length >= 40) break;
+  }
+  return out;
+}
+
 async function showBest() {
   if (!BEST) { try { BEST = await getJSON("data/migliori.json"); } catch { BEST = { categories: [] }; } }
   const now = Date.now();
@@ -2054,7 +2078,7 @@ async function showBest() {
     .filter(it => { const k = `${it.event}|${it.label}`; return !s.has(k) && s.add(k); }).sort((a, b) => (b.p / b.book) - (a.p / a.book)); })();
   const mode = load("best_mode", "all");
   if (typeof oddBandRow === "function") html += oddBandRow(BEST.categories.flatMap(c => c.items.filter(ok0)));
-  html += `<div class="bm-row"><button type="button" class="nt-chip" data-bm="all" aria-pressed="${mode !== "value"}">Tutte</button><button type="button" class="nt-chip" data-bm="value" aria-pressed="${mode === "value"}">💰 Quote convenienti <b>${valueItems.length}</b></button></div>`;
+  html += `<div class="bm-row"><button type="button" class="nt-chip" data-bm="all" aria-pressed="${mode === "all"}">⚖️ Equilibrate</button><button type="button" class="nt-chip" data-bm="prob" aria-pressed="${mode === "prob"}">Più probabili</button><button type="button" class="nt-chip" data-bm="value" aria-pressed="${mode === "value"}">💰 Quote convenienti <b>${valueItems.length}</b></button></div>`;
   if (mode === "value") {
     const vRow = it => pickRow(it, false, true).replace(/<span class="edge[^"]*">[^<]*<\/span>/, `<span class="edge pos">quota equa ${odd(it.p)} · bookmaker ${odd(it.book)} (+${Math.round((it.p - it.book) * 100)} punti)</span>`);
     html += valueItems.length ? `<section class="sec best gaps"><h2>Quote convenienti<small>${valueItems.length} giocate</small></h2>${valueItems.slice(0, 40).map(vRow).join("")}
@@ -2072,17 +2096,19 @@ async function showBest() {
   if (!cats.length) html += `<div class="empty"><b>Nessuna giocata per questa scelta</b>Prova un altro giorno o un altro sport.</div>`;
   // classifica unica tra tutti gli sport e le categorie: tutte le giocate con probabilità alta, senza la doppia chance
   if (cats.length) {
-    const main = it => it.cat === "Gol" ? /2,5|Goal/.test(it.label) : it.cat === "Angoli" ? /9,5/.test(it.label) : it.cat !== "Multigol";
+    const main = it => it.cat === "Gol" ? /2,5|Goal/.test(it.label) : it.cat === "Angoli" ? /9,5/.test(it.label) : it.cat === "Tiri" ? false : it.cat !== "Multigol";
     const sorted = cats.filter(c => !["Doppia chance", "Draw No Bet"].includes(c.name)).flatMap(c => c.items.map(it => ({ ...it, cat: c.name }))).filter(main)
       .sort((a, b) => b.p - a.p);
     const high = sorted.filter(it => it.p >= HIGH);
-    const best = (high.length >= 5 ? high : sorted.slice(0, 5)).slice(0, 60);
+    const bal = mode !== "prob";
+    const best = bal ? balancedPicks(cats) : (high.length >= 5 ? high : sorted.slice(0, 5)).slice(0, 60);
     const top = best.slice(0, 10), rest = best.slice(10);
     const who = { all: "di tutti gli sport", soccer: "del calcio", nba: "del basket", tennis: "del tennis", f1: "della Formula 1" }[state.sport];
-    html += `<section class="sec best overall"><h2>Le migliori in assoluto<small>${who}, ${high.length >= 5 ? `dal ${Math.round(HIGH * 100)}% in su` : "le più probabili"}</small></h2>
+    html += `<section class="sec best overall"><h2>Le migliori in assoluto<small>${who}, ${bal ? "equilibrio tra probabilità e quota" : high.length >= 5 ? `dal ${Math.round(HIGH * 100)}% in su` : "le più probabili"}</small></h2>
       <div class="pcards">${top.map((it, i) => pickCard(it, i + 1)).join("")}</div>
       <div class="pc-dots" aria-hidden="true">${top.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
       ${rest.length ? `<details class="more"><summary>Altre ${rest.length} in classifica</summary>${rest.map(it => pickRow(it, false, true)).join("")}</details>` : ""}
+      ${bal ? `<p class="note">Equilibrate: in cima le giocate con il miglior rapporto tra probabilità e quota (punteggio p² × ln quota: premia le giocate intorno al 60-80% con quota tra 1,30 e 1,90, non quelle sicure ma pagate 1,05). Quota dei bookmaker quando c'è (e per la probabilità la media tra modello e bookmaker), altrimenti quella equa del modello. Solo giocate dal 58% in su. Al massimo una giocata per partita e poche per tipo, così non è piena di tiri o doppie chance. Escluse quelle dove modello e bookmaker sono lontani 12 punti o più.</p>` : ""}
     </section>`;
   }
   // tendenze in corso

@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-10", t: "Migliori equilibrate", items: [
+    "In Migliori la classifica «Le migliori in assoluto» ora parte da «⚖️ Equilibrate»: conta il rapporto tra probabilità e quota, non solo la probabilità. In cima vanno le giocate intorno al 60-80% con quota tra 1,30 e 1,90, non quelle sicure ma pagate 1,05.",
+    "Una giocata per partita e al massimo sei per tipo, così la lista non è più piena di tiri, Draw No Bet e doppie chance. La vecchia classifica resta in «Più probabili»." ] },
   { d: "2026-12-10", t: "Computer e sincronizzazione", items: [
     "Sul computer la colonna dell'elenco è più larga e si può allargare o stringere trascinando la maniglia sul bordo (doppio clic per tornare alla larghezza normale).",
     "Con l'account: una schedina (o una partita seguita) eliminata su un dispositivo ora sparisce anche sugli altri, invece di tornare." ] },

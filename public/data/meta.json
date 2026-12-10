@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T20:06+00:00",
+ "updated": "2026-12-10T20:15+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -193,7 +193,7 @@
     "partite_in_arrivo": 15,
     "foto_giocatori": "ESPN 9, Wikipedia 188, TheSportsDB 69, senza foto 251"
    },
-   "aggiornato": "2026-12-10T20:03+00:00"
+   "aggiornato": "2026-12-10T20:13+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -206,10 +206,10 @@
     "logloss_mix": 0.6354
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22218 giocate",
-   "quote_giocatori": "1 partite chieste, restano 491 crediti",
+   "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 28,
    "partite_stagione": 342,
-   "aggiornato": "2026-12-10T20:05+00:00"
+   "aggiornato": "2026-12-10T20:15+00:00"
   },
   "tennis": {
    "atp": {
@@ -224,7 +224,7 @@
     "classifica_nel_modello": "in attesa: 2 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-10T20:06+00:00"
+   "aggiornato": "2026-12-10T20:15+00:00"
   },
   "coppe": {
    "uomini": {
@@ -360,7 +360,7 @@
     "espn_uefa.wchampions": "174 giocate, 12 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-10T20:05+00:00"
+   "aggiornato": "2026-12-10T20:14+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -397,11 +397,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-10T20:05+00:00"
+   "aggiornato": "2026-12-10T20:15+00:00"
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 1 calendari letti",
-   "aggiornato": "2026-12-10T20:06+00:00"
+   "aggiornato": "2026-12-10T20:15+00:00"
   },
   "archivio": {
    "partite": 1186,
@@ -433,13 +433,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-10T20:06+00:00"
+   "aggiornato": "2026-12-10T20:15+00:00"
   },
   "quote_in_movimento": 7,
   "turnover": {
    "ok": true,
-   "partite": 18,
-   "richieste": 3
+   "partite": 19,
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

@@ -212,11 +212,30 @@ def _detail(key, name, e, home, away, matches, ratings, bt, share, kind):
             if u is not None:
                 p["photo"] = u
         return out
+    # tiri, tiri in porta e angoli: ritmi di ciascuna squadra nel suo campionato (come nei campionati,
+    # ma ognuna rispetto alla media della sua lega); solo se entrambe giocano in un campionato con football-data
+    def counts(nm):
+        ch = ((base.get(str(e["home"].get("id") or "")) or {}).get("counts") or {}).get(nm)
+        ca = ((base.get(str(e["away"].get("id") or "")) or {}).get("counts") or {}).get(nm)
+        if kind != "men" or not ch or not ca:
+            return None
+        fH, aH, lhH, laH = ch
+        fA, aA, lhA, laA = ca
+        mH, mA = (lhH + laH) / 2, (lhA + laA) / 2
+        eh = (lhH + lhA) / 2 * (fH / mH) ** 0.75 * (aA / mA) ** 0.5
+        ea = (laH + laA) / 2 * (fA / mA) ** 0.75 * (aH / mH) ** 0.5
+        return eh, ea
+    shots, sot, corners = counts("shots"), counts("sot"), counts("corners")
     return {
         "id": f"calcio-{key}-{e['id']}", "sport": "soccer", "league": key, "league_name": name, "cup": kind,
         "date": e["date"], "venue": e.get("venue"),
         "home": team("home", home), "away": team("away", away),
-        "markets": mk, "corners": None, "cards": None, "book": espn_book(e) or None,
+        "markets": mk, "book": espn_book(e) or None, "cards": None,
+        "corners": S.count_market(*corners, lines=(7.5, 8.5, 9.5, 10.5, 11.5), disp=1.3) if corners else None,
+        "shots": S.count_market(*shots, lines=(20.5, 22.5, 24.5, 26.5, 28.5, 30.5), disp=1.3,
+                                team_lines=(8.5, 10.5, 12.5, 14.5, 16.5), team_disp=1.8) if shots else None,
+        "sot": S.count_market(*sot, lines=(5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5), disp=1.3,
+                              team_lines=(2.5, 3.5, 4.5, 5.5, 6.5), team_disp=1.2) if sot else None,
         "form": {"home": th, "away": ta}, "h2h": S.h2h(matches, home, away), "players": {"home": players("home", lh), "away": players("away", la)},
         "low_data": known(home) < 15 or known(away) < 15,
         "trends": {"home": trends.soccer(th["last"], "home"), "away": trends.soccer(ta["last"], "away")},

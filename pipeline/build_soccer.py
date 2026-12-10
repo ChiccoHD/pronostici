@@ -428,6 +428,17 @@ def rounds_of(events: list[dict], season_from) -> list[dict]:
     return [{"n": k, "m": out[k]} for k in sorted(out)]
 
 
+def _team_counts(matches, team):
+    """Ritmi di tiri, tiri in porta e angoli (fatti, concessi) e medie del campionato: per le coppe."""
+    out = {}
+    for name, kh, ka in (("shots", "hs", "as"), ("sot", "hst", "ast"), ("corners", "hc", "ac")):
+        lh, la = S.league_avg(matches, kh, ka)
+        f, a = S.count_rates(matches, config.today(), team, name + "_f", name + "_a")
+        if lh is not None and f is not None:
+            out[name] = [round(f, 2), round(a, 2), round(lh, 2), round(la, 2)]
+    return out
+
+
 def league_page(key, lg, matches, events, matcher, lines, completed_by_team, season_from, table, ratings=None):
     """Scrive public/data/leagues/<campionato>.json (classifica e squadre) e i ritmi dei giocatori per le coppe."""
     sf = season_from.isoformat()
@@ -464,7 +475,8 @@ def league_page(key, lg, matches, events, matcher, lines, completed_by_team, sea
         if not tid:
             continue
         base = bases.get(tid) or []
-        base_cache[tid] = {"avg": summ["season"].get("gf") or 1.3, "players": base, "league": key}
+        base_cache[tid] = {"avg": summ["season"].get("gf") or 1.3, "players": base, "league": key,
+                           "counts": _team_counts(matches, row["team"])}
         players = sorted((_public_player(p) for p in base), key=lambda p: (-(p["tot"]["g"] + p["tot"]["a"]), -p["apps"]))
         teams[tid] = {**info, "fd": row["team"], "pos": row["pos"], "pts": row["pts"],
                       "last": summ["last"][:10], "form5": summ["form5"], "form10": summ["form10"],

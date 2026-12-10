@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-10", t: "Correzione", items: [
+    "In Tu, nel riquadro «Adesso la schedina ha il …% di passare», il numero ora sta al centro del cerchio." ] },
   { d: "2026-12-09", t: "Scalata più prudente", items: [
     "La Scalata ora sceglie la giocata più solida: conta la media tra modello e bookmaker e scarta quelle dove i due sono lontani più di 7 punti. Spesso il mercato sa cose che il modello non vede, come gli assenti." ] },
   { d: "2026-12-09", t: "Scalata", items: [

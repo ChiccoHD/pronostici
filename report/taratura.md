@@ -183,3 +183,5 @@ Prova su 2.200 partite (10 campionati, da ottobre 2025), log-loss sulle linee Ov
 - tiri totali (20,5-26,5): dispersione 1,0 → 0,580, **1,3 → 0,577**, 1,6 → 0,579, 2,0 → 0,583; attesi 25,96 contro 26,28 osservati;
 - tiri in porta (6,5-9,5): 1,0 → 0,6245, **1,3 → 0,6240**, 1,6 → 0,626; attesi 8,77 contro 8,93.
 Per squadra la varianza osservata è più alta (1,81 tiri, 1,21 in porta): le due squadre sono un po' correlate al contrario, quindi il totale è meno disperso.
+
+Tiri, controllo delle code (2.300 partite, 13 campionati): giocate al 90-100% → tiri totali 93,1% previsto, 91,1% uscito; per squadra 93,6 → 93,8; in porta totale 92,6 → 93,0; in porta per squadra 93,4 → 92,4. Fasce 60-90% entro 1-2 punti.

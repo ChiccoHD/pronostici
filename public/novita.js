@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-10", t: "Computer e sincronizzazione", items: [
+    "Sul computer la colonna dell'elenco è più larga e si può allargare o stringere trascinando la maniglia sul bordo (doppio clic per tornare alla larghezza normale).",
+    "Con l'account: una schedina (o una partita seguita) eliminata su un dispositivo ora sparisce anche sugli altri, invece di tornare." ] },
   { d: "2026-12-10", t: "Tiri e angoli anche nelle coppe", items: [
     "Champions, Europa League, Conference e coppe nazionali ora hanno le giocate su tiri, tiri in porta e calci d'angolo, quando tutte e due le squadre giocano in un campionato che l'app segue. Le stime partono da quanti tiri e angoli ogni squadra fa e concede nel suo campionato, anche in Serie B, Segunda, 2. Bundesliga, Ligue 2 e League One (per le coppe nazionali)." ] },
   { d: "2026-12-10", t: "Tiri e tiri in porta", items: [

@@ -767,7 +767,12 @@ a.btn-main, label.btn-main { box-sizing: border-box; text-align: center; }
   #toast { bottom: 28px; margin-left: 46px; }
   #side { display: none; }
   body.split #side { display: block; position: fixed; top: var(--head, 52px); bottom: 0; left: 92px; width: var(--side); overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 24px; border-right: 1px solid var(--rule); }
-  body { --side: clamp(460px, 40vw, 680px); }
+  body { --side: clamp(540px, 47vw, 860px); }
+  #side-grip { display: none; }
+  body.split #side-grip { display: block; position: fixed; top: var(--head, 52px); bottom: 0; left: calc(92px + var(--side) - 4px); width: 9px; cursor: col-resize; z-index: 7; touch-action: none; }
+  body.split #side-grip::after { content: ""; position: absolute; top: 50%; left: 3px; width: 3px; height: 44px; margin-top: -22px; border-radius: 3px; background: var(--rule-strong); transition: background .15s; }
+  body.split #side-grip:hover::after, body.side-drag #side-grip::after { background: var(--go); }
+  body.side-drag { cursor: col-resize; user-select: none; }
   body.split main { margin-left: var(--side); max-width: none; padding-left: 24px; padding-right: 24px; }
   body.split #side #list-main { display: block; }
   body.split #side .filters { margin: 0 -16px; padding-left: 16px; padding-right: 16px; top: 0; }

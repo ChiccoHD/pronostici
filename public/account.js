@@ -23,7 +23,27 @@ function accTouched(k) {
   if (FB_APPLYING || this !== localStorage || !String(k).startsWith("p_") || SYNC_SKIP.has(k) || !FBU) return;
   clearTimeout(FB_T); FB_T = setTimeout(() => fbSync().catch(fbErr), 1500);
 }
-Storage.prototype.setItem = function (k, v) { _setItem.call(this, k, v); accTouched.call(this, k); };
+/* cancellazioni da ricordare (p_gone): quando una lista (schedine, partite seguite…) perde un elemento, il suo id
+   resta segnato con l'ora; un elemento aggiunto di nuovo viene segnato vivo (ora negativa). Così, unendo i dati di
+   due dispositivi, quello cancellato su uno non ritorna dall'altro. */
+const accIdOf = x => x && typeof x === "object" ? (x.id ?? x.key ?? (x.event && x.label ? x.event + "|" + x.label : null) ?? JSON.stringify(x)) : JSON.stringify(x);
+function accGone() { try { return JSON.parse(localStorage.getItem("p_gone") || "{}") || {}; } catch { return {}; } }
+function accNoteGone(store, k, v) {
+  if (store !== localStorage || k === "p_gone" || !String(k).startsWith("p_") || SYNC_SKIP.has(k)) return;
+  let a, b;
+  try { a = JSON.parse(store.getItem(k) || "null"); b = JSON.parse(v); } catch { return; }
+  if (!Array.isArray(a) || !Array.isArray(b)) return;
+  const before = new Set(a.map(x => String(accIdOf(x)))), after = new Set(b.map(x => String(accIdOf(x))));
+  const g = accGone(), now = Date.now(), m = g[k] || {};
+  let ch = false;
+  for (const id of before) if (!after.has(id)) { m[id] = now; ch = true; }
+  for (const id of after) if (!before.has(id) && m[id] > 0) { m[id] = -now; ch = true; }
+  if (!ch) return;
+  for (const [id, t] of Object.entries(m)) if (now - Math.abs(t) > 90 * 864e5) delete m[id];   // si dimentica dopo 90 giorni
+  g[k] = m;
+  try { _setItem.call(localStorage, "p_gone", JSON.stringify(g)); } catch { /* niente */ }
+}
+Storage.prototype.setItem = function (k, v) { accNoteGone(this, k, v); _setItem.call(this, k, v); accTouched.call(this, k); };
 Storage.prototype.removeItem = function (k) { _removeItem.call(this, k); accTouched.call(this, k); };
 
 function accCollect() {
@@ -41,7 +61,7 @@ function accMergeVal(local, server) {
   if (server == null || local === server) return local;
   let a, b;
   try { a = JSON.parse(local); b = JSON.parse(server); } catch { return local; }
-  const idOf = x => x && typeof x === "object" ? (x.id ?? x.key ?? (x.event && x.label ? x.event + "|" + x.label : null) ?? JSON.stringify(x)) : JSON.stringify(x);
+  const idOf = accIdOf;
   if (Array.isArray(a) && Array.isArray(b)) {
     const m = new Map();
     for (const x of b) m.set(idOf(x), x);
@@ -53,7 +73,24 @@ function accMergeVal(local, server) {
 }
 function accMerge(local, server) {
   const out = { ...local };
-  for (const [k, v] of Object.entries(server || {})) if (!SYNC_SKIP.has(k)) out[k] = accMergeVal(local[k] ?? null, v);
+  // cancellazioni dei due dispositivi: per ogni id vale l'ultima cosa fatta (cancellato > 0, di nuovo vivo < 0)
+  let gl = {}, gs = {};
+  try { gl = JSON.parse(local.p_gone || "{}") || {}; } catch { /* niente */ }
+  try { gs = JSON.parse(server?.p_gone || "{}") || {}; } catch { /* niente */ }
+  const gone = {};
+  for (const k of new Set([...Object.keys(gl), ...Object.keys(gs)])) {
+    gone[k] = { ...(gs[k] || {}) };
+    for (const [id, t] of Object.entries(gl[k] || {})) if (!(id in gone[k]) || Math.abs(t) >= Math.abs(gone[k][id])) gone[k][id] = t;
+  }
+  for (const [k, v] of Object.entries(server || {})) if (!SYNC_SKIP.has(k) && k !== "p_gone") out[k] = accMergeVal(local[k] ?? null, v);
+  for (const [k, ids] of Object.entries(gone)) {
+    if (out[k] == null) continue;
+    try {
+      const arr = JSON.parse(out[k]);
+      if (Array.isArray(arr)) out[k] = JSON.stringify(arr.filter(x => !(ids[String(accIdOf(x))] > 0)));
+    } catch { /* niente */ }
+  }
+  if (Object.keys(gone).length) out.p_gone = JSON.stringify(gone);
   return out;
 }
 function accApply(data) {

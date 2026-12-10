@@ -8,6 +8,34 @@ side.id = "side";
 side.setAttribute("aria-label", "Elenco delle partite");
 document.getElementById("app").before(side);
 
+/* maniglia per allargare o stringere la colonna dell'elenco (larghezza salvata in p_side_w; doppio tocco = predefinita) */
+const grip = document.createElement("div");
+grip.id = "side-grip";
+grip.title = "Trascina per allargare l'elenco (doppio clic: larghezza normale)";
+side.after(grip);
+function setSideW(w, keep) {
+  if (!w) { document.body.style.removeProperty("--side"); try { localStorage.removeItem("p_side_w"); } catch { /* niente */ } return; }
+  const max = Math.max(420, window.innerWidth - 92 - 420);   // la scheda della partita tiene almeno 420 px
+  w = Math.round(Math.min(Math.max(w, 380), max));
+  document.body.style.setProperty("--side", w + "px");
+  if (keep) try { localStorage.setItem("p_side_w", String(w)); } catch { /* niente */ }
+}
+try { const w = Number(localStorage.getItem("p_side_w")); if (w) setSideW(w, false); } catch { /* niente */ }
+grip.addEventListener("pointerdown", ev => {
+  ev.preventDefault();
+  grip.setPointerCapture(ev.pointerId);
+  document.body.classList.add("side-drag");
+  const move = e => setSideW(e.clientX - 92, false);
+  const up = e => {
+    setSideW(e.clientX - 92, true);
+    document.body.classList.remove("side-drag");
+    grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up);
+  };
+  grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up);
+});
+grip.addEventListener("dblclick", () => setSideW(0));
+window.addEventListener("resize", () => { try { const w = Number(localStorage.getItem("p_side_w")); if (w) setSideW(w, false); } catch { /* niente */ } });
+
 /* disegna l'elenco con il codice di sempre, poi lo sposta nella colonna (gli eventi dei pulsanti restano) */
 function listToSide() {
   const keepScroll = side.scrollTop;

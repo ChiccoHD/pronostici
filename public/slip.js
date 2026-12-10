@@ -7,7 +7,7 @@ const MP = { target: Number(load("mp_target", "3")), sport: load("mp_sport", "al
 const MP_TARGETS = [1.5, 2, 3, 5, 10, 20, 50];
 /* tipi di giocata per filtrare le proposte (categorie di migliori.json) */
 const MP_KINDS = [["all", "Qualsiasi"], ["esito", "Esiti"], ["gol", "Gol e punti"], ["giocatori", "Giocatori"], ["f1", "F1"]];
-const MP_KIND_OF = { "Esito 1X2": "esito", "Doppia chance": "esito", "Draw No Bet": "esito", "Vincente NBA": "esito", "Vincente tennis": "esito", "Gol": "gol", "Multigol": "gol", "Angoli": "gol",
+const MP_KIND_OF = { "Esito 1X2": "esito", "Doppia chance": "esito", "Draw No Bet": "esito", "Vincente NBA": "esito", "Vincente tennis": "esito", "Gol": "gol", "Multigol": "gol", "Angoli": "gol", "Tiri": "gol",
   "Punti totali": "gol", "Game nel tennis": "gol", "Marcatori": "giocatori", "Punti": "giocatori", "Rimbalzi": "giocatori", "Assist": "giocatori", "Triple": "giocatori",
   "Punti + rimbalzi + assist": "giocatori", "Vincente F1": "f1", "Podio F1": "f1", "Punti F1": "f1", "Pole F1": "f1", "Testa a testa F1": "f1" };
 const MP_WHEN = [["1", "Oggi"], ["2", "Entro domani"], ["3", "3 giorni"], ["all", "Tutte"]];

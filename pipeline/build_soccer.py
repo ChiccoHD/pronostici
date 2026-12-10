@@ -325,6 +325,8 @@ def _event_detail(key, lg, e, home, away, matches, ratings, share, pos, lines, c
     mk = S.markets(lh, la, share)
     corners = S.side_counts(matches, today, home, away, "hc", "ac", "corners_f", "corners_a")
     cards = S.side_counts(matches, today, home, away, "hy", "ay", "yellow_f", "yellow_a")
+    shots = S.side_counts(matches, today, home, away, "hs", "as", "shots_f", "shots_a")
+    sot = S.side_counts(matches, today, home, away, "hst", "ast", "sot_f", "sot_a")
     book = {}
     f = _book_from_fixtures(fixtures, lg["fd"], matcher, e["date"][:10], home, away) if lg.get("fd") else None
     if f:
@@ -362,6 +364,12 @@ def _event_detail(key, lg, e, home, away, matches, ratings, share, pos, lines, c
         "markets": mk,
         "corners": S.count_market(*corners, lines=(7.5, 8.5, 9.5, 10.5, 11.5), disp=1.3) if corners else None,
         "cards": S.count_market(*cards, lines=(2.5, 3.5, 4.5, 5.5, 6.5), disp=1.35) if cards else None,
+        # tiri e tiri in porta (football-data): dispersione scelta con la log-loss su 2.200 partite (dic. 2026):
+        # totale 1,3 per entrambi; per squadra 1,8 i tiri, 1,2 quelli in porta (report/taratura.md)
+        "shots": S.count_market(*shots, lines=(20.5, 22.5, 24.5, 26.5, 28.5, 30.5), disp=1.3,
+                                team_lines=(8.5, 10.5, 12.5, 14.5, 16.5), team_disp=1.8) if shots else None,
+        "sot": S.count_market(*sot, lines=(5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5), disp=1.3,
+                              team_lines=(2.5, 3.5, 4.5, 5.5, 6.5), team_disp=1.2) if sot else None,
         "book": book or None,
         "form": {"home": th, "away": ta},
         "h2h": S.h2h(_OLD.get(key, []) + matches, home, away),

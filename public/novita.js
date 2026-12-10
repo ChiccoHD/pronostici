@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-10", t: "Tiri e tiri in porta", items: [
+    "Nella scheda delle partite di campionato (scheda «Gol, tiri, angoli») ci sono le probabilità degli Over/Under sui tiri totali e sui tiri in porta, in totale e per squadra.",
+    "Nuova categoria «Tiri» in Migliori e nella multipla. L'esito delle giocate si controlla da solo dalle statistiche ufficiali di fine partita." ] },
   { d: "2026-12-10", t: "Correzione", items: [
     "In Tu, nel riquadro «Adesso la schedina ha il …% di passare», il numero ora sta al centro del cerchio." ] },
   { d: "2026-12-09", t: "Scalata più prudente", items: [

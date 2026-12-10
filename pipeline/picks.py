@@ -85,6 +85,20 @@ def soccer(d):
         for line, p in d["corners"]["ou"].items():
             out.append({**base, "tag": "ANG", "cat": "Angoli", "label": f"Over {line.replace('.', ',')} angoli", "p": p, "book": None})
             out.append({**base, "tag": "ANG", "cat": "Angoli", "label": f"Under {line.replace('.', ',')} angoli", "p": 1 - p, "book": None})
+    # tiri e tiri in porta: totale e per squadra, stesse etichette della scheda della partita
+    for key, what in (("shots", "tiri"), ("sot", "tiri in porta")):
+        c = d.get(key)
+        if not c:
+            continue
+        for line, p in c["ou"].items():
+            L = line.replace('.', ',')
+            out.append({**base, "tag": "TIRI", "cat": "Tiri", "label": f"Over {L} {what}", "p": p, "book": None})
+            out.append({**base, "tag": "TIRI", "cat": "Tiri", "label": f"Under {L} {what}", "p": 1 - p, "book": None})
+        for side, T in (("home", H), ("away", A)):
+            for line, p in ((c.get("team") or {}).get(side) or {}).items():
+                L = line.replace('.', ',')
+                out.append({**base, **_team(T), "cat": "Tiri", "label": f"Over {L} {what} {T['short']}", "p": p, "book": None})
+                out.append({**base, **_team(T), "cat": "Tiri", "label": f"Under {L} {what} {T['short']}", "p": 1 - p, "book": None})
     return out
 
 
@@ -181,7 +195,7 @@ def _h2h_book(M, a, b):
     return None
 
 
-ORDER = ["Esito 1X2", "Doppia chance", "Draw No Bet", "Gol", "Multigol", "Marcatori", "Angoli", "Vincente NBA", "Punti totali", "Punti", "Rimbalzi",
+ORDER = ["Esito 1X2", "Doppia chance", "Draw No Bet", "Gol", "Multigol", "Marcatori", "Angoli", "Tiri", "Vincente NBA", "Punti totali", "Punti", "Rimbalzi",
          "Assist", "Triple", "Punti + rimbalzi + assist", "Vincente tennis", "Game nel tennis",
          "Vincente F1", "Podio F1", "Punti F1", "Pole F1", "Testa a testa F1"]
 

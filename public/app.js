@@ -1439,6 +1439,13 @@ function soccerView(d) {
     + sec(`Gol di ${esc(H.short)}`, rows({ ...Object.fromEntries(Object.entries(m.team_ou.home).map(([k, v]) => [`${H.short} over ${line(k)}`, v])), [`${H.short} porta inviolata`]: m.clean_sheet[0] }), "", "Gol squadra di casa")
     + sec(`Gol di ${esc(A.short)}`, rows({ ...Object.fromEntries(Object.entries(m.team_ou.away).map(([k, v]) => [`${A.short} over ${line(k)}`, v])), [`${A.short} porta inviolata`]: m.clean_sheet[1] }), "", "Gol squadra ospite")
     + (d.corners ? sec("Calci d'angolo", rows(d.corners.ou, { label: k => `Over ${line(k)} angoli` }), `attesi ${num(d.corners.exp[2])}`) : "")
+    + (d.shots ? sec("Tiri totali", rows(d.shots.ou, { label: k => `Over ${line(k)} tiri` }), `attesi ${num(d.shots.exp[2])}`) : "")
+    + (d.sot ? sec("Tiri in porta", rows(d.sot.ou, { label: k => `Over ${line(k)} tiri in porta` }), `attesi ${num(d.sot.exp[2])}`) : "")
+    + (d.sot?.team ? sec(`Tiri in porta di ${esc(H.short)}`, rows(d.sot.team.home, { label: k => `Over ${line(k)} tiri in porta ${H.short}` }), `attesi ${num(d.sot.exp[0])}`, "Tiri in porta casa")
+      + sec(`Tiri in porta di ${esc(A.short)}`, rows(d.sot.team.away, { label: k => `Over ${line(k)} tiri in porta ${A.short}` }), `attesi ${num(d.sot.exp[1])}`, "Tiri in porta ospite") : "")
+    + (d.shots?.team ? sec(`Tiri di ${esc(H.short)}`, rows(d.shots.team.home, { label: k => `Over ${line(k)} tiri ${H.short}` }), `attesi ${num(d.shots.exp[0])}`, "Tiri casa")
+      + sec(`Tiri di ${esc(A.short)}`, rows(d.shots.team.away, { label: k => `Over ${line(k)} tiri ${A.short}` }), `attesi ${num(d.shots.exp[1])}`, "Tiri ospite") : "")
+    + (d.shots || d.sot ? `<p class="note">Tiri stimati dalle medie di squadra (fatti e concessi dall'avversario) nelle ultime partite di campionato. Per l'Under basta il contrario dell'Over. La giocata si controlla da sola dalle statistiche ufficiali di fine partita.</p>` : "")
     + (d.cards ? sec("Cartellini gialli", rows(d.cards.ou, { label: k => `Over ${line(k)} gialli` }), `attesi ${num(d.cards.exp[2])}`) : "");
 
   const forma = trendsSection(d, cH, cA) + sec("Forma recente", soccerForm(d, cH, cA), seg("form", [[5, "5"], [10, "10"], [15, "15"]], 5))
@@ -1447,7 +1454,7 @@ function soccerView(d) {
 
   const gioc = sec("Giocatori", soccerPlayers(d, cH, cA), seg("pl", [["home", H.short], ["away", A.short]], "home"));
 
-  s += tabsView("soccer", [["esito", "Esito", esito], ["gol", "Gol e angoli", gol], ["forma", "Forma", forma], ["h2h", "Testa a testa", h2hView(d, cH, cA)], ["gioc", "Giocatori", gioc],
+  s += tabsView("soccer", [["esito", "Esito", esito], ["gol", "Gol, tiri, angoli", gol], ["forma", "Forma", forma], ["h2h", "Testa a testa", h2hView(d, cH, cA)], ["gioc", "Giocatori", gioc],
     ["mod", "Affidabilità", sec("Quanto fidarsi", reliabilityBlock(d.reliability))]]);
   return s;
 }
@@ -2136,6 +2143,7 @@ function kindOf(f) {
   if (/primo tempo/i.test(l)) return "Primo tempo";
   if (/^\d+-\d+$/.test(l)) return "Risultato esatto";
   if (/angol/i.test(l)) return "Angoli";
+  if (/ tiri( |$)/i.test(l)) return "Tiri";
   if (/gialli/i.test(l)) return "Cartellini";
   if (/ (segna|fa assist|assist|tiro in porta|ammonito)/i.test(l) && !/vince/.test(l)) return "Giocatori";
   if (/vince|pareggio|Pareggio|Una delle due/.test(l)) return "Esito";

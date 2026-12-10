@@ -175,3 +175,11 @@ stagione con la linea dei bookmaker (182 partite): log-loss 0,713 con `TOTAL_SPR
 Calcio 1X2, prova sui 5 grandi campionati dal dicembre 2025 (1728 partite): emivita 120-500 giorni, regolarizzazione
 0,5-4, pesi di xG e tiri in porta: log-loss fra 0,992 e 0,997, bookmaker 0,978. La distanza dai bookmaker non viene dai
 parametri (al massimo 0,002) ma da ciò che il mercato sa e il modello no (formazioni, infortuni, motivazioni): parametri lasciati com'erano.
+
+
+## Tiri e tiri in porta (dicembre 2026)
+Attesi per squadra con `side_counts` (media di lega × tiri fatti × tiri concessi dall'avversario, ultime 12 partite), binomiale negativa.
+Prova su 2.200 partite (10 campionati, da ottobre 2025), log-loss sulle linee Over/Under:
+- tiri totali (20,5-26,5): dispersione 1,0 → 0,580, **1,3 → 0,577**, 1,6 → 0,579, 2,0 → 0,583; attesi 25,96 contro 26,28 osservati;
+- tiri in porta (6,5-9,5): 1,0 → 0,6245, **1,3 → 0,6240**, 1,6 → 0,626; attesi 8,77 contro 8,93.
+Per squadra la varianza osservata è più alta (1,81 tiri, 1,21 in porta): le due squadre sono un po' correlate al contrario, quindi il totale è meno disperso.

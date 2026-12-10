@@ -661,6 +661,15 @@ function pickStatus(label, info) {
       : R(st.some(x => x.s.cls === "ko") ? "ko" : "", `In corso, ${score}`);
     return { ...base, parts: st, ...(prog ? { prog } : {}) };
   }
+  // tiri e tiri in porta (statistiche di squadra ESPN: totalShots, shotsOnTarget), in totale o di una squadra
+  if ((m = L.match(/^(Over|Under) (\d+),5 (tiri in porta|tiri)(?: (.+))?$/))) {
+    if (!info.teamStats) return null;
+    const k = m[3] === "tiri" ? "totalShots" : "shotsOnTarget";
+    const s = m[4] ? sideIn(info, m[4]) : null;
+    if (m[4] && !s) return null;
+    const c = s ? (info.teamStats[s][k] || 0) : (info.teamStats.home[k] || 0) + (info.teamStats.away[k] || 0);
+    return m[1] === "Over" ? over(c, +m[2], m[3]) : under(c, +m[2], m[3]);
+  }
   if ((m = L.match(/^Over (\d+),5 angoli$/))) return info.teamStats ? over((info.teamStats.home.wonCorners || 0) + (info.teamStats.away.wonCorners || 0), +m[1], "angoli") : null;
   if ((m = L.match(/^Under (\d+),5 angoli$/))) return info.teamStats ? under((info.teamStats.home.wonCorners || 0) + (info.teamStats.away.wonCorners || 0), +m[1], "angoli") : null;
   if ((m = L.match(/^Over (\d+),5 gialli$/))) return info.teamStats ? over((info.teamStats.home.yellowCards || 0) + (info.teamStats.away.yellowCards || 0), +m[1], "gialli") : null;
@@ -773,7 +782,8 @@ function finalInfo(ix) {
   if (!f || f.void || f.h == null || f.a == null || !["soccer", "nba"].includes(ix.sport)) return null;
   const keys = side => [ix[side], ix[side + "_short"]].filter(Boolean).map(normName);
   const st = f.stats || {}, ts = k => st[k] ? { home: { [k]: statNum(st[k][0]) }, away: { [k]: statNum(st[k][1]) } } : null;
-  const corners = ts("wonCorners");
+  const parts = ["wonCorners", "totalShots", "shotsOnTarget"].map(ts).filter(Boolean);
+  const corners = parts.length ? { home: Object.assign({}, ...parts.map(x => x.home)), away: Object.assign({}, ...parts.map(x => x.away)) } : null;
   return { sport: ix.sport, state: "post", H: f.h, A: f.a, half: f.ht || null, detail: "Finale",
     home: { name: ix.home, keys: keys("home") }, away: { name: ix.away, keys: keys("away") },
     players: new Map(), teamStats: corners, winProb: null, comp: null, fromIndex: true };

@@ -155,12 +155,17 @@ def markets(lh: float, la: float, ht_share: float = 0.45) -> dict:
     return out
 
 
-def count_market(mean_home: float, mean_away: float, lines, disp: float = 1.25) -> dict:
-    """Angoli o cartellini: somma delle due squadre con una binomiale negativa."""
+def count_market(mean_home: float, mean_away: float, lines, disp: float = 1.25, team_lines=None, team_disp: float = None) -> dict:
+    """Angoli, cartellini, tiri: somma delle due squadre con una binomiale negativa (e, se chiesto, per squadra)."""
     mt = mean_home + mean_away
     var = mt * disp
-    return {"exp": [r(mean_home, 2), r(mean_away, 2), r(mt, 2)],
-            "ou": {f"{l}": r(negbin_sf(mt, var, int(math.floor(l)) + 1)) for l in lines}}
+    out = {"exp": [r(mean_home, 2), r(mean_away, 2), r(mt, 2)],
+           "ou": {f"{l}": r(negbin_sf(mt, var, int(math.floor(l)) + 1)) for l in lines}}
+    if team_lines:
+        td = team_disp or disp
+        out["team"] = {side: {f"{l}": r(negbin_sf(m, m * td, int(math.floor(l)) + 1)) for l in team_lines}
+                       for side, m in (("home", mean_home), ("away", mean_away))}
+    return out
 
 
 # --------------------------------------------------------------- statistiche descrittive

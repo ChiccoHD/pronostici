@@ -2,7 +2,7 @@
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
   { d: "2026-12-10", t: "Tiri e angoli anche nelle coppe", items: [
-    "Champions, Europa League, Conference e coppe nazionali ora hanno le giocate su tiri, tiri in porta e calci d'angolo, quando tutte e due le squadre giocano in un campionato che l'app segue. Le stime partono da quanti tiri e angoli ogni squadra fa e concede nel suo campionato." ] },
+    "Champions, Europa League, Conference e coppe nazionali ora hanno le giocate su tiri, tiri in porta e calci d'angolo, quando tutte e due le squadre giocano in un campionato che l'app segue. Le stime partono da quanti tiri e angoli ogni squadra fa e concede nel suo campionato, anche in Serie B, Segunda, 2. Bundesliga, Ligue 2 e League One (per le coppe nazionali)." ] },
   { d: "2026-12-10", t: "Tiri e tiri in porta", items: [
     "Nella scheda delle partite di campionato (scheda «Gol, tiri, angoli») ci sono le probabilità degli Over/Under sui tiri totali e sui tiri in porta, in totale e per squadra.",
     "Nuova categoria «Tiri» in Migliori e nella multipla. L'esito delle giocate si controlla da solo dalle statistiche ufficiali di fine partita." ] },

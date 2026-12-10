@@ -215,8 +215,8 @@ def _detail(key, name, e, home, away, matches, ratings, bt, share, kind):
     # tiri, tiri in porta e angoli: ritmi di ciascuna squadra nel suo campionato (come nei campionati,
     # ma ognuna rispetto alla media della sua lega); solo se entrambe giocano in un campionato con football-data
     def counts(nm):
-        ch = ((base.get(str(e["home"].get("id") or "")) or {}).get("counts") or {}).get(nm)
-        ca = ((base.get(str(e["away"].get("id") or "")) or {}).get("counts") or {}).get(nm)
+        ch = ((base.get(str(e["home"].get("id") or "")) or {}).get("counts") or {}).get(nm) or _fd_counts(home).get(nm)
+        ca = ((base.get(str(e["away"].get("id") or "")) or {}).get("counts") or {}).get(nm) or _fd_counts(away).get(nm)
         if kind != "men" or not ch or not ca:
             return None
         fH, aH, lhH, laH = ch
@@ -242,6 +242,26 @@ def _detail(key, name, e, home, away, matches, ratings, bt, share, kind):
         "reliability": bt["1x2"].get("grade"),
         "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
     }
+
+
+_ROWS_OF, _CODES_OF, _FDC = {}, {}, {}
+def _fd_counts(team):
+    """Ritmi di tiri/angoli di una squadra dal suo campionato football-data (anche serie B: SP2, D2, F2, E2),
+    per chi non è nei campionati del sito (es. squadre di Segunda in Copa del Rey). Come _team_counts in build_soccer."""
+    if team in _FDC:
+        return _FDC[team]
+    out = {}
+    codes = [c for c in _CODES_OF.get(team, ()) if _ROWS_OF.get(c)]
+    if codes:   # il campionato dove ha giocato più di recente
+        code = max(codes, key=lambda c: max((m["date"] for m in _ROWS_OF[c] if team in (m["home"], m["away"])), default=""))
+        rows = _ROWS_OF[code]
+        for name, kh, ka in (("shots", "hs", "as"), ("sot", "hst", "ast"), ("corners", "hc", "ac")):
+            lh, la = S.league_avg(rows, kh, ka)
+            f, a = S.count_rates(rows, config.today(), team, name + "_f", name + "_a")
+            if lh is not None and f is not None:
+                out[name] = [f, a, lh, la]
+    _FDC[team] = out
+    return out
 
 
 _PB = None
@@ -292,6 +312,7 @@ def build_men(today: date):
                 codes_of.setdefault(t, set()).add(code)
         if not rows:
             status.setdefault("campionati_mancanti", []).append(code)
+    _ROWS_OF.clear(); _ROWS_OF.update(rows_of); _CODES_OF.clear(); _CODES_OF.update(codes_of); _FDC.clear()
     since = date(y - 3, 1, 1).isoformat()
     for country, lname in EURO_LINK_FDNEW:
         path = CACHE / "cups" / f"link_{country}.json"

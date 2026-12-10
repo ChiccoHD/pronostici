@@ -1,6 +1,9 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-10", t: "Assistente e Migliori più leggibili", items: [
+    "Nuovo ✨ Assistente (stellina in alto, o «Chiedi» nella scheda di una partita): fai domande in italiano sulle partite e sulle giocate del giorno. Risponde un modello di intelligenza artificiale gratuito usando solo i dati dell'app, quindi può sbagliare.",
+    "In Migliori ogni tipo di giocata ha il suo colore e il suo simbolo (🏆 Esito, 🛡️ Doppia chance, 🏀 Vincente NBA, 👌 Triple…), anche nelle card. In alto c'è una fila con tutti i tipi: un tocco e salti alla sezione." ] },
   { d: "2026-12-10", t: "Migliori equilibrate", items: [
     "In Migliori la classifica «Le migliori in assoluto» ora parte da «⚖️ Equilibrate»: conta il rapporto tra probabilità e quota, non solo la probabilità. In cima vanno le giocate intorno al 60-80% con quota tra 1,30 e 1,90, non quelle sicure ma pagate 1,05.",
     "Una giocata per partita e al massimo sei per tipo, così la lista non è più piena di tiri, Draw No Bet e doppie chance. La vecchia classifica resta in «Più probabili»." ] },

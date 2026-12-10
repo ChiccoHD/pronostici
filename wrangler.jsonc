@@ -8,6 +8,8 @@
   // Ogni minuto: notifiche delle partite; gli orari dell'aggiornamento dati sono in worker/index.js (UPDATE)
   "triggers": { "crons": ["* * * * *"] },
   // Abbonamenti alle notifiche e stato delle partite: Durable Object con archivio SQLite (piano gratuito)
+  // Assistente dell'app (/api/ask): modelli aperti di Workers AI, gratis fino a 10.000 «neuron» al giorno
+  "ai": { "binding": "AI" },
   "durable_objects": { "bindings": [{ "name": "PUSH", "class_name": "Push" }] },
   // v2/v3: account fatto sul Worker e poi tolto (ora l'account è su Firebase, public/account.js)
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Push"] }, { "tag": "v2", "new_sqlite_classes": ["Accounts"] }, { "tag": "v3", "deleted_classes": ["Accounts"] }]

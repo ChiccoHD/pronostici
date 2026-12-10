@@ -477,6 +477,7 @@ function route() {
   }
   if (view === "multipla") return showMultipla();
   if (view === "scalata") return showLadder();
+  if (view === "assistente") return showAssistant(arg ? decodeURIComponent(arg) : "");
   if (view === "cerca") return showSearch();
   if (view === "confronta") { const p = location.hash.replace(/^#\/?/, "").split("/"); return showCompare(p[1], p[2]); }
   if (view === "condividi" && arg) return showShared(arg);
@@ -2001,14 +2002,32 @@ function pickMark(it) {
 
 const SPORT_NAME = { soccer: "Calcio", nba: "NBA", tennis: "Tennis", f1: "F1" };
 
+/* colore e simbolo per tipo di giocata in Migliori: si riconosce a colpo d'occhio (Esito, Doppia chance, Triple…) */
+const CAT_STYLE = {
+  "Esito 1X2": ["🏆", "#0a9b5a"], "Doppia chance": ["🛡️", "#2f6fed"], "Draw No Bet": ["↩️", "#7c4dff"],
+  "Gol": ["⚽", "#e5484d"], "Multigol": ["🔢", "#f07b12"], "Marcatori": ["🎯", "#d6338a"], "Angoli": ["🚩", "#0b93b8"], "Tiri": ["👟", "#5c9a12"],
+  "Vincente NBA": ["🏀", "#e2620f"], "Punti totali": ["➕", "#b8860b"], "Punti": ["🔥", "#d9361f"], "Rimbalzi": ["🙌", "#2b63d9"],
+  "Assist": ["🤝", "#8a3ffc"], "Triple": ["👌", "#0f9488"], "Punti + rimbalzi + assist": ["📊", "#a23bcf"],
+  "Vincente tennis": ["🎾", "#7aa50f"], "Game nel tennis": ["🔁", "#9b8a0c"],
+};
+function catStyle(cat, sport) {
+  if (CAT_STYLE[cat]) return CAT_STYLE[cat];
+  if (sport === "f1" || /f1|gran premio|pole|podio|pilota|scuderi/i.test(cat || "")) return ["🏎️", "#d11f2e"];
+  return [{ nba: "🏀", tennis: "🎾", soccer: "⚽" }[sport] || "⭐", "#6b7280"];
+}
+function catPill(cat, sport, extra = "") {
+  const [ico, col] = catStyle(cat, sport);
+  return `<span class="cat-pill" style="--cc:${col}"><i aria-hidden="true">${ico}</i>${esc(cat || "")}${extra}</span>`;
+}
+
 function pickRow(it, big, showCat = false) {
   const key = favKey(it.label, it.p, it.book, { event: it.event, match: it.match, date: it.date, time_valid: it.time_valid, league_name: it.league_name, sport: it.sport });
   const when = `${fmtDay(it.date).rel || fmtShort(it.date)}, ${fmtTime(it.date, it.time_valid)}`;
   const edge = it.edge != null ? `<span class="edge ${it.edge >= .05 ? "pos" : it.edge <= -.05 ? "neg" : ""}">bookmaker ${pct(it.book)}</span>` : "";
-  return `<a class="pk ${big ? "big" : ""}" href="#/e/${encodeURIComponent(it.event)}">
+  return `<a class="pk ${big ? "big" : ""} ${showCat ? "with-cat" : ""}" href="#/e/${encodeURIComponent(it.event)}" style="--cc:${catStyle(it.cat, it.sport)[1]}">
     ${ring(it.p, it.p >= .75)}
     ${big ? pickMark(it) : ""}
-    ${star(key)}<span class="pk-txt"><b>${esc(it.label)}</b><span>${showCat ? `${esc(SPORT_NAME[it.sport] || "")} · ${esc(it.cat)} · ` : ""}${esc(it.match)}, ${esc(when)}${it.low ? ", pochi dati" : ""}</span>${edge}</span>
+    ${star(key)}<span class="pk-txt">${showCat ? catPill(it.cat, it.sport) : ""}<b>${esc(it.label)}</b><span>${showCat ? `${esc(SPORT_NAME[it.sport] || "")} · ` : ""}${esc(it.match)}, ${esc(when)}${it.low ? ", pochi dati" : ""}</span>${edge}</span>
   </a>`;
 }
 
@@ -2026,7 +2045,7 @@ function pickCard(it, rank) {
     ? `<span class="pc-trust">⚠️ ${it.sport === "f1" ? "I mercati dicono" : "Le quote dicono"} <b>${pct(it.book)}</b>: qui dai più peso a ${it.sport === "f1" ? "loro" : "loro"}</span>`
     : it.rot >= 2 ? `<span class="pc-trust">🔄 Possibile turnover: ${esc(it.rot_txt || "")}</span>` : "";
   return `<a class="pcard" href="${pickHref(it)}" style="--tc:${c}">
-    <span class="pc-top"><span class="pc-rank">${rank}</span><span class="pc-lg">${esc(SPORT_NAME[it.sport] || "")} · ${esc(it.cat || "")}</span>${star(key)}</span>
+    <span class="pc-top"><span class="pc-rank">${rank}</span><span class="pc-lg">${catPill(it.cat, it.sport)}<small>${esc(SPORT_NAME[it.sport] || "")}</small></span>${star(key)}</span>
     <span class="pc-mid">${pickMark(it)}<span class="pc-p"><b><span data-count="${Math.round(it.p * 100)}">${Math.round(it.p * 100)}</span><small>%</small></b><span class="pc-tier" title="Probabilità stimata: ${tier[0].toLowerCase()}">${bars}<em>${tier[0]}</em></span></span></span>
     <b class="pc-label">${esc(it.label)}</b>
     <span class="pc-match">${esc(it.match)}</span>
@@ -2133,9 +2152,12 @@ async function showBest() {
       <p class="note">Le giocate a cui il modello dà più probabilità dei bookmaker (quote senza il loro margine). Una differenza grande non vuol dire che il modello abbia ragione: spesso i bookmaker sanno cose che il modello non vede (infortuni, formazioni, motivazioni). Quanto ci prende ciascuno lo vedi in Affidabilità.</p>
     </section>`;
   }
+  // indice dei tipi di giocata: tocchi e salti alla sezione
+  if (cats.length > 1) html += `<div class="cat-jump" role="navigation" aria-label="Tipi di giocata">${cats.map(c => `<a href="#" data-cat-jump="${esc(c.name)}">${catPill(c.name, c.items[0]?.sport, `<b>${c.items.length}</b>`)}</a>`).join("")}</div>`;
   for (const c of cats) {
     const top = c.items.slice(0, 3), rest = c.items.slice(3);
-    html += `<section class="sec best"><h2>${esc(c.name)}<small>${c.items.length} giocate</small></h2>
+    const [ico, col] = catStyle(c.name, c.items[0]?.sport);
+    html += `<section class="sec best cat-sec" data-cat="${esc(c.name)}" style="--cc:${col}"><h2><span class="cat-h"><i aria-hidden="true">${ico}</i>${esc(c.name)}</span><small>${c.items.length} giocate</small></h2>
       ${top.map(it => pickRow(it, true)).join("")}
       ${rest.length ? `<details class="more"><summary>Altre giocate: ${esc(c.name)} (${rest.length})</summary>${rest.map(it => pickRow(it, false)).join("")}</details>` : ""}
     </section>`;
@@ -2147,6 +2169,11 @@ async function showBest() {
   $app.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => { state.slot = b.dataset.slot; showBest(); });
   $app.querySelectorAll("[data-ob]").forEach(b => b.onclick = () => { save("best_odds", b.dataset.ob); showBest(); });
   $app.querySelectorAll("[data-bm]").forEach(b => b.onclick = () => { save("best_mode", b.dataset.bm); showBest(); });
+  $app.querySelectorAll("[data-cat-jump]").forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const s = [...$app.querySelectorAll(".cat-sec")].find(x => x.dataset.cat === a.dataset.catJump);
+    if (s) window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - (document.querySelector(".top")?.offsetHeight || 60) - 8, behavior: "smooth" });
+  });
   requestAnimationFrame(centerDays);
   countUp($app);
   // puntini sotto le card: quale si sta guardando

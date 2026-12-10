@@ -10,6 +10,7 @@ function eventActions(d) {
   const started = new Date(d.date).getTime() < Date.now() - 15 * 60e3;
   return `<div class="ev-acts">
     ${started ? "" : `<button type="button" class="ev-act" data-ev-cal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>`}
+    <a class="ev-act" href="#/assistente/${encodeURIComponent(d.id || "")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Chiedi</a>
     <button type="button" class="ev-act" data-ev-img><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4.5 3.5"/></svg>Immagine</button>
   </div>`;
 }

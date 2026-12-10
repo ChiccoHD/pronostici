@@ -102,11 +102,46 @@ async function notifiche(env) {
   }
 }
 
+/* Assistente (/api/ask): risponde con un modello aperto di Workers AI (gratis entro 10.000 neuron al giorno,
+   circa 50 domande con il 70B). Il telefono manda la conversazione e i dati dell'app (public/assistant.js). */
+const AI_MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fp8-fast"];
+const AI_SYSTEM = `Sei l'assistente dell'app «Pronostici», che stima probabilità per calcio, NBA, tennis e Formula 1.
+Rispondi sempre in italiano, in modo breve e chiaro (si legge su un telefono): poche frasi o un elenco corto, niente tabelle.
+Usa SOLO i dati dell'app che trovi sotto: non inventare infortuni, notizie, formazioni o quote che non ci sono; se un dato manca, dillo.
+Le probabilità sono stime del modello, mai certezze: non dire mai che una giocata è sicura. Quota equa = 1 / probabilità.
+Se il modello e i bookmaker sono lontani, ricorda che spesso il mercato sa cose che il modello non vede.
+Per le multiple ricorda che le probabilità si moltiplicano. Se l'utente parla di rifarsi delle perdite o di puntare molto,
+consiglia con garbo di giocare solo cifre che può permettersi di perdere.`;
+async function ask(request, env) {
+  const out = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  if (request.method !== "POST") return out({ error: "Usa POST." }, 405);
+  if (!env.AI) return out({ error: "Assistente non ancora attivo sul Worker." }, 503);
+  let b;
+  try { b = await request.json(); } catch { return out({ error: "Richiesta non valida." }, 400); }
+  const msgs = (Array.isArray(b?.messages) ? b.messages : []).slice(-8)
+    .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));
+  if (!msgs.length || msgs[msgs.length - 1].role !== "user") return out({ error: "Manca la domanda." }, 400);
+  const ctx = String(b.context || "").slice(0, 9000);
+  const messages = [{ role: "system", content: AI_SYSTEM + (ctx ? `\n\nDATI DELL'APP:\n${ctx}` : "") }, ...msgs];
+  let last = null;
+  for (const model of AI_MODELS) {
+    try {
+      const r = await env.AI.run(model, { messages, max_tokens: 700, temperature: 0.4 });
+      const text = typeof r?.response === "string" ? r.response.trim() : r?.response ? JSON.stringify(r.response) : "";
+      if (text) return out({ text, model: model.split("/").pop() });
+    } catch (e) { last = e; }
+  }
+  const m = String(last?.message || "");
+  return out({ error: /4006|neuron|daily|limit|quota/i.test(m) ? "Per oggi l'assistente ha finito le risposte gratuite: riprova domani." : "L'assistente non risponde ora, riprova tra poco." }, 503);
+}
+
 export default {
   // Il sito resta fatto di soli file statici: qui arriva solo ciò che non esiste in public/.
   fetch(request, env) {
     const url = new URL(request.url);
     if ((url.pathname.startsWith("/api/push/") && !/\/(tick|daily|matchday|week|health)$/.test(url.pathname)) || url.pathname.startsWith("/api/live/")) return pushObject(env).fetch(request);
+    if (url.pathname === "/api/ask") return ask(request, env);
     return env.ASSETS.fetch(request);
   },
   scheduled(event, env, ctx) {

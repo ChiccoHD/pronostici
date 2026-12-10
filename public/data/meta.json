@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:24+00:00",
+ "updated": "2026-12-10T23:06+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -193,7 +193,7 @@
     "partite_in_arrivo": 15,
     "foto_giocatori": "ESPN 9, Wikipedia 188, TheSportsDB 69, senza foto 251"
    },
-   "aggiornato": "2026-12-10T22:22+00:00"
+   "aggiornato": "2026-12-10T23:04+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -206,14 +206,14 @@
     "logloss_mix": 0.6354
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22218 giocate",
-   "quote_giocatori": "3 partite chieste, restano 488 crediti",
+   "quote_giocatori": "0 partite chieste, restano 488 crediti",
    "partite_in_arrivo": 28,
    "partite_stagione": 342,
-   "aggiornato": "2026-12-10T22:24+00:00"
+   "aggiornato": "2026-12-10T23:06+00:00"
   },
   "tennis": {
    "atp": {
-    "storico": "7765 incontri (+2)",
+    "storico": "7765 incontri (+0)",
     "classifica": "150 giocatori in classifica",
     "classifica_nel_modello": "in attesa: 2 settimane di classifiche su 8",
     "espn": "4 incontri in programma"
@@ -224,7 +224,7 @@
     "classifica_nel_modello": "in attesa: 2 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-10T22:24+00:00"
+   "aggiornato": "2026-12-10T23:06+00:00"
   },
   "coppe": {
    "uomini": {
@@ -360,7 +360,7 @@
     "espn_uefa.wchampions": "174 giocate, 12 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-10T22:23+00:00"
+   "aggiornato": "2026-12-10T23:05+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -397,15 +397,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-10T22:24+00:00"
+   "aggiornato": "2026-12-10T23:06+00:00"
   },
   "risultati": {
-   "esiti": "19 nuovi esiti, 3 calendari letti",
-   "aggiornato": "2026-12-10T22:24+00:00"
+   "esiti": "0 nuovi esiti, 0 calendari letti",
+   "aggiornato": "2026-12-10T23:06+00:00"
   },
   "archivio": {
    "partite": 1205,
-   "nuove": 19
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.97 su 841 partite",
@@ -433,13 +433,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-10T22:24+00:00"
+   "aggiornato": "2026-12-10T23:06+00:00"
   },
   "quote_in_movimento": 2,
   "turnover": {
    "ok": true,
    "partite": 19,
-   "richieste": 15
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

@@ -1,6 +1,6 @@
 // Giudica una giocata dal risultato finale (per la notifica dell'esito della schedina).
 // Solo i mercati che si decidono con il punteggio: segni, combinate, Over/Under, Goal, Multigol, vincente,
-// doppia chance, handicap, primo tempo, game nel tennis. Per gli altri (giocatori, angoli…) restituisce null:
+// doppia chance, handicap, primo tempo, game nel tennis, angoli e tiri (dalle statistiche). Per gli altri (giocatori…) null:
 // l'esito preciso lo calcola l'app sul telefono.
 const norm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const num = s => Number(String(s).replace(",", "."));
@@ -35,6 +35,17 @@ export function judge(label, f, ev) {
   const H = Number(f.h), A = Number(f.a), tennis = ev.sport === "tennis";
   const yes = c => (c ? "win" : "lose");
   let m;
+  // angoli, tiri e tiri in porta: dalle statistiche ufficiali (final.stats dell'elenco o tabellone ESPN del Worker)
+  if ((m = L.match(/^(Over|Under) (\d+),5 (angoli|tiri in porta|tiri)(?: (.+))?$/))) {
+    const st = f.stats?.[{ angoli: "wonCorners", tiri: "totalShots", "tiri in porta": "shotsOnTarget" }[m[3]]];
+    if (!st || st[0] == null || st[1] == null) return null;
+    const v = [Number(st[0]), Number(st[1])];
+    const sd = m[4] ? side(m[4], ev) : null;
+    if (m[4] && !sd) return null;
+    const c = sd ? v[sd === "home" ? 0 : 1] : v[0] + v[1];
+    if (!Number.isFinite(c)) return null;
+    return yes(m[1] === "Over" ? c > +m[2] : c < +m[2] + 1);
+  }
   if (L.includes(" + ")) {
     const parts = L.split(" + ").map(x => judge(x.trim() === "Goal" ? "Goal, segnano entrambe" : x.trim(), f, ev));
     if (parts.includes("lose")) return "lose";

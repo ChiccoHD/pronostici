@@ -95,9 +95,13 @@ async function notifiche(env) {
     const day = `${part("year")}-${part("month")}-${part("day")}`;
     const m = await env.ASSETS.fetch(new Request("https://assets.local/data/migliori.json")).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     const seen = new Set();
+    // le «Equilibrate» di oggi (come balancedPicks in app.js): miglior rapporto probabilità/quota, una per partita
     const items = (m.categories || []).flatMap(c => c.items || [])
-      .filter(x => { const d = new Date(x.date); return d.toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }) === day && d > new Date() && x.p < 0.97; })
-      .sort((a, b) => b.p - a.p).filter(x => !seen.has(x.event) && seen.add(x.event)).slice(0, 3);
+      .filter(x => { const d = new Date(x.date); return d.toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }) === day && d > new Date() && !x.player && !(x.rot >= 2)
+        && !(x.book != null && Math.abs(x.p - x.book) >= 0.12); })
+      .map(x => { const pp = x.book != null ? (x.p + x.book) / 2 : x.p, q = x.book != null && x.book > 0.02 ? 1 / x.book : 1 / x.p; return { ...x, pp, q, sc: pp * pp * Math.log(q) }; })
+      .filter(x => x.pp >= 0.58 && x.q >= 1.15)
+      .sort((a, b) => b.sc - a.sc).filter(x => !seen.has(x.event) && seen.add(x.event)).slice(0, 3);
     await pushObject(env).fetch("https://push/api/push/daily", { method: "POST", body: JSON.stringify({ items, day }) });
   }
 }
@@ -122,7 +126,7 @@ async function ask(request, env) {
     .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
     .map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") return out({ error: "Manca la domanda." }, 400);
-  const ctx = String(b.context || "").slice(0, 9000);
+  const ctx = String(b.context || "").slice(0, 11000);
   const messages = [{ role: "system", content: AI_SYSTEM + (ctx ? `\n\nDATI DELL'APP:\n${ctx}` : "") }, ...msgs];
   let last = null;
   for (const model of AI_MODELS) {

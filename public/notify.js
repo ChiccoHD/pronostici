@@ -153,7 +153,7 @@ const NT_SHORT = {
   nba: ["Basket", [["start", "Inizio"], ["qstart", "Inizio di ogni quarto"], ["quarter", "Fine di ogni quarto"], ["end", "Risultato finale"]]],
   tennis: ["Tennis", [["start", "Inizio"], ["setstart", "Inizio di ogni set"], ["set", "Fine di ogni set"], ["game", "Ogni game"], ["end", "Risultato finale"]]],
   f1: ["Formula 1", [["start", "Partenza (gara e Sprint)"], ["quali", "Pole position"], ["end", "Vincitore e podio"]]],
-  general: ["Altri avvisi", [["slips", "Esito delle schedine salvate"], ["risk", "Giocata della schedina a rischio"], ["lineup", "Formazioni ufficiali"], ["gap", "Modello lontano dalle quote"], ["daily", "Le migliori di oggi (ore 9)"], ["matchday", "Giorno della partita delle tue squadre (ore 8:30)"], ["move", "Quote che si muovono molto (partite seguite)"], ["week", "Com'è andata la settimana (domenica ore 21)"], ["health", "Se i dati smettono di aggiornarsi o una fonte dà errore"]]],
+  general: ["Altri avvisi", [["slips", "Esito delle schedine salvate"], ["risk", "Giocata della schedina a rischio"], ["lineup", "Formazioni ufficiali"], ["gap", "Modello lontano dalle quote"], ["daily", "Le equilibrate di oggi (ore 9)"], ["matchday", "Giorno della partita delle tue squadre (ore 8:30)"], ["move", "Quote che si muovono molto (partite seguite)"], ["week", "Com'è andata la settimana (domenica ore 21)"], ["health", "Se i dati smettono di aggiornarsi o una fonte dà errore"]]],
 };
 function notifSection() {
   const s = notifState();

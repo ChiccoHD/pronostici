@@ -2635,3 +2635,10 @@ a.as-ctx b { color: var(--go); }
 .cat-jump::-webkit-scrollbar { display: none; }
 .cat-jump a { flex: none; text-decoration: none; }
 .cat-jump .cat-pill { font-size: 12.5px; padding: 6px 10px 6px 8px; }
+.as-picks { display: grid; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.as-pick { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+.as-pick span { display: flex; flex-direction: column; min-width: 0; }
+.as-pick b { font-size: 13.5px; }
+.as-pick small { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-pick .cat-pill { max-width: 110px; }
+.as-hint { color: var(--ink-3); font-size: 11px; }

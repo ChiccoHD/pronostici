@@ -1,5 +1,7 @@
 """Classifica delle giocate più probabili, ricavata dalle schede delle partite in programma.
 Scrive public/data/migliori.json, letto dalla sezione "Migliori" dell'app."""
+import logging
+import math
 from zoneinfo import ZoneInfo
 from datetime import datetime, timezone
 
@@ -207,8 +209,35 @@ def _day(iso):
         return ""
 
 
+# «Equilibrate» (come balancedPicks in app.js): per ogni partita la giocata con il miglior rapporto probabilità/quota.
+# Scritta nell'elenco (campo bal) prima del via, così l'archivio può misurare come vanno (archive.py, Info → Archivio).
+BAL_MIN_PP, BAL_MIN_Q, BAL_GAP = 0.58, 1.15, 0.12
+BAL = {}
+
+
+def _balanced(items, sides):
+    best = {}
+    for it in items:
+        p, bk = it.get("p"), it.get("book")
+        if p is None or it.get("player") or (it.get("rot") or 0) >= 2:
+            continue
+        if bk is not None and abs(p - bk) >= BAL_GAP:
+            continue
+        pp = (p + bk) / 2 if bk is not None else p
+        q = 1 / bk if bk is not None and bk > 0.02 else 1 / max(p, 1e-6)
+        if pp < BAL_MIN_PP or q < BAL_MIN_Q:
+            continue
+        sc = pp * pp * math.log(q)
+        if it["event"] not in best or sc > best[it["event"]][0]:
+            h, a = sides.get(it["event"], ((), ()))
+            lab = it["label"]
+            side = "home" if any(n and n in lab for n in h) else "away" if any(n and n in lab for n in a) else None
+            best[it["event"]] = (sc, [lab, round(p, 3), round(q, 3), it["cat"], side])
+    return {k: v[1] for k, v in best.items()}
+
+
 def build(event_ids: list[str]) -> dict:
-    items, trend_items = [], []
+    items, trend_items, sides = [], [], {}
     for eid in event_ids:
         d = store.load(PUBLIC_DATA / "events" / f"{eid}.json")
         if not d:
@@ -218,6 +247,7 @@ def build(event_ids: list[str]) -> dict:
                 T = d[side]
                 trend_items.append({**_base(d), "team": T.get("short") or T.get("name"), "logo": T.get("logo"), "color": T.get("color"),
                                     "text": t["t"], "kind": t["k"], "score": t["s"]})
+        sides[eid] = tuple(tuple(x for x in {(d.get(s) or {}).get("short"), (d.get(s) or {}).get("name")} if x) for s in ("home", "away"))
         try:
             items += {"soccer": soccer, "nba": nba, "tennis": tennis, "f1": f1}[d["sport"]](d)
         except (KeyError, TypeError, ValueError):
@@ -242,6 +272,8 @@ def build(event_ids: list[str]) -> dict:
                 per_day[day] = per_day.get(day, 0) + 1
                 keep.add(id(x))
         out.append({"name": c, "items": [x for x in allc if id(x) in keep]})
+    BAL.clear()
+    BAL.update(_balanced(items, sides))
     # dove il modello è più ottimista dei bookmaker (l'altro lato dello stesso mercato sarebbe un doppione)
     gaps = sorted((it for it in items if it.get("edge") is not None and it["edge"] >= 0.03 and it.get("p") is not None),
                   key=lambda x: -x["edge"])[:60]
@@ -252,3 +284,12 @@ def build(event_ids: list[str]) -> dict:
 
 def write(event_ids: list[str]) -> None:
     store.save(PUBLIC_DATA / "migliori.json", build(event_ids))
+    try:     # giocata «equilibrata» di ogni partita non iniziata, nell'elenco (resta quella di prima del via)
+        idx = store.load(PUBLIC_DATA / "index.json")
+        if idx and BAL:
+            for e in idx.get("events", []):
+                if e["id"] in BAL:
+                    e["bal"] = BAL[e["id"]]
+            store.save(PUBLIC_DATA / "index.json", idx)
+    except Exception:
+        logging.exception("Giocate equilibrate non scritte nell'elenco")

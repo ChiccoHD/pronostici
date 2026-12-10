@@ -405,3 +405,15 @@ def backtest(matches: list[dict], from_date: str, is_test=None, prior: dict | No
             book = devig(m.get("oou25"))
             sou.add([po, 1 - po], 0 if m["hg"] + m["ag"] > 2.5 else 1, book)
     return {"1x2": s1x2.summary(), "ou25": sou.summary()}
+
+
+def count_lines(d: dict) -> dict:
+    """Per l'archivio: per angoli, tiri e tiri in porta la linea Over più vicina agli attesi e la sua probabilità."""
+    out = {}
+    for k in ("corners", "shots", "sot"):
+        c = d.get(k)
+        if not c or not c.get("ou"):
+            continue
+        line = min(c["ou"], key=lambda l: abs(float(l) - c["exp"][2]))
+        out[k] = [float(line), c["ou"][line]]
+    return out

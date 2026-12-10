@@ -344,6 +344,7 @@ async function infoArchive() {
         ${o25.length ? box("Over/Under 2,5", o25, " · quando è al 60% o più") : ""}${gg.length ? box("Goal/No Goal", gg, " · quando è al 60% o più") : ""}</div>
       <p class="note">Ultimi ${Math.round((Date.now() - Date.parse(rows[rows.length - 1]?.d + "Z")) / 864e5) + 1 || 0} giorni, ${rows.length} partite concluse. Le percentuali restano stime: servono tante partite perché questi numeri diventino stabili.</p>`, "", "Archivio sintesi")
     + archMarkets(rowsAll)
+    + archBalanced(rowsAll)
     + sec("Quanto mantiene le promesse", `<div class="rows">${bands.filter(b => b.n).map(b => `<div class="r"><span class="l">Diceva <b>${Math.round(b.lo * 100)}–${Math.min(100, Math.round(b.hi * 100))}%</b> <span class="faint">(${b.n} partite, in media ${pct(b.avg)})</span></span><span class="v"><b class="${b.real >= b.avg - 0.05 ? "good" : "bad"}">${pct(b.real)}</b> uscite</span></div>`).join("")}</div>
       <p class="note">Se il modello è ben tarato, la colonna a destra somiglia alla percentuale che dava.</p>`, "", "Archivio calibrazione")
     + (monthRows.length ? sec("Mese per mese", `<div class="rows">${monthRows.join("")}</div><p class="note">Quante volte è uscito l'esito più probabile secondo il modello, rispetto alla probabilità che gli dava in media.</p>`, "", "Archivio mesi") : "")
@@ -556,8 +557,47 @@ function archVsMarket(rows) {
   const [wt] = who(tot);
   return sec("Modello contro mercati nel tempo", `<div class="vm-top"><b>${wt === "pari" ? "Finora alla pari" : wt === "modello" ? "Finora sbaglia meno il modello" : "Finora sbagliano meno i mercati"}</b><span>${tot.n} partite e gare con le quote di prima del via</span></div>
     <table class="vs-table lg-trust"><tr><th>Competizione</th><th>Favorita presa<br><small>modello · mercati</small></th><th>Meglio</th></tr>
-      ${list.map(([k, o]) => { const [w, c] = who(o); return `<tr><td>${esc(k)} <span class="faint">${o.n}</span></td><td>${pct(o.hm / o.n)} · ${pct(o.hb / o.n)}</td><td class="${c}"><b>${w}</b></td></tr>`; }).join("")}</table>
-    <p class="note">«Meglio» guarda a quanta probabilità ognuno dava a quello che è successo davvero (errore medio più basso), non solo alla favorita. Dove vincono i mercati, quando sono lontani dal modello dai più peso a loro; dove vince il modello, il suo parere vale anche contro le quote. Calcio e basket: bookmaker; F1: Polymarket e Kalshi.</p>`, "", "Archivio contro mercati");
+      ${list.map(([k, o]) => { const [w, c] = who(o); return `<tr><td>${esc(k)} <span class="faint">${o.n}</span></td><td>${pct(o.hm / o.n)} · ${pct(o.hb / o.n)}</td><td class="${c}"><b>${w}</b><br><small class="faint">errore ${num(o.m / o.n, 2)} · ${num(o.b / o.n, 2)}</small></td></tr>`; }).join("")}</table>
+    <p class="note">«Meglio» non guarda solo la favorita: sotto c'è l'errore medio (modello · mercati), cioè quanto poco ciascuno credeva a quello che è successo davvero. Vince chi ha l'errore più basso; con meno di 0,02 di differenza è «pari», con meno di 10 partite «pochi dati». Per questo può capitare che il modello prenda più favorite ma i mercati risultino «meglio»: davano probabilità più giuste anche quando la favorita non usciva. Dove vincono i mercati, quando sono lontani dal modello dai più peso a loro; dove vince il modello, il suo parere vale anche contro le quote. Calcio e basket: bookmaker; F1: Polymarket e Kalshi.</p>`, "", "Archivio contro mercati");
+}
+
+/* Bilancio delle «Equilibrate» (campo bp delle righe: [etichetta, p, quota, categoria, esito]) e delle scalate del telefono */
+function archBalanced(rows) {
+  const B = rows.filter(r => Array.isArray(r.bp) && r.bp[4]);
+  let html = "";
+  if (B.length) {
+    const tot = { n: 0, w: 0, v: 0, gain: 0, gr: 0, p: 0 };
+    const byCat = new Map();
+    for (const r of B) {
+      const [, p, q, cat, res] = r.bp;
+      const g = res === "w" ? q - 1 : res === "l" ? -1 : 0, gr = res === "w" ? q * 0.95 - 1 : g;
+      for (const o of [tot, byCat.get(cat) || (byCat.set(cat, { n: 0, w: 0, v: 0, gain: 0, gr: 0, p: 0 }), byCat.get(cat))]) {
+        o.n++; o.w += res === "w"; o.v += res === "v"; o.gain += g; o.gr += gr; o.p += p;
+      }
+    }
+    const money = x => `${x >= 0 ? "+" : "−"}${num(Math.abs(x), 2)} €`;
+    const line = (k, o) => `<div class="r"><span class="l"><b>${esc(k)}</b> <span class="faint">${o.n} giocate · prese ${pct(o.w / Math.max(1, o.n - o.v))}${o.v ? ` · ${o.v} rimborsate` : ""}</span></span>
+      <span class="v"><b class="${o.gain >= 0 ? "good" : "bad"}">${money(o.gain)}</b></span></div>`;
+    const cats = [...byCat.entries()].filter(([, o]) => o.n >= 3).sort((a, b) => b[1].n - a[1].n);
+    html += sec("Equilibrate: com'è andata", `<div class="rows">${line("Tutte", tot)}${cats.map(([k, o]) => line(k, o)).join("")}</div>
+      <p class="note">Per ogni partita, la giocata con il miglior rapporto tra probabilità e quota scelta prima del via (il criterio di «⚖️ Equilibrate» in Migliori), con 1 € ciascuna alla quota dei bookmaker senza margine (o a quella equa del modello quando mancano). Con le quote vere, un po' più basse, il bilancio sarebbe circa ${money(tot.gr)}. Il modello si aspettava il ${pct(tot.p / tot.n)} di prese. Sono risultati passati: non garantiscono quelli futuri.</p>`, `${tot.n}`, "Equilibrate");
+  }
+  let L = [];
+  try { L = JSON.parse(localStorage.getItem("p_ladders") || "[]"); } catch { /* niente */ }
+  if (L.length) {
+    let spent = 0, back = 0, steps = 0, won = 0;
+    for (const x of L) {
+      spent += x.start || 0;
+      const w = (x.steps || []).filter(s => s.result === "win");
+      steps += (x.steps || []).length; won += w.length;
+      const last = [...(x.steps || [])].reverse().find(s => s.result === "win");
+      back += x.end === "lose" ? 0 : last ? last.stake * last.odds : x.start;
+    }
+    html += sec("Le tue scalate", `<div class="rows"><div class="r"><span class="l"><b>${L.length} scalate chiuse</b> <span class="faint">${won} passi vinti su ${steps}</span></span>
+      <span class="v"><b class="${back >= spent ? "good" : "bad"}">${back - spent >= 0 ? "+" : "−"}${num(Math.abs(back - spent), 2)} €</b></span></div></div>
+      <p class="note">Dalle scalate salvate su questo telefono (Schedina → Scalata): puntate iniziali contro quanto incassato.</p>`, "", "Scalate");
+  }
+  return html;
 }
 
 function archMarkets(rows) {
@@ -578,6 +618,10 @@ function archMarkets(rows) {
       add("soccer", "Doppia chance (le due più probabili)", out !== lo, 1 - P[lo]);
       if (r.o != null) add("soccer", "Under/Over 2,5", (r.o >= .5) === (r.r[0] + r.r[1] > 2.5), Math.max(r.o, 1 - r.o));
       if (r.g != null) add("soccer", "Goal/No Goal", (r.g >= .5) === (r.r[0] > 0 && r.r[1] > 0), Math.max(r.g, 1 - r.g));
+      for (const [k, nm] of [["corners", "Angoli (Over/Under)"], ["shots", "Tiri totali (Over/Under)"], ["sot", "Tiri in porta (Over/Under)"]]) {
+        const c = r.c?.[k];
+        if (c) add("soccer", nm, (c[1] >= .5) === (c[2] > c[0]), Math.max(c[1], 1 - c[1]));
+      }
     } else {
       add(r.s, "Vincente", ti === out, mx);
       if (r.t) { const tot = r.s === "tennis" ? r.tg : r.r[0] + r.r[1];

@@ -52,12 +52,14 @@ function teamSnap(ev) {
   const yellows = det.filter(d => d.yellowCard && !d.redCard).map(d => ({ m: d.clock?.displayValue || "", s: ids[d.team?.id] || "", who: d.athletesInvolved?.[0]?.displayName || "" }));
   const stat = (x, name) => { const v = (x.statistics || []).find(s => s.name === name); return v ? num(v.displayValue ?? v.value) : null; };
   const ch = stat(side.home, "wonCorners"), ca = stat(side.away, "wonCorners");
+  const pair = n => { const x = stat(side.home, n), y = stat(side.away, n); return x == null || y == null ? null : [x, y]; };
+  const stats = Object.fromEntries(["wonCorners", "totalShots", "shotsOnTarget"].map(n => [n, pair(n)]).filter(([, v]) => v));
   return {
     st: espnState(ty), nm: ty.name || "", p: st.period || 0, det: ty.shortDetail || "",
     min: parseInt(String(st.displayClock || "").replace(/[^0-9].*$/, ""), 10) || 0,
     h: num(side.home.score), a: num(side.away.score), hn: tn(side.home), an: tn(side.away),
     ls: [side.home, side.away].map(x => (x.linescores || []).map(l => num(l.value))), goals, reds, yellows,
-    corners: ch == null || ca == null ? null : [ch, ca],
+    corners: ch == null || ca == null ? null : [ch, ca], stats,
   };
 }
 
@@ -342,8 +344,8 @@ export class Push {
           const snap = snaps[l.event] || (!f ? await this.store.get("st:" + l.event) : null);
           if (!f && snap?.st === "post") f = e.sport === "tennis" ? { h: (snap.sets?.[0] || []).filter((g, i) => g > (snap.sets[1]?.[i] ?? 0)).length, a: (snap.sets?.[1] || []).filter((g, i) => g > (snap.sets[0]?.[i] ?? 0)).length, w: snap.w, games: snap.gt }
             : (e.sport === "soccer" && snap.ls?.[0]?.length > 2 && snap.ls?.[1]?.length > 2)      // calcio, supplementari: le giocate valgono sui 90'
-              ? { h: snap.ls[0][0] + snap.ls[0][1], a: snap.ls[1][0] + snap.ls[1][1], periods: [[snap.ls[0][0]], [snap.ls[1][0]]] }
-              : { h: snap.h, a: snap.a, periods: snap.ls?.[0]?.length ? [[snap.ls[0][0]], [snap.ls[1][0]]] : null };
+              ? { h: snap.ls[0][0] + snap.ls[0][1], a: snap.ls[1][0] + snap.ls[1][1], periods: [[snap.ls[0][0]], [snap.ls[1][0]]], stats: snap.stats }
+              : { h: snap.h, a: snap.a, periods: snap.ls?.[0]?.length ? [[snap.ls[0][0]], [snap.ls[1][0]]] : null, stats: snap.stats };
           if (!f) return { l, r: "open" };
           return { l, e, r: judge(l.label, f, e) ?? "unknown" };
         }));
@@ -366,8 +368,8 @@ export class Push {
     if (!items.length || (await this.store.get("daily")) === day) return { sent: 0 };
     await this.store.put("daily", day);
     const subs = [...(await this.store.list({ prefix: "sub:" })).entries()].filter(([, s]) => gen(s).daily);
-    const body = items.slice(0, 3).map(x => `${x.label} ${Math.round(x.p * 100)}% (${x.match})`).join(" · ");
-    const outbox = subs.map(([key, s]) => ({ key, s, payload: { title: "⭐ Le migliori di oggi", body, tag: `daily-${day}`, url: "#/migliori" } }));
+    const body = items.slice(0, 3).map(x => `${x.label} ${Math.round(x.p * 100)}%${x.q ? ` a ${x.q.toFixed(2).replace(".", ",")}` : ""} (${x.match})`).join(" · ");
+    const outbox = subs.map(([key, s]) => ({ key, s, payload: { title: "⚖️ Le equilibrate di oggi", body, tag: `daily-${day}`, url: "#/migliori" } }));
     return this.finish(outbox, await this.keys(), { sent: 0, errors: [] }, Date.now(), Date.now(), false);
   }
 

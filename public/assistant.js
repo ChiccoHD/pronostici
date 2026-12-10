@@ -63,6 +63,42 @@ function asGeneralCtx() {
     "PARTITE DELLE PROSSIME 36 ORE (probabilità principali):", ...evs].join("\n").slice(0, AS_MAX_CTX);
 }
 
+/* schedine salvate ancora aperte e schedina in costruzione: per domande come «com'è messa la mia schedina?» */
+function asSlipsCtx() {
+  const out = [];
+  try {
+    const open = (typeof mySlips === "function" ? mySlips() : []).filter(s => s.legs?.some(l => !l.result)).slice(-5);
+    for (const s of open) out.push(`SCHEDINA SALVATA «${s.name || "senza nome"}»${s.played ? ` (giocata, quota ${s.odds || "?"}, puntata ${s.stake || "?"} €)` : ""}: `
+      + s.legs.map(l => `${l.label} in ${l.match} (${fmtShort(l.date)} ${fmtTime(l.date, l.time_valid)}), modello ${pct(l.p)}${l.result ? `, esito: ${{ win: "presa", lose: "persa", void: "rimborsata" }[l.result] || l.result}` : ""}`).join("; "));
+    const cur = (typeof favs === "function" ? favs() : []).filter(f => new Date(f.date).getTime() > Date.now() - 3 * 3600e3);
+    if (cur.length) out.push("SCHEDINA IN COSTRUZIONE: " + cur.map(f => `${f.label} in ${f.match}, modello ${pct(f.p)}`).join("; "));
+  } catch { /* niente */ }
+  return out.join("\n");
+}
+/* giocate citate nella risposta (tra le Migliori della partita o del giorno): tasti per metterle in schedina */
+function asPicksIn(text, id) {
+  const items = (BEST?.categories || []).flatMap(c => c.items.map(it => ({ ...it, cat: c.name })))
+    .filter(it => new Date(it.date).getTime() > Date.now() && (!id || it.event === id));
+  const low = text.toLowerCase(), seen = new Set(), out = [];
+  for (const it of items.sort((a, b) => b.label.length - a.label.length)) {
+    const k = `${it.event}|${it.label}`;
+    if (seen.has(k) || !low.includes(it.label.toLowerCase())) continue;
+    if (!id && !it.match.split(" – ").some(t => low.includes(t.toLowerCase().split(" ")[0]))) continue;
+    seen.add(k);
+    out.push(it);
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+function asPickRows(text, id) {
+  const ps = asPicksIn(text, id);
+  if (!ps.length) return "";
+  return `<div class="as-picks">${ps.map(it => {
+    const key = favKey(it.label, it.p, it.book, { event: it.event, match: it.match, date: it.date, time_valid: it.time_valid, league_name: it.league_name, sport: it.sport });
+    return `<div class="as-pick">${catPill(it.cat, it.sport)}<span><b>${esc(it.label)}</b><small>${esc(it.match)} · ${pct(it.p)}</small></span>${star(key)}</div>`;
+  }).join("")}<small class="as-hint">★ = aggiungi alla schedina</small></div>`;
+}
+
 function asMd(t) {
   return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#{1,4} ?(.+)$/gm, "<b>$1</b>")
     .replace(/^\s*(?:[-*•]|\d+[.)]) (.+)$/gm, "<span class=\"as-li\">$1</span>")
@@ -76,7 +112,8 @@ async function showAssistant(id) {
   if (!location.hash.startsWith("#/assistente")) return;
   const msgs = asLoad(id);
   const title = d?.home?.name ? `${d.home.name} – ${d.away.name}` : "";
-  const sugg = AS_SUGG[d ? "event" : "general"];
+  const hasSlips = !!asSlipsCtx();
+  const sugg = [...(hasSlips && !d ? ["Com'è messa la mia schedina?"] : []), ...AS_SUGG[d ? "event" : "general"]];
   $app.innerHTML = `${backBtn(d ? "Partita" : "Indietro")}<h1 class="page-h">✨ Assistente</h1>
     ${d ? `<a class="as-ctx" href="#/e/${encodeURIComponent(id)}">Parliamo di <b>${esc(title)}</b> ›</a>` : `<p class="as-ctx">Domande sulle partite e le giocate di oggi. Per una partita precisa aprila e tocca «Chiedi».</p>`}
     <div class="as-chat" id="as-chat"></div>
@@ -85,7 +122,7 @@ async function showAssistant(id) {
     <p class="note">Risponde un modello di intelligenza artificiale gratuito (Llama, tramite Cloudflare), usando solo i dati dell'app. Può sbagliare: le percentuali restano stime e nessuna giocata è sicura. ${msgs.length ? `<button type="button" class="linkbtn" id="as-clear">Nuova conversazione</button>` : ""}</p>`;
   const chat = document.getElementById("as-chat"), input = document.getElementById("as-in");
   const paint = (pending) => {
-    chat.innerHTML = msgs.map(m => `<div class="as-m ${m.role === "user" ? "me" : "ai"}">${m.role === "user" ? esc(m.content) : asMd(m.content)}</div>`).join("")
+    chat.innerHTML = msgs.map(m => `<div class="as-m ${m.role === "user" ? "me" : "ai"}">${m.role === "user" ? esc(m.content) : asMd(m.content) + asPickRows(m.content, id)}</div>`).join("")
       + (pending ? `<div class="as-m ai wait"><i></i><i></i><i></i></div>` : "");
     document.getElementById("as-sugg").hidden = msgs.length > 0;
     chat.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
@@ -101,7 +138,7 @@ async function showAssistant(id) {
     let text;
     try {
       const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: msgs.slice(-8), context: d ? asEventCtx(d) : asGeneralCtx() }) });
+        body: JSON.stringify({ messages: msgs.slice(-8), context: (asSlipsCtx() + "\n" + (d ? asEventCtx(d) : asGeneralCtx())).slice(0, AS_MAX_CTX + 2000) }) });
       const j = await r.json().catch(() => ({}));
       text = j.text || `⚠️ ${j.error || "L'assistente non risponde ora, riprova tra poco."}`;
       if (!j.text) msgs.pop();   // la domanda non resta se non c'è risposta: si può riprovare

@@ -330,7 +330,7 @@ async function cachedJSON(path) {
 
 /* nomi delle squadre in italiano (clubs_it.json, lo stesso elenco della pipeline): aggiorna una volta
    squadre seguite, schedine, giocate e sfide salvate con i nomi vecchi */
-const NAMES_IT_V = "1";
+const NAMES_IT_V = "2";
 async function migrateNamesIt() {
   if (load("names_it", "") === NAMES_IT_V) return;
   try {

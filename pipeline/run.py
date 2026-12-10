@@ -75,7 +75,8 @@ def main():
             events = {k: v for k, v in events.items() if owner(v) != s or (started(v) and k not in new_ids)}
             for e in idx:     # se una partita viene riproposta, l'esito già trovato resta
                 old = events.get(e["id"]) or {}
-                events[e["id"]] = {**e, **({"final": old["final"]} if old.get("final") else {})}
+                events[e["id"]] = {**e, **({"final": old["final"]} if old.get("final") else {}),
+                                   **({"bal": old["bal"]} if old.get("bal") and started(e) else {})}
         reliability.update({f"{s}:{k}": v for k, v in rel.items()})
         status[s] = {**st, "aggiornato": datetime.now(timezone.utc).isoformat(timespec="minutes")}
 

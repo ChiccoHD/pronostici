@@ -390,7 +390,7 @@ def _index_entry(d):
             "main": mk["1x2"], "main_labels": ["1", "X", "2"],
             "book": (d.get("book") or {}).get("1x2"),
             "extra": {"Over 2,5": mk["ou"]["2.5"], "Goal": mk["btts"]},
-            "xg": mk["xg"]}
+            "xg": mk["xg"], **({"cnt": S.count_lines(d)} if S.count_lines(d) else {})}
 
 
 # ---------------------------------------------------------------- classifica e schede squadra

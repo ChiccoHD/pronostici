@@ -1,6 +1,12 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-10", t: "Archivio, assistente e notifiche", items: [
+    "Info → Archivio: nuovo riquadro «Equilibrate: com'è andata», che dice quante giocate equilibrate sono passate e quanto avresti guadagnato con 1 € su ciascuna, e «Le tue scalate». In «Per tipo di giocata» ci sono anche angoli, tiri e tiri in porta (si riempiono con le partite dei prossimi giorni).",
+    "Modello contro mercati: sotto «Meglio» ora c'è l'errore medio di tutti e due, così si capisce perché vince l'uno o l'altro anche quando prendono le stesse favorite.",
+    "L'assistente vede le tue schedine aperte («Com'è messa la mia schedina?») e sotto le risposte mette le giocate citate con la stellina per aggiungerle alla schedina.",
+    "La notifica delle 9 manda le prime 3 «Equilibrate» del giorno con la quota. L'esito delle giocate su angoli e tiri ora arriva anche nella notifica della schedina.",
+    "Nomi in italiano anche nelle giocate per squadra (Inter, Friburgo, Stoccarda, Amburgo, Brema, Copenaghen)." ] },
   { d: "2026-12-10", t: "Assistente e Migliori più leggibili", items: [
     "Nuovo ✨ Assistente (stellina in alto, o «Chiedi» nella scheda di una partita): fai domande in italiano sulle partite e sulle giocate del giorno. Risponde un modello di intelligenza artificiale gratuito usando solo i dati dell'app, quindi può sbagliare.",
     "In Migliori ogni tipo di giocata ha il suo colore e il suo simbolo (🏆 Esito, 🛡️ Doppia chance, 🏀 Vincente NBA, 👌 Triple…), anche nelle card. In alto c'è una fila con tutti i tipi: un tocco e salti alla sezione." ] },

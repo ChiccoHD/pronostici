@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:55+00:00",
+ "updated": "2026-12-12T15:54+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -31,10 +31,10 @@
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
     "xg_partite": 152,
     "espn": "ok",
-    "espn_tabellini": "153 partite",
-    "meteo": "8 partite",
-    "partite_in_arrivo": 19,
-    "foto_giocatori": "TheSportsDB 280, senza foto 59, Wikipedia 306, ESPN 22"
+    "espn_tabellini": "154 partite",
+    "meteo": "7 partite",
+    "partite_in_arrivo": 18,
+    "foto_giocatori": "Wikipedia 295, TheSportsDB 261, ESPN 21, senza foto 54"
    },
    "bundesliga": {
     "football-data": "ok",
@@ -73,10 +73,10 @@
     "xg": "football-data, 240 partite",
     "xg_partite": 240,
     "espn": "ok",
-    "espn_tabellini": "241 partite",
-    "meteo": "11 partite",
-    "partite_in_arrivo": 23,
-    "foto_giocatori": "Wikipedia 467, TheSportsDB 264, senza foto 46, ESPN 33"
+    "espn_tabellini": "244 partite",
+    "meteo": "8 partite",
+    "partite_in_arrivo": 20,
+    "foto_giocatori": "TheSportsDB 223, Wikipedia 418, senza foto 42, ESPN 22"
    },
    "eredivisie": {
     "football-data": "ok",
@@ -93,10 +93,10 @@
     "xg": "football-data, 126 partite",
     "xg_partite": 126,
     "espn": "ok",
-    "espn_tabellini": "128 partite",
-    "meteo": "7 partite",
-    "partite_in_arrivo": 16,
-    "foto_giocatori": "Wikipedia 214, senza foto 203, TheSportsDB 116, ESPN 21"
+    "espn_tabellini": "129 partite",
+    "meteo": "6 partite",
+    "partite_in_arrivo": 15,
+    "foto_giocatori": "TheSportsDB 110, ESPN 20, Wikipedia 203, senza foto 184"
    },
    "scozia": {
     "football-data": "ok",
@@ -186,14 +186,14 @@
    },
    "saudi": {
     "espn": "ok",
-    "storico": "ESPN, 306 partite stagione scorsa + 130 di questa",
+    "storico": "ESPN, 306 partite stagione scorsa + 131 di questa",
     "xg_partite": 0,
-    "espn_tabellini": "130 partite",
-    "meteo": "4 partite",
-    "partite_in_arrivo": 14,
-    "foto_giocatori": "Wikipedia 179, senza foto 240, TheSportsDB 61, ESPN 6"
+    "espn_tabellini": "131 partite",
+    "meteo": "3 partite",
+    "partite_in_arrivo": 13,
+    "foto_giocatori": "Wikipedia 166, senza foto 221, TheSportsDB 57, ESPN 6"
    },
-   "aggiornato": "2026-12-12T12:52+00:00"
+   "aggiornato": "2026-12-12T15:52+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -209,7 +209,7 @@
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 27,
    "partite_stagione": 356,
-   "aggiornato": "2026-12-12T12:54+00:00"
+   "aggiornato": "2026-12-12T15:54+00:00"
   },
   "tennis": {
    "atp": {
@@ -224,7 +224,7 @@
     "classifica_nel_modello": "in attesa: 2 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-12T12:54+00:00"
+   "aggiornato": "2026-12-12T15:54+00:00"
   },
   "coppe": {
    "uomini": {
@@ -360,7 +360,7 @@
     "espn_uefa.wchampions": "174 giocate, 11 giorni controllati",
     "partite_storico": 174
    },
-   "aggiornato": "2026-12-12T12:53+00:00"
+   "aggiornato": "2026-12-12T15:53+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -397,18 +397,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-12T12:54+00:00"
+   "aggiornato": "2026-12-12T15:54+00:00"
   },
   "risultati": {
-   "esiti": "1 nuovi esiti, 1 calendari letti",
-   "aggiornato": "2026-12-12T12:55+00:00"
+   "esiti": "8 nuovi esiti, 6 calendari letti",
+   "aggiornato": "2026-12-12T15:54+00:00"
   },
   "archivio": {
-   "partite": 1243,
-   "nuove": 1
+   "partite": 1251,
+   "nuove": 8
   },
   "taratura": {
-   "soccer": "x0.98 su 861 partite",
+   "soccer": "x0.98 su 869 partite",
    "nba": "x1.16 su 196 partite",
    "tennis": "x1.03 su 184 partite",
    "partite_ritoccate": 29,
@@ -418,7 +418,7 @@
     "nba_total": "a +0.02, b 0.76",
     "tennis_games": "a -0.32, b 0.77"
    },
-   "giocate_si_no_ritoccate": 326
+   "giocate_si_no_ritoccate": 298
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -433,13 +433,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-12T12:55+00:00"
+   "aggiornato": "2026-12-12T15:54+00:00"
   },
-  "quote_in_movimento": 4,
+  "quote_in_movimento": 6,
   "turnover": {
    "ok": true,
    "partite": 18,
-   "richieste": 0
+   "richieste": 15
   },
   "controllo": {
    "ok": true,

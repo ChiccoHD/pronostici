@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:37+00:00",
+ "updated": "2026-12-17T06:27+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -64,7 +64,7 @@
     "espn_tabellini": "170 partite",
     "meteo": "10 partite",
     "partite_in_arrivo": 20,
-    "foto_giocatori": "senza foto 369, ESPN 10, TheSportsDB 160, Wikipedia 165, da controllare 4"
+    "foto_giocatori": "senza foto 373, ESPN 10, TheSportsDB 160, Wikipedia 165"
    },
    "championship": {
     "football-data": "ok",
@@ -74,7 +74,7 @@
     "espn_tabellini": "252 partite",
     "meteo": "12 partite",
     "partite_in_arrivo": 24,
-    "foto_giocatori": "TheSportsDB 262, Wikipedia 494, ESPN 36, senza foto 36, da controllare 14"
+    "foto_giocatori": "TheSportsDB 262, Wikipedia 494, ESPN 36, senza foto 46, da controllare 4"
    },
    "eredivisie": {
     "football-data": "ok",
@@ -183,23 +183,23 @@
     "partite_in_arrivo": 6,
     "foto_giocatori": "senza foto 101, Wikipedia 78, TheSportsDB 25, ESPN 2"
    },
-   "aggiornato": "2026-12-17T02:34+00:00"
+   "aggiornato": "2026-12-17T06:24+00:00"
   },
   "nba": {
    "espn": "ok",
-   "tabellini": "387 partite",
+   "tabellini": "396 partite",
    "incrocio_espn": {
-    "n": 233,
+    "n": 242,
     "weight": 0.8,
-    "logloss_model": 0.6614,
-    "logloss_espn": 0.6482,
-    "logloss_mix": 0.6476
+    "logloss_model": 0.6538,
+    "logloss_espn": 0.6413,
+    "logloss_mix": 0.6407
    },
-   "taratura_giocatori": "a +0.00, b 0.85 su 22250 giocate",
+   "taratura_giocatori": "a +0.00, b 0.85 su 23046 giocate",
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
-   "partite_in_arrivo": 38,
-   "partite_stagione": 387,
-   "aggiornato": "2026-12-17T02:37+00:00"
+   "partite_in_arrivo": 29,
+   "partite_stagione": 396,
+   "aggiornato": "2026-12-17T06:27+00:00"
   },
   "tennis": {
    "atp": {
@@ -214,7 +214,7 @@
     "classifica_nel_modello": "in attesa: 3 settimane di classifiche su 8",
     "espn": "7 incontri in programma"
    },
-   "aggiornato": "2026-12-17T02:37+00:00"
+   "aggiornato": "2026-12-17T06:27+00:00"
   },
   "coppe": {
    "uomini": {
@@ -344,7 +344,7 @@
     "espn_uefa.wchampions": "183 giocate, 12 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-17T02:36+00:00"
+   "aggiornato": "2026-12-17T06:26+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -380,19 +380,19 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-17T02:36+00:00"
+   "aggiornato": "2026-12-17T06:26+00:00"
   },
   "risultati": {
-   "esiti": "4 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2026-12-17T02:37+00:00"
+   "esiti": "9 nuovi esiti, 2 calendari letti",
+   "aggiornato": "2026-12-17T06:27+00:00"
   },
   "archivio": {
-   "partite": 1450,
-   "nuove": 4
+   "partite": 1459,
+   "nuove": 9
   },
   "taratura": {
    "soccer": "x0.95 su 1012 partite",
-   "nba": "x1.17 su 227 partite",
+   "nba": "x1.18 su 236 partite",
    "tennis": "x1.10 su 209 partite",
    "partite_ritoccate": 238,
    "giocate_si_no": {
@@ -416,13 +416,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-17T02:37+00:00"
+   "aggiornato": "2026-12-17T06:27+00:00"
   },
-  "quote_in_movimento": 3,
+  "quote_in_movimento": 2,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 6
+   "richieste": 26
   },
   "controllo": {
    "ok": true,

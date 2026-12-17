@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:24+00:00",
+ "updated": "2026-12-17T22:38+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -183,7 +183,7 @@
     "partite_in_arrivo": 4,
     "foto_giocatori": "Wikipedia 51, senza foto 66, TheSportsDB 16, ESPN 1"
    },
-   "aggiornato": "2026-12-17T22:21+00:00"
+   "aggiornato": "2026-12-17T22:35+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -199,7 +199,7 @@
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 29,
    "partite_stagione": 396,
-   "aggiornato": "2026-12-17T22:24+00:00"
+   "aggiornato": "2026-12-17T22:38+00:00"
   },
   "tennis": {
    "atp": {
@@ -214,7 +214,7 @@
     "classifica_nel_modello": "in attesa: 3 settimane di classifiche su 8",
     "espn": "4 incontri in programma"
    },
-   "aggiornato": "2026-12-17T22:24+00:00"
+   "aggiornato": "2026-12-17T22:38+00:00"
   },
   "coppe": {
    "uomini": {
@@ -338,7 +338,7 @@
     "espn_uefa.wchampions": "183 giocate, 12 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-17T22:23+00:00"
+   "aggiornato": "2026-12-17T22:37+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -374,15 +374,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-17T22:23+00:00"
+   "aggiornato": "2026-12-17T22:37+00:00"
   },
   "risultati": {
-   "esiti": "21 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2026-12-17T22:24+00:00"
+   "esiti": "0 nuovi esiti, 0 calendari letti",
+   "aggiornato": "2026-12-17T22:38+00:00"
   },
   "archivio": {
    "partite": 1488,
-   "nuove": 21
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.95 su 1035 partite",
@@ -410,13 +410,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-17T22:24+00:00"
+   "aggiornato": "2026-12-17T22:38+00:00"
   },
   "quote_in_movimento": 5,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 3
+   "richieste": 6
   },
   "controllo": {
    "ok": true,

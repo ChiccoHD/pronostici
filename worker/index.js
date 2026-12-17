@@ -60,7 +60,7 @@ async function notifiche(env) {
   if (part("hour") === "08" && part("minute") === "30") {
     const day = `${part("year")}-${part("month")}-${part("day")}`;
     const today = (idx.events || []).filter(e => !e.final && e.sport !== "f1" && new Date(e.date).toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }) === day && new Date(e.date) > new Date())
-      .map(e => ({ id: e.id, date: e.date, home: e.home, away: e.away, main: e.main, league_name: e.league_name }));
+      .map(e => ({ id: e.id, date: e.date, home: e.home, away: e.away, main: e.main, league: e.league, league_name: e.league_name }));
     await pushObject(env).fetch("https://push/api/push/matchday", { method: "POST", body: JSON.stringify({ events: today, day }) });
   }
   // domenica alle 21: riepilogo della settimana del modello dall'archivio (ultimi 7 giorni)

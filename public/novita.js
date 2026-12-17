@@ -1,6 +1,8 @@
 "use strict";
 /* Novità dell'app, dalla più recente. Ogni nuova funzione va aggiunta qui in cima, con data (AAAA-MM-GG) e testo breve. */
 const NOVITA = [
+  { d: "2026-12-18", t: "Correzione", items: [
+    "Il promemoria delle 8:30 «Oggi gioca la tua squadra» non conta più le partite della squadra femminile con lo stesso nome (es. Inter femminile in Champions femminile)." ] },
   { d: "2026-12-10", t: "Archivio, assistente e notifiche", items: [
     "Info → Archivio: nuovo riquadro «Equilibrate: com'è andata», che dice quante giocate equilibrate sono passate e quanto avresti guadagnato con 1 € su ciascuna, e «Le tue scalate». In «Per tipo di giocata» ci sono anche angoli, tiri e tiri in porta (si riempiono con le partite dei prossimi giorni).",
     "Modello contro mercati: sotto «Meglio» ora c'è l'errore medio di tutti e due, così si capisce perché vince l'uno o l'altro anche quando prendono le stesse favorite.",

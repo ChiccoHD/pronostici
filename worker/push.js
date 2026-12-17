@@ -22,6 +22,10 @@ const gen = s => ({ ...DEFAULT_PREFS.general, ...(s.prefs?.general || {}) });
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const num = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
 const norm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/* partita di una squadra seguita (per nome): le squadre femminili hanno lo stesso nome ma sono un'altra squadra
+   (es. Inter e Inter femminile), quindi le competizioni femminili non contano (come WOMEN_LEAGUES in teams.js) */
+const WOMEN_LEAGUES = new Set(["champions-femminile"]);
+const teamGame = (teams, e) => !WOMEN_LEAGUES.has(e.league) && (teams.has(norm(e.home)) || teams.has(norm(e.away)));
 async function hashId(s) {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
   return [...d.slice(0, 12)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -411,7 +415,7 @@ export class Push {
       if (!gen(s).matchday) continue;
       const teams = new Set(s.mine?.teams || []);
       if (!teams.size) continue;
-      const mine = events.filter(e => teams.has(norm(e.home)) || teams.has(norm(e.away))).sort((a, b) => a.date.localeCompare(b.date));
+      const mine = events.filter(e => teamGame(teams, e)).sort((a, b) => a.date.localeCompare(b.date));
       if (!mine.length) continue;
       const body = mine.slice(0, 3).map(e => `${e.home} – ${e.away} alle ${hhmm(e.date)}${sign(e)}`).join("\n");
       outbox.push({ key, s, payload: { title: mine.length === 1 ? "📅 Oggi gioca la tua squadra" : `📅 Oggi giocano ${mine.length} delle tue squadre`, body,
@@ -493,7 +497,7 @@ export class Push {
       for (const e of live) {
         const p = (s.prefs || DEFAULT_PREFS)[e.sport];
         if (!p?.on) continue;
-        if (p.mode === "all" || mine.has(e.id) || (e.league !== "champions-femminile" && (teams.has(norm(e.home)) || teams.has(norm(e.away))))) {
+        if (p.mode === "all" || mine.has(e.id) || teamGame(teams, e)) {
           if (!followers.has(e.id)) followers.set(e.id, []);
           followers.get(e.id).push(key);
         }

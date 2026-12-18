@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:01+00:00",
+ "updated": "2026-12-18T18:55+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -183,7 +183,7 @@
     "partite_in_arrivo": 2,
     "foto_giocatori": "senza foto 26, Wikipedia 29, TheSportsDB 10, ESPN 1"
    },
-   "aggiornato": "2026-12-18T17:58+00:00"
+   "aggiornato": "2026-12-18T18:52+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -196,10 +196,10 @@
     "logloss_mix": 0.6399
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22424 giocate",
-   "quote_giocatori": "3 partite chieste, restano 415 crediti",
+   "quote_giocatori": "3 partite chieste, restano 412 crediti",
    "partite_in_arrivo": 36,
    "partite_stagione": 399,
-   "aggiornato": "2026-12-18T18:00+00:00"
+   "aggiornato": "2026-12-18T18:54+00:00"
   },
   "tennis": {
    "atp": {
@@ -209,12 +209,12 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12533 incontri (+1)",
+    "storico": "12533 incontri (+0)",
     "classifica": "150 giocatori in classifica",
     "classifica_nel_modello": "in attesa: 3 settimane di classifiche su 8",
     "espn": "2 incontri in programma"
    },
-   "aggiornato": "2026-12-18T18:01+00:00"
+   "aggiornato": "2026-12-18T18:54+00:00"
   },
   "coppe": {
    "uomini": {
@@ -226,11 +226,11 @@
     "espn_eng.league_cup": "52 giocate, 25 giorni controllati",
     "espn_esp.copa_del_rey": "99 giocate, 25 giorni controllati",
     "espn_ger.dfb_pokal": "26 giocate, 25 giorni controllati",
-    "espn_fra.coupe_de_france": "48 giocate, 25 giorni controllati",
+    "espn_fra.coupe_de_france": "49 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "22853 di campionato, 986 di coppa",
+    "partite_modello": "22853 di campionato, 987 di coppa",
     "nazioni_squadre": "32 su 39 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
@@ -291,7 +291,7 @@
      "US Marsiglia Endoume – Bourg-Peronnas",
      "Lens – Reipertswiller"
     ],
-    "in_arrivo_coppa-francia": 4,
+    "in_arrivo_coppa-francia": 3,
     "squadre_senza_campionato": [
      "Ararat-Armenia",
      "Borac Banja Luka",
@@ -338,7 +338,7 @@
     "espn_uefa.wchampions": "183 giocate, 12 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-18T17:59+00:00"
+   "aggiornato": "2026-12-18T18:53+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -374,28 +374,28 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-18T18:00+00:00"
+   "aggiornato": "2026-12-18T18:54+00:00"
   },
   "risultati": {
-   "esiti": "2 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2026-12-18T18:01+00:00"
+   "esiti": "3 nuovi esiti, 2 calendari letti",
+   "aggiornato": "2026-12-18T18:55+00:00"
   },
   "archivio": {
-   "partite": 1498,
-   "nuove": 2
+   "partite": 1501,
+   "nuove": 3
   },
   "taratura": {
-   "soccer": "x0.95 su 1038 partite",
+   "soccer": "x0.95 su 1041 partite",
    "nba": "x1.18 su 239 partite",
    "tennis": "x1.07 su 219 partite",
    "partite_ritoccate": 214,
    "giocate_si_no": {
-    "soccer_ou": "la correzione non migliora le partite più recenti: non applicata",
+    "soccer_ou": "a +0.12, b 0.88",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "a +0.07, b 0.73",
     "tennis_games": "a -0.38, b 0.75"
    },
-   "giocate_si_no_ritoccate": 38
+   "giocate_si_no_ritoccate": 214
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -410,13 +410,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-18T18:01+00:00"
+   "aggiornato": "2026-12-18T18:55+00:00"
   },
   "quote_in_movimento": 8,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 3
+   "richieste": 11
   },
   "controllo": {
    "ok": true,

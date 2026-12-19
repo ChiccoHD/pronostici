@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:49+00:00",
+ "updated": "2026-12-19T22:23+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -31,10 +31,10 @@
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
     "xg_partite": 162,
     "espn": "ok",
-    "espn_tabellini": "165 partite",
-    "meteo": "6 partite",
-    "partite_in_arrivo": 7,
-    "foto_giocatori": "Wikipedia 119, TheSportsDB 106, ESPN 7, senza foto 16"
+    "espn_tabellini": "166 partite",
+    "meteo": "5 partite",
+    "partite_in_arrivo": 6,
+    "foto_giocatori": "TheSportsDB 100, ESPN 7, Wikipedia 89, senza foto 16"
    },
    "bundesliga": {
     "football-data": "ok",
@@ -80,10 +80,10 @@
     "xg": "football-data, 142 partite",
     "xg_partite": 142,
     "espn": "ok",
-    "espn_tabellini": "145 partite",
-    "meteo": "6 partite",
-    "partite_in_arrivo": 6,
-    "foto_giocatori": "ESPN 167, Wikipedia 21, TheSportsDB 13, senza foto 3"
+    "espn_tabellini": "146 partite",
+    "meteo": "5 partite",
+    "partite_in_arrivo": 5,
+    "foto_giocatori": "ESPN 138, Wikipedia 19, TheSportsDB 11, senza foto 3"
    },
    "super-lig": {
     "football-data": "ok",
@@ -178,7 +178,7 @@
     "partite_in_arrivo": 2,
     "foto_giocatori": "senza foto 26, Wikipedia 29, TheSportsDB 10, ESPN 1"
    },
-   "aggiornato": "2026-12-19T21:46+00:00"
+   "aggiornato": "2026-12-19T22:21+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -191,10 +191,10 @@
     "logloss_mix": 0.6479
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22774 giocate",
-   "quote_giocatori": "1 partite chieste, restano 402 crediti",
+   "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 27,
    "partite_stagione": 411,
-   "aggiornato": "2026-12-19T21:49+00:00"
+   "aggiornato": "2026-12-19T22:23+00:00"
   },
   "tennis": {
    "atp": {
@@ -209,7 +209,7 @@
     "classifica_nel_modello": "in attesa: 3 settimane di classifiche su 8",
     "espn": "1 incontri in programma"
    },
-   "aggiornato": "2026-12-19T21:49+00:00"
+   "aggiornato": "2026-12-19T22:23+00:00"
   },
   "coppe": {
    "uomini": {
@@ -221,7 +221,7 @@
     "espn_eng.league_cup": "52 giocate, 25 giorni controllati",
     "espn_esp.copa_del_rey": "99 giocate, 25 giorni controllati",
     "espn_ger.dfb_pokal": "26 giocate, 25 giorni controllati",
-    "espn_fra.coupe_de_france": "68 giocate, 25 giorni controllati",
+    "espn_fra.coupe_de_france": "69 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
@@ -257,7 +257,6 @@
     "in_arrivo_copa-del-rey": 0,
     "in_arrivo_coppa-germania": 0,
     "senza_storico_coppa-francia": [
-     "Saint-Pierre Milizac – Paris Saint-Germain",
      "Castanet – Marsiglia",
      "Sablé FC – Rennes",
      "Valenciennes – Lille",
@@ -315,7 +314,7 @@
     "espn_uefa.wchampions": "183 giocate, 11 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-19T21:48+00:00"
+   "aggiornato": "2026-12-19T22:22+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -351,18 +350,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-19T21:48+00:00"
+   "aggiornato": "2026-12-19T22:23+00:00"
   },
   "risultati": {
-   "esiti": "7 nuovi esiti, 6 calendari letti",
-   "aggiornato": "2026-12-19T21:49+00:00"
+   "esiti": "2 nuovi esiti, 3 calendari letti",
+   "aggiornato": "2026-12-19T22:23+00:00"
   },
   "archivio": {
-   "partite": 1585,
-   "nuove": 7
+   "partite": 1587,
+   "nuove": 2
   },
   "taratura": {
-   "soccer": "x0.95 su 1111 partite",
+   "soccer": "x0.95 su 1113 partite",
    "nba": "x1.18 su 251 partite",
    "tennis": "x1.06 su 221 partite",
    "partite_ritoccate": 150,
@@ -387,7 +386,7 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-19T21:49+00:00"
+   "aggiornato": "2026-12-19T22:23+00:00"
   },
   "quote_in_movimento": 3,
   "turnover": {

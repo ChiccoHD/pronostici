@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:32+00:00",
+ "updated": "2026-12-20T15:53+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -178,7 +178,7 @@
     "partite_in_arrivo": 2,
     "foto_giocatori": "senza foto 26, Wikipedia 29, TheSportsDB 10, ESPN 1"
    },
-   "aggiornato": "2026-12-20T15:29+00:00"
+   "aggiornato": "2026-12-20T15:50+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -191,10 +191,10 @@
     "logloss_mix": 0.6468
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22638 giocate",
-   "quote_giocatori": "3 partite chieste, restano 397 crediti",
+   "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 38,
    "partite_stagione": 415,
-   "aggiornato": "2026-12-20T15:32+00:00"
+   "aggiornato": "2026-12-20T15:53+00:00"
   },
   "tennis": {
    "atp": {
@@ -209,7 +209,7 @@
     "classifica_nel_modello": "in attesa: 3 settimane di classifiche su 8",
     "espn": "1 incontri in programma"
    },
-   "aggiornato": "2026-12-20T15:32+00:00"
+   "aggiornato": "2026-12-20T15:53+00:00"
   },
   "coppe": {
    "uomini": {
@@ -221,11 +221,11 @@
     "espn_eng.league_cup": "52 giocate, 25 giorni controllati",
     "espn_esp.copa_del_rey": "99 giocate, 25 giorni controllati",
     "espn_ger.dfb_pokal": "26 giocate, 25 giorni controllati",
-    "espn_fra.coupe_de_france": "69 giocate, 25 giorni controllati",
+    "espn_fra.coupe_de_france": "74 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "22853 di campionato, 988 di coppa",
+    "partite_modello": "22853 di campionato, 990 di coppa",
     "nazioni_squadre": "32 su 39 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
@@ -257,9 +257,6 @@
     "in_arrivo_copa-del-rey": 0,
     "in_arrivo_coppa-germania": 0,
     "senza_storico_coppa-francia": [
-     "Castanet – Marsiglia",
-     "Sablé FC – Rennes",
-     "Valenciennes – Lille",
      "Bressuire – Anglet Genets",
      "FC Fleury 91 – Concarneau",
      "Pays de Saint-Omer – Racing Besancon",
@@ -267,7 +264,7 @@
      "US Marsiglia Endoume – Bourg-Peronnas",
      "Lens – Reipertswiller"
     ],
-    "in_arrivo_coppa-francia": 2,
+    "in_arrivo_coppa-francia": 0,
     "squadre_senza_campionato": [
      "Ararat-Armenia",
      "Borac Banja Luka",
@@ -314,7 +311,7 @@
     "espn_uefa.wchampions": "183 giocate, 10 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-20T15:31+00:00"
+   "aggiornato": "2026-12-20T15:52+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -350,28 +347,28 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-20T15:31+00:00"
+   "aggiornato": "2026-12-20T15:52+00:00"
   },
   "risultati": {
-   "esiti": "8 nuovi esiti, 6 calendari letti",
-   "aggiornato": "2026-12-20T15:32+00:00"
+   "esiti": "4 nuovi esiti, 4 calendari letti",
+   "aggiornato": "2026-12-20T15:53+00:00"
   },
   "archivio": {
-   "partite": 1602,
-   "nuove": 8
+   "partite": 1606,
+   "nuove": 4
   },
   "taratura": {
-   "soccer": "x0.94 su 1124 partite",
+   "soccer": "x0.95 su 1128 partite",
    "nba": "x1.18 su 255 partite",
    "tennis": "x1.06 su 221 partite",
-   "partite_ritoccate": 152,
+   "partite_ritoccate": 151,
    "giocate_si_no": {
-    "soccer_ou": "la correzione non migliora le partite più recenti: non applicata",
+    "soccer_ou": "a +0.12, b 0.88",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "a +0.07, b 0.72",
     "tennis_games": "a -0.38, b 0.74"
    },
-   "giocate_si_no_ritoccate": 38
+   "giocate_si_no_ritoccate": 151
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -386,13 +383,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-20T15:32+00:00"
+   "aggiornato": "2026-12-20T15:53+00:00"
   },
-  "quote_in_movimento": 3,
+  "quote_in_movimento": 2,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 2
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

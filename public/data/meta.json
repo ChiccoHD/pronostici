@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:35+00:00",
+ "updated": "2026-12-20T18:53+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -20,10 +20,10 @@
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
     "xg_partite": 150,
     "espn": "ok",
-    "espn_tabellini": "158 partite",
-    "meteo": "2 partite",
-    "partite_in_arrivo": 22,
-    "foto_giocatori": "Wikipedia 616, ESPN 52, TheSportsDB 73, senza foto 25"
+    "espn_tabellini": "159 partite",
+    "meteo": "1 partite",
+    "partite_in_arrivo": 21,
+    "foto_giocatori": "ESPN 47, Wikipedia 583, TheSportsDB 75, senza foto 25"
    },
    "la-liga": {
     "football-data": "ok",
@@ -42,10 +42,10 @@
     "understat": "non raggiungibile: xG della stagione da football-data, stagione scorsa solo gol",
     "xg_partite": 117,
     "espn": "ok",
-    "espn_tabellini": "124 partite",
-    "meteo": "2 partite",
-    "partite_in_arrivo": 2,
-    "foto_giocatori": "Wikipedia 35, TheSportsDB 25, ESPN 5, senza foto 3"
+    "espn_tabellini": "125 partite",
+    "meteo": "1 partite",
+    "partite_in_arrivo": 1,
+    "foto_giocatori": "Wikipedia 13, TheSportsDB 13, ESPN 4, senza foto 2"
    },
    "ligue-1": {
     "football-data": "ok",
@@ -61,10 +61,9 @@
     "xg": "football-data, 170 partite",
     "xg_partite": 170,
     "espn": "ok",
-    "espn_tabellini": "179 partite",
-    "meteo": "1 partite",
-    "partite_in_arrivo": 11,
-    "foto_giocatori": "TheSportsDB 97, Wikipedia 95, senza foto 186, ESPN 5"
+    "espn_tabellini": "180 partite",
+    "partite_in_arrivo": 10,
+    "foto_giocatori": "Wikipedia 84, senza foto 182, TheSportsDB 79, ESPN 5"
    },
    "championship": {
     "football-data": "ok",
@@ -80,20 +79,20 @@
     "xg": "football-data, 142 partite",
     "xg_partite": 142,
     "espn": "ok",
-    "espn_tabellini": "149 partite",
-    "meteo": "2 partite",
-    "partite_in_arrivo": 2,
-    "foto_giocatori": "ESPN 54, TheSportsDB 5, Wikipedia 9, senza foto 1"
+    "espn_tabellini": "150 partite",
+    "meteo": "1 partite",
+    "partite_in_arrivo": 1,
+    "foto_giocatori": "ESPN 29, TheSportsDB 2, Wikipedia 3, senza foto 1"
    },
    "super-lig": {
     "football-data": "ok",
     "xg": "football-data, 135 partite",
     "xg_partite": 135,
     "espn": "ok",
-    "espn_tabellini": "142 partite",
-    "meteo": "2 partite",
-    "partite_in_arrivo": 2,
-    "foto_giocatori": "TheSportsDB 12, Wikipedia 30, ESPN 6, senza foto 19"
+    "espn_tabellini": "143 partite",
+    "meteo": "1 partite",
+    "partite_in_arrivo": 1,
+    "foto_giocatori": "Wikipedia 12, senza foto 11, TheSportsDB 8, ESPN 1"
    },
    "scozia": {
     "football-data": "ok",
@@ -177,7 +176,7 @@
     "partite_in_arrivo": 2,
     "foto_giocatori": "senza foto 26, Wikipedia 29, TheSportsDB 10, ESPN 1"
    },
-   "aggiornato": "2026-12-20T17:32+00:00"
+   "aggiornato": "2026-12-20T18:50+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -190,10 +189,10 @@
     "logloss_mix": 0.6468
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22638 giocate",
-   "quote_giocatori": "2 partite chieste, restano 395 crediti",
+   "quote_giocatori": "2 partite chieste, restano 393 crediti",
    "partite_in_arrivo": 38,
    "partite_stagione": 415,
-   "aggiornato": "2026-12-20T17:35+00:00"
+   "aggiornato": "2026-12-20T18:53+00:00"
   },
   "tennis": {
    "atp": {
@@ -203,12 +202,12 @@
     "espn": "0 incontri in programma"
    },
    "wta": {
-    "storico": "12500 incontri (+1)",
+    "storico": "12500 incontri (+0)",
     "classifica": "150 giocatori in classifica",
     "classifica_nel_modello": "in attesa: 3 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-20T17:35+00:00"
+   "aggiornato": "2026-12-20T18:53+00:00"
   },
   "coppe": {
    "uomini": {
@@ -220,7 +219,7 @@
     "espn_eng.league_cup": "52 giocate, 25 giorni controllati",
     "espn_esp.copa_del_rey": "99 giocate, 25 giorni controllati",
     "espn_ger.dfb_pokal": "26 giocate, 25 giorni controllati",
-    "espn_fra.coupe_de_france": "74 giocate, 25 giorni controllati",
+    "espn_fra.coupe_de_france": "79 giocate, 25 giorni controllati",
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
@@ -256,11 +255,6 @@
     "in_arrivo_copa-del-rey": 0,
     "in_arrivo_coppa-germania": 0,
     "senza_storico_coppa-francia": [
-     "Bressuire – Anglet Genets",
-     "FC Fleury 91 – Concarneau",
-     "Pays de Saint-Omer – Racing Besancon",
-     "Riviera – Monaco",
-     "US Marsiglia Endoume – Bourg-Peronnas",
      "Lens – Reipertswiller"
     ],
     "in_arrivo_coppa-francia": 0,
@@ -310,7 +304,7 @@
     "espn_uefa.wchampions": "183 giocate, 10 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-20T17:34+00:00"
+   "aggiornato": "2026-12-20T18:52+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -346,28 +340,28 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-20T17:34+00:00"
+   "aggiornato": "2026-12-20T18:52+00:00"
   },
   "risultati": {
-   "esiti": "10 nuovi esiti, 9 calendari letti",
-   "aggiornato": "2026-12-20T17:35+00:00"
+   "esiti": "6 nuovi esiti, 6 calendari letti",
+   "aggiornato": "2026-12-20T18:53+00:00"
   },
   "archivio": {
-   "partite": 1616,
-   "nuove": 10
+   "partite": 1622,
+   "nuove": 6
   },
   "taratura": {
-   "soccer": "x0.95 su 1137 partite",
+   "soccer": "x0.95 su 1143 partite",
    "nba": "x1.18 su 255 partite",
    "tennis": "x1.05 su 222 partite",
-   "partite_ritoccate": 143,
+   "partite_ritoccate": 140,
    "giocate_si_no": {
     "soccer_ou": "a +0.12, b 0.88",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "a +0.07, b 0.72",
     "tennis_games": "a -0.38, b 0.74"
    },
-   "giocate_si_no_ritoccate": 143
+   "giocate_si_no_ritoccate": 140
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -382,9 +376,9 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-20T17:35+00:00"
+   "aggiornato": "2026-12-20T18:53+00:00"
   },
-  "quote_in_movimento": 2,
+  "quote_in_movimento": 3,
   "turnover": {
    "ok": true,
    "partite": 0,

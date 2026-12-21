@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:46+00:00",
+ "updated": "2026-12-21T15:53+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -168,7 +168,7 @@
     "partite_in_arrivo": 5,
     "foto_giocatori": "senza foto 83, Wikipedia 57, TheSportsDB 21, ESPN 4"
    },
-   "aggiornato": "2026-12-21T15:44+00:00"
+   "aggiornato": "2026-12-21T15:50+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -184,7 +184,7 @@
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 31,
    "partite_stagione": 425,
-   "aggiornato": "2026-12-21T15:46+00:00"
+   "aggiornato": "2026-12-21T15:52+00:00"
   },
   "tennis": {
    "atp": {
@@ -199,7 +199,7 @@
     "classifica_nel_modello": "in attesa: 4 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-21T15:46+00:00"
+   "aggiornato": "2026-12-21T15:52+00:00"
   },
   "coppe": {
    "uomini": {
@@ -293,7 +293,7 @@
     "espn_uefa.wchampions": "183 giocate, 9 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-21T15:45+00:00"
+   "aggiornato": "2026-12-21T15:51+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -329,11 +329,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-21T15:46+00:00"
+   "aggiornato": "2026-12-21T15:52+00:00"
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-21T15:46+00:00"
+   "aggiornato": "2026-12-21T15:53+00:00"
   },
   "archivio": {
    "partite": 1643,
@@ -365,7 +365,7 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-21T15:46+00:00"
+   "aggiornato": "2026-12-21T15:53+00:00"
   },
   "quote_in_movimento": 0,
   "turnover": {

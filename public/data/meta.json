@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:23+00:00",
+ "updated": "2026-12-21T22:50+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -106,10 +106,10 @@
     "xg": "football-data, 125 partite",
     "xg_partite": 125,
     "espn": "ok",
-    "espn_tabellini": "131 partite",
-    "meteo": "3 partite",
-    "partite_in_arrivo": 10,
-    "foto_giocatori": "TheSportsDB 79, senza foto 158, Wikipedia 105, ESPN 6"
+    "espn_tabellini": "132 partite",
+    "meteo": "2 partite",
+    "partite_in_arrivo": 9,
+    "foto_giocatori": "TheSportsDB 74, Wikipedia 89, senza foto 148, ESPN 5"
    },
    "j1": {
     "football-data": "ok",
@@ -162,7 +162,7 @@
     "partite_in_arrivo": 3,
     "foto_giocatori": "Wikipedia 27, ESPN 3, TheSportsDB 11, senza foto 58"
    },
-   "aggiornato": "2026-12-21T22:20+00:00"
+   "aggiornato": "2026-12-21T22:47+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -178,7 +178,7 @@
    "quote_giocatori": "0 partite chieste, restano 382 crediti",
    "partite_in_arrivo": 31,
    "partite_stagione": 425,
-   "aggiornato": "2026-12-21T22:23+00:00"
+   "aggiornato": "2026-12-21T22:50+00:00"
   },
   "tennis": {
    "atp": {
@@ -193,7 +193,7 @@
     "classifica_nel_modello": "in attesa: 4 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-21T22:23+00:00"
+   "aggiornato": "2026-12-21T22:50+00:00"
   },
   "coppe": {
    "uomini": {
@@ -209,7 +209,7 @@
     "abbinamenti_scartati": [
      "Inter D'Escaldes ≠ Inter"
     ],
-    "partite_modello": "22853 di campionato, 990 di coppa",
+    "partite_modello": "22866 di campionato, 990 di coppa",
     "nazioni_squadre": "32 su 39 (0 richieste)",
     "livello_senza_campionato": {
      "scope": "all",
@@ -287,7 +287,7 @@
     "espn_uefa.wchampions": "183 giocate, 9 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-21T22:22+00:00"
+   "aggiornato": "2026-12-21T22:49+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -323,18 +323,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-21T22:22+00:00"
+   "aggiornato": "2026-12-21T22:49+00:00"
   },
   "risultati": {
-   "esiti": "2 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2026-12-21T22:23+00:00"
+   "esiti": "1 nuovi esiti, 1 calendari letti",
+   "aggiornato": "2026-12-21T22:50+00:00"
   },
   "archivio": {
-   "partite": 1649,
-   "nuove": 2
+   "partite": 1650,
+   "nuove": 1
   },
   "taratura": {
-   "soccer": "x0.94 su 1160 partite",
+   "soccer": "x0.94 su 1161 partite",
    "nba": "x1.19 su 265 partite",
    "tennis": "x1.05 su 222 partite",
    "partite_ritoccate": 125,
@@ -359,9 +359,9 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-21T22:23+00:00"
+   "aggiornato": "2026-12-21T22:50+00:00"
   },
-  "quote_in_movimento": 2,
+  "quote_in_movimento": 1,
   "turnover": {
    "ok": true,
    "partite": 0,

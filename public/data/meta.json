@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:53+00:00",
+ "updated": "2026-12-22T19:44+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -168,7 +168,7 @@
     "partite_in_arrivo": 6,
     "foto_giocatori": "Wikipedia 70, ESPN 3, TheSportsDB 30, senza foto 101"
    },
-   "aggiornato": "2026-12-22T18:50+00:00"
+   "aggiornato": "2026-12-22T19:41+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -181,10 +181,10 @@
     "logloss_mix": 0.6417
    },
    "taratura_giocatori": "a +0.00, b 0.88 su 23133 giocate",
-   "quote_giocatori": "1 partite chieste, restano 379 crediti",
+   "quote_giocatori": "1 partite chieste, restano 378 crediti",
    "partite_in_arrivo": 27,
    "partite_stagione": 435,
-   "aggiornato": "2026-12-22T18:53+00:00"
+   "aggiornato": "2026-12-22T19:43+00:00"
   },
   "tennis": {
    "atp": {
@@ -199,7 +199,7 @@
     "classifica_nel_modello": "in attesa: 4 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-22T18:53+00:00"
+   "aggiornato": "2026-12-22T19:43+00:00"
   },
   "coppe": {
    "uomini": {
@@ -296,7 +296,7 @@
     "espn_uefa.wchampions": "183 giocate, 10 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-22T18:52+00:00"
+   "aggiornato": "2026-12-22T19:42+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -332,11 +332,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-22T18:52+00:00"
+   "aggiornato": "2026-12-22T19:43+00:00"
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-22T18:53+00:00"
+   "aggiornato": "2026-12-22T19:44+00:00"
   },
   "archivio": {
    "partite": 1660,
@@ -368,13 +368,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-22T18:53+00:00"
+   "aggiornato": "2026-12-22T19:44+00:00"
   },
   "quote_in_movimento": 0,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 4
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

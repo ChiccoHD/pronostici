@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:45+00:00",
+ "updated": "2026-12-25T06:27+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -171,7 +171,7 @@
     "partite_in_arrivo": 9,
     "foto_giocatori": "Wikipedia 102, ESPN 4, TheSportsDB 41, senza foto 160"
    },
-   "aggiornato": "2026-12-25T02:43+00:00"
+   "aggiornato": "2026-12-25T06:24+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -187,7 +187,7 @@
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 29,
    "partite_stagione": 453,
-   "aggiornato": "2026-12-25T02:45+00:00"
+   "aggiornato": "2026-12-25T06:27+00:00"
   },
   "tennis": {
    "atp": {
@@ -202,7 +202,7 @@
     "classifica_nel_modello": "in attesa: 4 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-25T02:45+00:00"
+   "aggiornato": "2026-12-25T06:27+00:00"
   },
   "coppe": {
    "uomini": {
@@ -304,14 +304,14 @@
     "espn_uefa.wchampions": "183 giocate, 12 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-25T02:44+00:00"
+   "aggiornato": "2026-12-25T06:26+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
    "nations-league": "fuori stagione",
    "mondiali": "fuori stagione",
    "europei": "fuori stagione",
-   "qual-europei": "15 giorni controllati",
+   "qual-europei": "5 giorni controllati",
    "qual-mondiali": "fuori stagione",
    "qual-mondiali-sudamerica": "fuori stagione",
    "qual-mondiali-concacaf": "fuori stagione",
@@ -320,7 +320,7 @@
    "copa-america": "fuori stagione",
    "coppa-africa": "fuori stagione",
    "qual-coppa-africa": "fuori stagione",
-   "coppa-asia": "15 giorni controllati",
+   "coppa-asia": "5 giorni controllati",
    "gold-cup": "fuori stagione",
    "concacaf-nations": "fuori stagione",
    "amichevoli": "1 giorni controllati",
@@ -340,11 +340,11 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-25T02:45+00:00"
+   "aggiornato": "2026-12-25T06:26+00:00"
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-25T02:45+00:00"
+   "aggiornato": "2026-12-25T06:27+00:00"
   },
   "archivio": {
    "partite": 1680,
@@ -376,13 +376,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-25T02:45+00:00"
+   "aggiornato": "2026-12-25T06:27+00:00"
   },
   "quote_in_movimento": 4,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 12
+   "richieste": 46
   },
   "controllo": {
    "ok": true,

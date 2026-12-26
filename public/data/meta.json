@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T12:57+00:00",
+ "updated": "2026-12-26T13:31+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -171,7 +171,7 @@
     "partite_in_arrivo": 9,
     "foto_giocatori": "Wikipedia 102, ESPN 4, TheSportsDB 41, senza foto 160"
    },
-   "aggiornato": "2026-12-26T12:54+00:00"
+   "aggiornato": "2026-12-26T13:28+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -184,10 +184,10 @@
     "logloss_mix": 0.6415
    },
    "taratura_giocatori": "a +0.00, b 0.85 su 22379 giocate",
-   "quote_giocatori": "1 partite chieste, restano 352 crediti",
+   "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 33,
    "partite_stagione": 458,
-   "aggiornato": "2026-12-26T12:56+00:00"
+   "aggiornato": "2026-12-26T13:30+00:00"
   },
   "tennis": {
    "atp": {
@@ -202,7 +202,7 @@
     "classifica_nel_modello": "in attesa: 4 settimane di classifiche su 8",
     "espn": "0 incontri in programma"
    },
-   "aggiornato": "2026-12-26T12:57+00:00"
+   "aggiornato": "2026-12-26T13:30+00:00"
   },
   "coppe": {
    "uomini": {
@@ -313,7 +313,7 @@
     "espn_uefa.wchampions": "183 giocate, 11 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2026-12-26T12:56+00:00"
+   "aggiornato": "2026-12-26T13:30+00:00"
   },
   "nazionali": {
    "storico": "12547 partite, fino al 2026-11-17",
@@ -349,15 +349,15 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2026-12-26T12:56+00:00"
+   "aggiornato": "2026-12-26T13:30+00:00"
   },
   "risultati": {
-   "esiti": "1 nuovi esiti, 1 calendari letti",
-   "aggiornato": "2026-12-26T12:57+00:00"
+   "esiti": "0 nuovi esiti, 0 calendari letti",
+   "aggiornato": "2026-12-26T13:31+00:00"
   },
   "archivio": {
    "partite": 1686,
-   "nuove": 1
+   "nuove": 0
   },
   "taratura": {
    "soccer": "x0.94 su 1164 partite",
@@ -385,13 +385,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2026-12-26T12:57+00:00"
+   "aggiornato": "2026-12-26T13:31+00:00"
   },
   "quote_in_movimento": 0,
   "turnover": {
    "ok": true,
    "partite": 0,
-   "richieste": 4
+   "richieste": 2
   },
   "controllo": {
    "ok": true,

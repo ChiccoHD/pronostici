@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:28+00:00",
+ "updated": "2026-12-29T01:16+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -186,10 +186,10 @@
     "logloss_mix": 0.6444
    },
    "taratura_giocatori": "a +0.00, b 0.88 su 22644 giocate",
-   "quote_giocatori": "4 partite chieste, restano 324 crediti",
+   "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 36,
    "partite_stagione": 478,
-   "aggiornato": "2026-12-29T00:28+00:00"
+   "aggiornato": "2026-12-29T01:16+00:00"
   },
   "tennis": {
    "atp": {
@@ -362,7 +362,7 @@
   },
   "risultati": {
    "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2026-12-29T00:28+00:00"
+   "aggiornato": "2026-12-29T01:16+00:00"
   },
   "archivio": {
    "partite": 1760,
@@ -372,14 +372,14 @@
    "soccer": "x0.95 su 1218 partite",
    "nba": "x1.21 su 318 partite",
    "tennis": "x1.05 su 222 partite",
-   "partite_ritoccate": 216,
+   "partite_ritoccate": 34,
    "giocate_si_no": {
     "soccer_ou": "la correzione non migliora le partite più recenti: non applicata",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "a +0.03, b 0.69",
     "tennis_games": "a -0.38, b 0.74"
    },
-   "giocate_si_no_ritoccate": 36
+   "giocate_si_no_ritoccate": 34
   },
   "f1": {
    "gp_in_arrivo": 0,

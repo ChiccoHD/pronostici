@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:50+00:00",
+ "updated": "2027-01-01T18:55+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -167,14 +167,14 @@
    },
    "saudi": {
     "espn": "ok",
-    "storico": "ESPN, 306 partite stagione scorsa + 149 di questa",
+    "storico": "ESPN, 306 partite stagione scorsa + 150 di questa",
     "xg_partite": 0,
-    "espn_tabellini": "149 partite",
+    "espn_tabellini": "150 partite",
     "meteo": "2 partite",
-    "partite_in_arrivo": 13,
-    "foto_giocatori": "Wikipedia 157, TheSportsDB 59, senza foto 222, ESPN 5"
+    "partite_in_arrivo": 12,
+    "foto_giocatori": "Wikipedia 137, TheSportsDB 50, senza foto 217, ESPN 5"
    },
-   "aggiornato": "2027-01-01T17:48+00:00"
+   "aggiornato": "2027-01-01T18:52+00:00"
   },
   "nba": {
    "espn": "ok",
@@ -187,10 +187,10 @@
     "logloss_mix": 0.6314
    },
    "taratura_giocatori": "a +0.00, b 0.88 su 22784 giocate",
-   "quote_giocatori": "1 partite chieste, restano 496 crediti",
+   "quote_giocatori": "2 partite chieste, restano 494 crediti",
    "partite_in_arrivo": 30,
    "partite_stagione": 506,
-   "aggiornato": "2027-01-01T17:50+00:00"
+   "aggiornato": "2027-01-01T18:54+00:00"
   },
   "tennis": {
    "atp": {
@@ -205,7 +205,7 @@
     "classifica_nel_modello": "in attesa: 5 settimane di classifiche su 8",
     "espn": "28 incontri in programma"
    },
-   "aggiornato": "2027-01-01T17:50+00:00"
+   "aggiornato": "2027-01-01T18:55+00:00"
   },
   "coppe": {
    "uomini": {
@@ -323,7 +323,7 @@
     "espn_uefa.wchampions": "183 giocate, 12 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2027-01-01T17:49+00:00"
+   "aggiornato": "2027-01-01T18:54+00:00"
   },
   "nazionali": {
    "storico": "11691 partite, fino al 2026-11-17",
@@ -360,18 +360,18 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2027-01-01T17:50+00:00"
+   "aggiornato": "2027-01-01T18:54+00:00"
   },
   "risultati": {
-   "esiti": "11 nuovi esiti, 2 calendari letti",
-   "aggiornato": "2027-01-01T17:50+00:00"
+   "esiti": "1 nuovi esiti, 1 calendari letti",
+   "aggiornato": "2027-01-01T18:55+00:00"
   },
   "archivio": {
-   "partite": 1852,
-   "nuove": 11
+   "partite": 1853,
+   "nuove": 1
   },
   "taratura": {
-   "soccer": "x0.94 su 1270 partite",
+   "soccer": "x0.94 su 1271 partite",
    "nba": "x1.20 su 346 partite",
    "tennis": "x1.08 su 234 partite",
    "partite_ritoccate": 278,
@@ -396,13 +396,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2027-01-01T17:50+00:00"
+   "aggiornato": "2027-01-01T18:55+00:00"
   },
   "quote_in_movimento": 3,
   "turnover": {
    "ok": true,
    "partite": 6,
-   "richieste": 4
+   "richieste": 0
   },
   "controllo": {
    "ok": true,

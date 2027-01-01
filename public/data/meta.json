@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:24+00:00",
+ "updated": "2027-01-01T23:33+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -188,7 +188,7 @@
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
    "partite_in_arrivo": 30,
    "partite_stagione": 506,
-   "aggiornato": "2027-01-01T22:24+00:00"
+   "aggiornato": "2027-01-01T23:33+00:00"
   },
   "tennis": {
    "atp": {
@@ -361,25 +361,25 @@
    "aggiornato": "2027-01-01T22:23+00:00"
   },
   "risultati": {
-   "esiti": "0 nuovi esiti, 0 calendari letti",
-   "aggiornato": "2027-01-01T22:24+00:00"
+   "esiti": "3 nuovi esiti, 1 calendari letti",
+   "aggiornato": "2027-01-01T23:33+00:00"
   },
   "archivio": {
-   "partite": 1855,
-   "nuove": 0
+   "partite": 1858,
+   "nuove": 3
   },
   "taratura": {
    "soccer": "x0.94 su 1273 partite",
    "nba": "x1.20 su 346 partite",
-   "tennis": "x1.08 su 234 partite",
-   "partite_ritoccate": 273,
+   "tennis": "x1.07 su 237 partite",
+   "partite_ritoccate": 29,
    "giocate_si_no": {
     "soccer_ou": "a +0.12, b 0.92",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "a +0.05, b 0.68",
-    "tennis_games": "a -0.39, b 0.74"
+    "tennis_games": "a -0.42, b 0.73"
    },
-   "giocate_si_no_ritoccate": 273
+   "giocate_si_no_ritoccate": 29
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -400,7 +400,7 @@
   "turnover": {
    "ok": true,
    "partite": 6,
-   "richieste": 0
+   "richieste": 20
   },
   "controllo": {
    "ok": true,

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:52+00:00",
+ "updated": "2027-01-02T06:27+00:00",
  "sample": false,
  "status": {
   "calcio": {
@@ -149,12 +149,12 @@
    },
    "a-league": {
     "espn": "ok",
-    "storico": "ESPN, 163 partite stagione scorsa + 55 di questa",
+    "storico": "ESPN, 163 partite stagione scorsa + 56 di questa",
     "xg_partite": 0,
-    "espn_tabellini": "55 partite",
-    "meteo": "3 partite",
-    "partite_in_arrivo": 9,
-    "foto_giocatori": "Wikipedia 125, TheSportsDB 107, ESPN 7, senza foto 59"
+    "espn_tabellini": "56 partite",
+    "meteo": "2 partite",
+    "partite_in_arrivo": 8,
+    "foto_giocatori": "Wikipedia 107, TheSportsDB 98, senza foto 56, ESPN 5"
    },
    "argentina": {
     "football-data": "ok",
@@ -172,38 +172,38 @@
     "partite_in_arrivo": 12,
     "foto_giocatori": "Wikipedia 137, TheSportsDB 51, senza foto 216, ESPN 5"
    },
-   "aggiornato": "2027-01-02T02:48+00:00"
+   "aggiornato": "2027-01-02T06:24+00:00"
   },
   "nba": {
    "espn": "ok",
-   "tabellini": "507 partite",
+   "tabellini": "512 partite",
    "incrocio_espn": {
-    "n": 353,
-    "weight": 0.7,
-    "logloss_model": 0.6384,
-    "logloss_espn": 0.6329,
-    "logloss_mix": 0.6301
+    "n": 358,
+    "weight": 0.6,
+    "logloss_model": 0.6365,
+    "logloss_espn": 0.6314,
+    "logloss_mix": 0.6283
    },
-   "taratura_giocatori": "a -0.03, b 0.90 su 22296 giocate",
+   "taratura_giocatori": "a -0.03, b 0.90 su 22696 giocate",
    "quote_giocatori": "nessuna partita nelle prossime 6 ore da chiedere",
-   "partite_in_arrivo": 38,
-   "partite_stagione": 507,
-   "aggiornato": "2027-01-02T02:51+00:00"
+   "partite_in_arrivo": 33,
+   "partite_stagione": 512,
+   "aggiornato": "2027-01-02T06:26+00:00"
   },
   "tennis": {
    "atp": {
-    "storico": "7759 incontri (+2)",
+    "storico": "7763 incontri (+4)",
     "classifica": "150 giocatori in classifica",
     "classifica_nel_modello": "in attesa: 5 settimane di classifiche su 8",
-    "espn": "21 incontri in programma"
+    "espn": "19 incontri in programma"
    },
    "wta": {
-    "storico": "12436 incontri (+7)",
+    "storico": "12442 incontri (+6)",
     "classifica": "150 giocatori in classifica",
     "classifica_nel_modello": "in attesa: 5 settimane di classifiche su 8",
-    "espn": "32 incontri in programma"
+    "espn": "27 incontri in programma"
    },
-   "aggiornato": "2027-01-02T02:52+00:00"
+   "aggiornato": "2027-01-02T06:26+00:00"
   },
   "coppe": {
    "uomini": {
@@ -321,7 +321,7 @@
     "espn_uefa.wchampions": "183 giocate, 11 giorni controllati",
     "partite_storico": 183
    },
-   "aggiornato": "2027-01-02T02:50+00:00"
+   "aggiornato": "2027-01-02T06:25+00:00"
   },
   "nazionali": {
    "storico": "11691 partite, fino al 2026-11-17",
@@ -342,7 +342,7 @@
    "concacaf-nations": "fuori stagione",
    "amichevoli": "1 giorni controllati",
    "risultati_recenti_da_espn": 5,
-   "in_arrivo_amichevoli": 3,
+   "in_arrivo_amichevoli": 2,
    "classifica_nations-league": 54,
    "classifica_mondiali": 48,
    "classifica_europei": 24,
@@ -358,28 +358,28 @@
    "classifica_coppa-asia": 24,
    "classifica_gold-cup": 16,
    "classifica_concacaf-nations": 37,
-   "aggiornato": "2027-01-02T02:50+00:00"
+   "aggiornato": "2027-01-02T06:26+00:00"
   },
   "risultati": {
-   "esiti": "7 nuovi esiti, 5 calendari letti",
-   "aggiornato": "2027-01-02T02:52+00:00"
+   "esiti": "16 nuovi esiti, 6 calendari letti",
+   "aggiornato": "2027-01-02T06:27+00:00"
   },
   "archivio": {
-   "partite": 1868,
-   "nuove": 7
+   "partite": 1884,
+   "nuove": 16
   },
   "taratura": {
-   "soccer": "x0.94 su 1273 partite",
-   "nba": "x1.19 su 347 partite",
-   "tennis": "x1.11 su 246 partite",
-   "partite_ritoccate": 279,
+   "soccer": "x0.94 su 1274 partite",
+   "nba": "x1.19 su 352 partite",
+   "tennis": "x1.10 su 256 partite",
+   "partite_ritoccate": 270,
    "giocate_si_no": {
     "soccer_ou": "a +0.12, b 0.92",
     "soccer_btts": "la correzione non migliora le partite più recenti: non applicata",
     "nba_total": "a +0.05, b 0.68",
-    "tennis_games": "a -0.41, b 0.73"
+    "tennis_games": "a -0.39, b 0.72"
    },
-   "giocate_si_no_ritoccate": 279
+   "giocate_si_no_ritoccate": 270
   },
   "f1": {
    "gp_in_arrivo": 0,
@@ -394,13 +394,13 @@
     "brier_podium": 0.0854
    },
    "openf1_richieste": 0,
-   "aggiornato": "2027-01-02T02:52+00:00"
+   "aggiornato": "2027-01-02T06:27+00:00"
   },
   "quote_in_movimento": 2,
   "turnover": {
    "ok": true,
    "partite": 6,
-   "richieste": 14
+   "richieste": 20
   },
   "controllo": {
    "ok": true,
